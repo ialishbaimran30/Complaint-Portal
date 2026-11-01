@@ -433,7 +433,7 @@ def login(
             User.email == str(data.email).lower()
         )
     )
-
+    print('hi')
     valid = password_hasher.verify(
         data.password,
         user.password_hash if user else dummy_hash,

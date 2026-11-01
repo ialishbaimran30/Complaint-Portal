@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:8000"
@@ -26,6 +26,7 @@ function getConnectionError(error) {
 }
 
 export default function AuthPage({ mode }) {
+  const navigate = useNavigate();
   const [page, setPage] = useState(null);
   const [user, setUser] = useState(null);
 
@@ -82,8 +83,14 @@ export default function AuthPage({ mode }) {
         }
 
         if (!controller.signal.aborted) {
-          setPage(data);
-          setUser(currentUser);
+    // If user is already logged in, open dashboard.
+          if (currentUser) {
+              navigate("/dashboard", { replace: true });
+              return;
+          }
+
+            setPage(data);
+            setUser(null);
         }
       } catch (err) {
         if (!controller.signal.aborted) {
@@ -99,7 +106,7 @@ export default function AuthPage({ mode }) {
     loadPage();
 
     return () => controller.abort();
-  }, [mode, attempt]);
+  }, [mode, attempt, navigate]);
 
   // Submit the login or signup form.
   async function handleSubmit(event) {
@@ -137,11 +144,19 @@ export default function AuthPage({ mode }) {
 
       form.reset();
       setShowPassword(false);
-      setMessage(data.message);
 
-      if (data.user) {
-        setUser(data.user);
+      // Redirect to dashboard after successful login.
+      if (mode === "login") {
+          navigate("/dashboard", { replace: true });
+          return;
       }
+
+      // Keep signup behavior separate.
+      if (data.user) {
+          setUser(data.user);
+      }
+
+      setMessage(data.message);
     } catch (err) {
       setError(getConnectionError(err));
     } finally {

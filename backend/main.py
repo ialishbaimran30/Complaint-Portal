@@ -1,14 +1,16 @@
 from contextlib import asynccontextmanager
-
+from complaints import router as complaints_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from guided import router as guided_router
 from auth import (
     FRONTEND_ORIGIN,
     init_auth_db,
     router as auth_router,
 )
+from auth import Base, engine
 
+Base.metadata.create_all(bind=engine)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -21,6 +23,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[FRONTEND_ORIGIN],
@@ -31,8 +34,8 @@ app.add_middleware(
 
 # Register login/signup endpoints.
 app.include_router(auth_router)
-
-
+app.include_router(complaints_router)
+app.include_router(guided_router)
 @app.get("/api/welcome")
 def get_welcome_page():
     return {

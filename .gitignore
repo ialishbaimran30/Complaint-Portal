@@ -36,6 +36,9 @@ logs/
 *.sqlite3
 *.db
 
+# Uploaded complaint attachments
+backend/private_uploads/
+
 # Editor and operating system files
 .idea/
 .vscode/*
