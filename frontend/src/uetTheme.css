@@ -1,0 +1,135 @@
+:root {
+  --uet-blue: #123b63;
+  --uet-blue-hover: #0b2947;
+  --uet-yellow: #fff0ac;
+  --uet-white: #fff;
+  --uet-background: #f5f8fc;
+  --uet-ink: #172b42;
+  --uet-muted: #526479;
+  --uet-line: #d9e2eb;
+  --uet-focus: #1b69a9;
+  --uet-logo-width: 172px;
+}
+.uet-logo { display: block; width: var(--uet-logo-width); max-width: 100%; height: auto; object-fit: contain; }
+.uet-sign-out, .uvi.uvi button.uet-sign-out { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 40px; border: 1px solid #b72b3a; border-radius: 9px; color: white; background: #b42332;   cursor: pointer; }
+.uet-sign-out:hover, .uvi.uvi button.uet-sign-out:hover { color: white; background: #8b1726; }
+.uvi.uvi button.uvi-danger { color: white; background: #b42332; border-color: #b42332;  padding: 10px 16px; }
+.uvi.uvi button.uvi-danger:hover { background: #8b1726; color: white; }
+.uvi-rejection-view { position: fixed; inset: 0; width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 40px); padding: 28px; margin: auto; border: 1px solid var(--uet-line); border-radius: 16px; color: var(--uet-ink); background: #fff; overflow: auto; z-index: 100; box-shadow: 0 16px 60px #123b6340;  }
+.uvi-rejection-view::backdrop { background: rgb(18 59 99 / 20%); backdrop-filter: none; }
+.uvi-rejection-view form { margin: 0; display: grid; gap: 16px; }
+.uvi-rejection-view label { display: grid; gap: 8px;  }
+.uvi-rejection-view textarea { min-height: 140px; padding: 14px; border: 1px solid #b7cadc; border-radius: 8px;  resize: vertical; }
+.uvi-rejection-view .uvi-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.uvi-arrival-notice { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px; margin: 14px 0; background: #fff0ac; border: 1px solid #d5b638; border-radius: 9px; }
+.uvi.uvi .uvi-new-arrival td:first-child { border-left: 4px solid #c69c09; }
+.uvi-escalation-time { padding: 12px; background: #fffbed; border-radius: 8px; }
+.wp-page.wp-page {
+  --primary: var(--uet-blue); --primary-hover: var(--uet-blue-hover);
+  --soft: var(--uet-yellow); --heading: var(--uet-ink); --text: var(--uet-muted); --border: var(--uet-line);
+  color: var(--uet-ink); background: var(--uet-background);
+}
+.wp-page.wp-page .wp-header { background: white; border-bottom: 3px solid var(--uet-blue); }
+.wp-page.wp-page .wp-brand { color: var(--uet-blue); }
+.wp-page.wp-page :focus-visible { outline-color: var(--uet-focus); }
+.wp-page.wp-page .wp-staff-options { border-color: var(--uet-line); box-shadow: 0 8px 22px #123b6320; }
+.wp-page.wp-page .wp-staff-options a { color: var(--uet-ink); }
+.wp-page.wp-page .wp-staff-options a:hover, .wp-page.wp-page .wp-staff-options a:focus-visible { background: var(--uet-yellow); }
+.wp-page.wp-page .wp-preview { border-top: 4px solid var(--uet-blue); box-shadow: 0 18px 55px #123b6312; }
+.wp-page.wp-page .wp-step-icon.pending { background: #eaf1f8; color: var(--uet-muted); }
+.wp-page.wp-page .wp-footer { background: var(--uet-blue); }
+.wp-page.wp-page .wp-footer-content { color: white; }
+.uvi.uvi {
+  --uvi-ink: var(--uet-ink); --uvi-muted: var(--uet-muted); --uvi-line: var(--uet-line);
+  --uvi-brand: var(--uet-blue); --uvi-soft: var(--uet-yellow);
+  background: var(--uet-background);
+}
+.uvi.uvi .uvi-header { background: white; border-bottom: 3px solid var(--uet-blue); }
+.uvi.uvi .uvi-brand { color: var(--uet-blue); }
+.uvi.uvi :focus-visible { outline: 3px solid var(--uet-focus); outline-offset: 3px; }
+.uvi.uvi th { background: #eaf1f8; color: var(--uet-blue); }
+.uvi.uvi tbody tr:hover, .uvi.uvi .uvi-unread { background: #fffbed; }
+.uvi.uvi .uvi-profile { background: #fffbed; }
+.uvi.uvi .uvi-tabs button[aria-pressed="true"], .uvi.uvi .uvi-read-filters button[aria-pressed="true"] { background: var(--uet-yellow); color: var(--uet-blue); }
+.uvi.uvi button.uvi-primary { background: var(--uet-blue); color: white; }
+.uvi.uvi button.uvi-primary:hover { background: var(--uet-blue-hover); }
+.uvi.uvi button:not(.uvi-primary):not(.uet-sign-out):not(.uvi-danger):not(:disabled):hover { background: var(--uet-yellow); }
+.auth-page.auth-page {
+  --purple: var(--uet-blue); --purple-hover: var(--uet-blue-hover); --text: var(--uet-ink);
+  --muted: var(--uet-muted); --border: var(--uet-line);
+  background: var(--uet-background);
+}
+.auth-page.auth-page .auth-info { background: var(--uet-yellow); }
+.auth-page.auth-page .auth-art { background: #fffbed; border-color: #d6bf55; }
+.auth-page.auth-page :focus-visible { outline-color: var(--uet-focus); }
+.auth-page.auth-page, .uvi.uvi, .student-portal, .uet-not-found {   }
+.auth-page.auth-page .auth-brand, .uvi.uvi .uvi-brand, .student-portal .student-brand {  }
+.auth-page.auth-page .auth-title, .uvi.uvi h1, .uet-not-found h1, .student-portal.student-portal h1 {  line-height: 1.25; }
+.student-portal .uet-logo, .auth-page .uet-logo, .uvi .uet-logo { width: var(--uet-logo-width); height: auto; object-fit: contain; }
+.auth-page.auth-page .auth-field, .auth-page.auth-page .auth-subtitle,
+.auth-page.auth-page .auth-switch, .auth-page.auth-page .auth-show-password,
+.auth-page.auth-page .auth-error, .auth-page.auth-page .auth-success,
+.uvi.uvi label {  }
+.auth-page.auth-page .auth-field input, .auth-page.auth-page .auth-submit {  }
+.auth-page.auth-page .auth-home, .auth-page.auth-page .auth-footer,
+.auth-page.auth-page .auth-eyebrow, .auth-page.auth-page .auth-account dt {  }
+.auth-page.auth-page .auth-info { display: flex; flex-direction: column; gap: 28px; align-items: center; justify-content: center; padding: clamp(20px, 4vw, 40px); }
+.auth-page .auth-panel-copy { width: 100%; color: var(--uet-ink); }
+.auth-page .auth-panel-copy h2 {  line-height: 1.3; margin: 0 0 12px; }
+.auth-page .auth-panel-copy p {  margin: 0; }
+.auth-page .auth-benefits { display: grid; gap: 12px; padding: 0; margin: 24px 0 0; list-style: none; }
+.auth-page .auth-benefits li { display: flex; align-items: baseline; gap: 10px;  }
+.auth-page .auth-benefits li > span:first-child { color: var(--uet-blue);  }
+.auth-page.auth-page .auth-panel-logo { width: clamp(180px, 26vw, 300px); max-width: 100%; height: auto; object-fit: contain; }
+.uvi-notifications { position: relative; }
+.uvi.uvi .uvi-bell { position: relative; width: 42px; height: 42px; display: grid; place-items: center; padding: 8px; }
+.uvi-bell-count { position: absolute; inset: -7px -7px auto auto; min-width: 21px; padding: 1px 5px; border-radius: 20px; color: white; background: #b42332;   }
+.uvi-notification-menu { position: absolute; top: calc(100% + 12px); right: 0; z-index: 40; width: min(360px, calc(100vw - 32px)); max-height: min(65dvh, 520px); overflow-y: auto; padding: 16px; background: white; border: 1px solid var(--uet-line); border-radius: 12px; box-shadow: 0 12px 36px #123b6333; }
+.uvi-notification-menu ul { list-style: none; padding: 0; margin: 0; }
+.uvi-notification-menu li + li { border-top: 1px solid var(--uet-line); }
+.uvi-notification-menu a { display: grid; gap: 5px; padding: 12px 4px; overflow-wrap: anywhere; text-decoration: none; }
+.uvi-notification-menu a:hover { background: var(--uet-yellow); }
+.uvi-notification-menu time { color: var(--uet-muted);  }
+.uvi-rejection-previews { max-height: 30dvh; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.uvi-rejection-previews p { margin: 0 0 12px; }
+#complaint-description { scroll-margin-top: 24px; }
+.uvi-subject {  }
+.uet-compact-text { display: block; min-width: 0; max-width: 100%; white-space: normal; }
+.uet-compact-main, .uvi.uvi .uet-compact-main { display: block; min-width: 0; max-width: 100%; padding: 0; }
+.uet-compact-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--preview-lines, 2); overflow: hidden; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.uet-compact-preview.uet-one-line { display: block; white-space: nowrap; text-overflow: ellipsis; }
+.uet-more, .uvi.uvi a.uet-more { display: inline-block; max-width: none; padding: 2px 0; white-space: nowrap; overflow: visible;   text-decoration: underline; }
+.uet-word-counter { display: block;   color: var(--uet-muted); overflow-wrap: anywhere; }
+.uet-word-error { color: #a51e2c; }
+.student-portal, .uvi { min-width: 0; max-width: 100%; }
+.student-main, .uvi-main, .uvi-card, .content-card, .notification-popup,
+.uvi-case-grid > *, .uvi-case-stack, .update-item > div, .student-portal .action-content { min-width: 0; }
+.student-portal :is(h1,h2,h3,h4,p,dd,dt,li,td,small), .uvi :is(h1,h2,h3,h4,p,dd,dt,li,td,small) { overflow-wrap: anywhere; }
+.student-portal .complaint-description, .uvi-case-copy, .uvi-answer-fields dd,
+.student-portal .complaint-information-section { max-width: 100%; overflow-wrap: anywhere; }
+.uvi.uvi .uvi-notification-menu li { padding-block: 10px; }
+.uvi-admin-table table, .uvi-hod-table table { table-layout: fixed; width: 100%; }
+.uvi-admin-table .uvi-col-select { width: 42px; }
+.uvi-admin-table .uvi-col-code { width: 13%; }
+.uvi-admin-table .uvi-col-status { width: 14%; }
+.uvi-admin-table .uvi-col-date { width: 16%; }
+.uvi-admin-table .uvi-col-actions { width: 22%; }
+.uvi-hod-table .uvi-col-code { width: 17%; }
+.uvi-hod-table .uvi-col-status { width: 22%; }
+.uvi-hod-table .uvi-col-date { width: 22%; }
+.uvi-admin-table td, .uvi-hod-table td { min-width: 0; white-space: normal; }
+.uvi-admin-table .uvi-list-date, .uvi-admin-table button, .uvi-admin-table .uvi-badge,
+.uvi-hod-table .uvi-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.uvi-admin-table .uet-compact-text, .uvi-hod-table .uet-compact-text { width: 100%; }
+.uet-not-found { min-height: 65vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px 20px; text-align: center; color: var(--uet-ink); background: var(--uet-background); }
+.uet-not-found h1, .uet-not-found p { margin: 0; }
+.uet-not-found a { background: var(--uet-blue); color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; }
+.uet-not-found a:hover { background: var(--uet-blue-hover); }
+.uet-not-found :focus-visible { outline: 3px solid var(--uet-focus); outline-offset: 4px; }
+@media (max-width: 720px) {
+  :root { --uet-logo-width: 130px; }
+  .wp-page.wp-page .wp-nav { flex-wrap: wrap; padding-block: 16px; }
+  .auth-page.auth-page .auth-panel-logo { width: 180px; }
+}
+.auth-password-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.auth-forgot-password { color: var(--uet-blue); font-weight: 600; }

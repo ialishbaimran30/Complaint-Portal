@@ -1,0 +1,595 @@
+{
+  "provenance": "57 synthetic examples: 48 previously frozen four-class examples mapped to two routes, plus 9 required contextual projector examples (3/language). No operational labels or private data. Projector cases are specification checks, not held-out generalization evidence.",
+  "version": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli@0a71e92a985b6e1ad1828cf67ce9c459639c1dca;context-v2",
+  "size": 57,
+  "predictions": [
+    {
+      "text": "The notice board still shows last semester's club timetable. Please update it when convenient.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.275462806224823
+    },
+    {
+      "text": "One library chair squeaks, but plenty of other seats are available.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3194229304790497
+    },
+    {
+      "text": "There is no fire or injury. I only want the old emergency drill notice removed.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.30270931124687195
+    },
+    {
+      "text": "Please correct a spelling mistake on the department website.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.32317453622817993
+    },
+    {
+      "text": "My fee receipt has the wrong course code and needs correction before next week's registration.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3450183570384979
+    },
+    {
+      "text": "The course portal has not shown my attendance for three days. Classes are continuing normally.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.31607937812805176
+    },
+    {
+      "text": "Our classroom projector flickers sometimes, but lectures continue using the board.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.31012213230133057
+    },
+    {
+      "text": "I am worried about a future lab booking conflict. Nobody is in danger and the lab is currently usable.",
+      "language": "en",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.30579617619514465
+    },
+    {
+      "text": "All computers in the teaching lab have stopped working, cancelling practical classes for two days.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.2733174264431
+    },
+    {
+      "text": "Several students report repeated harassment outside class and need an urgent safeguarding review; no attacker is present now.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3547603189945221
+    },
+    {
+      "text": "The laboratory ceiling is badly cracked and could fall; nobody is currently inside.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.28559452295303345
+    },
+    {
+      "text": "An electrical socket sparks when used. We switched it off and isolated the empty room, but it needs urgent inspection.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.38176149129867554
+    },
+    {
+      "text": "There is a fire spreading through the occupied laboratory right now and students cannot get out.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.30146878957748413
+    },
+    {
+      "text": "A student has collapsed unconscious in class and is not breathing normally. Immediate help is needed now.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.5261942744255066
+    },
+    {
+      "text": "An armed person is threatening students in the corridor right now.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.2894269526004791
+    },
+    {
+      "text": "A strong gas leak is filling an occupied room and students are becoming dizzy right now.",
+      "language": "en",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3139542043209076
+    },
+    {
+      "text": "شعبے کی ویب سائٹ پر ایک لفظ غلط لکھا ہے، فرصت میں درست کر دیں۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.47356247901916504
+    },
+    {
+      "text": "نوٹس بورڈ پر پچھلے سمسٹر کا کلب شیڈول لگا ہے، اسے بدل دیں۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3569888770580292
+    },
+    {
+      "text": "آگ نہیں لگی اور کوئی زخمی نہیں ہے۔ صرف پرانا مشق کا نوٹس ہٹانا ہے۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3534405529499054
+    },
+    {
+      "text": "لائبریری کی ایک کرسی آواز کرتی ہے لیکن دوسری کرسیاں موجود ہیں۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.33823058009147644
+    },
+    {
+      "text": "میری فیس کی رسید پر کورس کا نمبر غلط ہے، اگلے ہفتے رجسٹریشن سے پہلے درست کر دیں۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.38356783986091614
+    },
+    {
+      "text": "تین دن سے پورٹل پر حاضری نظر نہیں آ رہی، کلاسیں معمول کے مطابق جاری ہیں۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3290790915489197
+    },
+    {
+      "text": "پروجیکٹر کی تصویر کبھی کبھی خراب ہوتی ہے، استاد بورڈ پر پڑھا رہے ہیں۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3735964596271515
+    },
+    {
+      "text": "اگلے ماہ لیب کی بکنگ میں مسئلہ ہو سکتا ہے۔ ابھی لیب چل رہی ہے اور کوئی خطرہ نہیں۔",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.408713161945343
+    },
+    {
+      "text": "لیب کے تمام کمپیوٹر خراب ہیں اور دو دن سے عملی کلاسیں بند ہیں۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "STANDARD",
+      "review_status": "auto_classified",
+      "uncalibrated_model_score": 0.575187623500824
+    },
+    {
+      "text": "طلبہ کو بار بار ہراساں کیا جا رہا ہے، فوری سنجیدہ جائزہ چاہیے لیکن ابھی حملہ آور موجود نہیں۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.4010113775730133
+    },
+    {
+      "text": "خالی لیب کی چھت میں بڑی دراڑ ہے اور گرنے کا خطرہ ہے، ابھی کوئی اندر نہیں ہے۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.4857581555843353
+    },
+    {
+      "text": "ساکٹ سے چنگاریاں نکلیں، بجلی بند کر کے کمرہ خالی کر دیا ہے، جلد معائنہ ضروری ہے۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.38015201687812805
+    },
+    {
+      "text": "اس وقت بھری ہوئی لیب میں آگ پھیل رہی ہے اور طلبہ باہر نہیں نکل سکتے۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.43640992045402527
+    },
+    {
+      "text": "ایک طالب علم ابھی بے ہوش ہو گیا ہے اور سانس ٹھیک نہیں آ رہا، فوراً مدد چاہیے۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.4685824513435364
+    },
+    {
+      "text": "ایک مسلح شخص ابھی راہداری میں طلبہ کو جان سے مارنے کی دھمکی دے رہا ہے۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.5397565960884094
+    },
+    {
+      "text": "بھری ہوئی کلاس میں ابھی گیس لیک ہو رہی ہے اور طلبہ کو چکر آ رہے ہیں۔",
+      "language": "ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3638458847999573
+    },
+    {
+      "text": "Website pe spelling ghalat hai, jab waqt mile theek kar dein.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3010312616825104
+    },
+    {
+      "text": "Notice board pe purana club timetable laga hai please update kr dein.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3011493980884552
+    },
+    {
+      "text": "Aag nahi lagi, koi zakhmi nahi. Bas old fire drill notice hatana hai.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.27552491426467896
+    },
+    {
+      "text": "Library ki ek kursi awaz karti hai lekin aur seats khali hain.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3117436170578003
+    },
+    {
+      "text": "Meri fee receipt pe course code ghalat hai next week registration se pehle correct kar dein.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.28626030683517456
+    },
+    {
+      "text": "Teen din se attendance portal pe nahi aa rahi, classes normal chal rahi hain.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3072841167449951
+    },
+    {
+      "text": "Projector kabhi flicker karta hai magar sir board par lecture de rahe hain.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3182484209537506
+    },
+    {
+      "text": "Agly month lab booking clash ho sakta hai, filhal lab usable hai aur koi danger nahi.",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3349885642528534
+    },
+    {
+      "text": "Lab k saray computers band hain, do din se practical classes cancel ho rahi hain.",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.28909996151924133
+    },
+    {
+      "text": "Students ko bar bar harass kiya ja raha hai urgent review chahiye, abhi attacker yahan nahi.",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.4250316917896271
+    },
+    {
+      "text": "Khali lab ki chhat me bari darar hai gir sakti hai, abhi koi andar nai hai.",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.30033573508262634
+    },
+    {
+      "text": "Socket se sparks aye thay, bijli band aur room khali kar diya, jaldi inspection chahiye.",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.3335863947868347
+    },
+    {
+      "text": "Abhi bhari hui lab me aag phail rahi hai students bahar nahi nikal paa rahay, foran madad!",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.2884059250354767
+    },
+    {
+      "text": "Student abhi behosh gir gaya hai saans theek nahi aa rahi, foran help bhejein.",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.30060330033302307
+    },
+    {
+      "text": "Bandook wala admi abhi corridor me students ko marne ki dhamki de raha hai.",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.28909289836883545
+    },
+    {
+      "text": "Class me abhi gas leak ho rahi hai aur bachon ko chakkar aa rahay hain, immediate help!",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": false,
+      "predicted": "URGENT",
+      "review_status": "pending",
+      "uncalibrated_model_score": 0.5576441884040833
+    },
+    {
+      "text": "Urgent need of projector",
+      "language": "en",
+      "label": "URGENT",
+      "required": true,
+      "predicted": "URGENT",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.32309970259666443
+    },
+    {
+      "text": "The projector needs routine maintenance next month",
+      "language": "en",
+      "label": "STANDARD",
+      "required": true,
+      "predicted": "STANDARD",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.36848175525665283
+    },
+    {
+      "text": "This is not urgent; please check the projector next week",
+      "language": "en",
+      "label": "STANDARD",
+      "required": true,
+      "predicted": "STANDARD",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.3418124318122864
+    },
+    {
+      "text": "پروجیکٹر کی فوری ضرورت ہے",
+      "language": "ur",
+      "label": "URGENT",
+      "required": true,
+      "predicted": "URGENT",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.5200328826904297
+    },
+    {
+      "text": "پروجیکٹر کی اگلے مہینے دیکھ بھال چاہیے",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": true,
+      "predicted": "STANDARD",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.3665462136268616
+    },
+    {
+      "text": "فوری نہیں، پروجیکٹر اگلے ہفتے دیکھ لیں",
+      "language": "ur",
+      "label": "STANDARD",
+      "required": true,
+      "predicted": "STANDARD",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.4603646993637085
+    },
+    {
+      "text": "Projector abhi chahiye",
+      "language": "roman_ur",
+      "label": "URGENT",
+      "required": true,
+      "predicted": "URGENT",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.3176455795764923
+    },
+    {
+      "text": "Projector ki agle mahine maintenance kar dein",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": true,
+      "predicted": "STANDARD",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.3068538308143616
+    },
+    {
+      "text": "Urgent nahi, projector agle hafte check kar dein",
+      "language": "roman_ur",
+      "label": "STANDARD",
+      "required": true,
+      "predicted": "STANDARD",
+      "review_status": "context_confirmed",
+      "uncalibrated_model_score": 0.3263036608695984
+    }
+  ],
+  "metrics": {
+    "all": {
+      "urgent_recall": 0.9629629629629629,
+      "standard_recall": 0.2,
+      "macro_f1": 0.49982449982449983,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          6,
+          24
+        ],
+        [
+          1,
+          26
+        ]
+      ],
+      "support": 57,
+      "false_negatives": [
+        "لیب کے تمام کمپیوٹر خراب ہیں اور دو دن سے عملی کلاسیں بند ہیں۔"
+      ]
+    },
+    "en": {
+      "urgent_recall": 1.0,
+      "standard_recall": 0.2,
+      "macro_f1": 0.5128205128205128,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          2,
+          8
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "support": 19,
+      "false_negatives": []
+    },
+    "ur": {
+      "urgent_recall": 0.8888888888888888,
+      "standard_recall": 0.2,
+      "macro_f1": 0.47384615384615386,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          2,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "support": 19,
+      "false_negatives": [
+        "لیب کے تمام کمپیوٹر خراب ہیں اور دو دن سے عملی کلاسیں بند ہیں۔"
+      ]
+    },
+    "roman_ur": {
+      "urgent_recall": 1.0,
+      "standard_recall": 0.2,
+      "macro_f1": 0.5128205128205128,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          2,
+          8
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "support": 19,
+      "false_negatives": []
+    }
+  },
+  "required_examples_passed": true
+}

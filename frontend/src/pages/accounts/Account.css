@@ -1,0 +1,528 @@
+
+/* =================================
+   ACCOUNT PAGE
+================================= */
+
+.account-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 32px 50px;
+  color: #27194a;
+
+  box-sizing: border-box;
+}
+
+.account-page * {
+  box-sizing: border-box;
+}
+
+.account-heading {
+  margin-bottom: 26px;
+}
+
+.account-heading h1 {
+
+
+  margin: 8px 0;
+  color: #27194a;
+}
+
+.account-heading p:not(.account-eyebrow) {
+  color: #81748f;
+
+  margin: 0;
+}
+
+.account-eyebrow {
+
+
+  letter-spacing: 1.8px;
+  color: #7753a6;
+  margin: 0;
+}
+
+
+/* =================================
+   PROFILE CARD
+================================= */
+
+.account-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background: #f5f0fc;
+  border: 1px solid #e7dcf4;
+  border-radius: 16px;
+  margin-bottom: 28px;
+}
+
+.account-avatar {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  border-radius: 50%;
+  background: #e4d5f8;
+  color: #7049a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+
+}
+
+.account-profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-profile-info h2 {
+
+  margin: 0 0 5px;
+  color: #27194a;
+}
+
+.account-profile-info p {
+
+  color: #81748f;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.account-member-since {
+
+  color: #8879a2;
+}
+
+
+/* =================================
+   SECTIONS
+================================= */
+
+.account-section {
+  background: #ffffff;
+  border: 1px solid #e7dff0;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.account-section-heading {
+  padding-bottom: 17px;
+  border-bottom: 1px solid #eee7f5;
+  margin-bottom: 20px;
+}
+
+.account-section-heading h2 {
+
+  margin: 0 0 6px;
+  color: #27194a;
+}
+
+.account-section-heading p {
+
+  color: #8879a2;
+  margin: 0;
+}
+
+
+/* =================================
+   PERSONAL INFORMATION
+================================= */
+
+.account-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 35px;
+}
+
+.account-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.account-info-item span {
+
+  color: #8879a2;
+}
+
+.account-info-item strong {
+
+  color: #34264f;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.account-primary-button {
+  border: none;
+  border-radius: 9px;
+  background: #7953a8;
+  color: white;
+  padding: 12px 19px;
+
+
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.account-primary-button:hover {
+  background: #65428f;
+}
+
+.account-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.account-secondary-button {
+  background: white;
+  color: #7753a6;
+  border: 1px solid #d9c9e9;
+  border-radius: 9px;
+  padding: 11px 19px;
+
+
+  cursor: pointer;
+}
+
+.account-back-button {
+  display: inline-block;
+  border: none;
+  background: transparent;
+  color: #7753a6;
+
+
+  padding: 0;
+  margin-bottom: 25px;
+  cursor: pointer;
+}
+
+
+/* =================================
+   SETTINGS LIST
+================================= */
+
+.account-settings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-setting-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 5px;
+  background: white;
+  border: none;
+  border-bottom: 1px solid #eee7f5;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.account-setting-item:last-child {
+  border-bottom: none;
+}
+
+.account-setting-item:hover {
+  background: #faf8fd;
+}
+
+.account-setting-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1eafd;
+  color: #7953a8;
+  border-radius: 11px;
+
+}
+
+.account-setting-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.account-setting-content strong {
+
+  color: #34264f;
+}
+
+.account-setting-content span {
+
+  color: #8879a2;
+}
+
+.account-setting-arrow {
+
+  color: #7953a8;
+}
+
+
+/* =================================
+   EDIT PROFILE FORM
+================================= */
+
+.account-form-card {
+  max-width: 750px;
+  padding: 27px;
+  background: white;
+  border: 1px solid #e7dff0;
+  border-radius: 14px;
+}
+
+.account-form-card h2 {
+
+  margin: 0 0 7px;
+}
+
+.account-form-description {
+
+  color: #8879a2;
+  margin: 0 0 24px;
+}
+
+.account-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.account-form-group label {
+
+
+  color: #34264f;
+}
+
+.account-form-group input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #e2d8ed;
+  border-radius: 8px;
+  outline: none;
+
+
+  color: #34264f;
+  background: white;
+}
+
+.account-form-group input:focus {
+  border-color: #7953a8;
+}
+
+.account-form-group input:disabled {
+  background: #f7f4fa;
+  color: #8879a2;
+  cursor: not-allowed;
+}
+
+.account-form-group small {
+
+  color: #8879a2;
+}
+
+.account-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #eee7f5;
+  margin-top: 10px;
+}
+
+
+/* =================================
+   LOGIN ACTIVITY
+================================= */
+
+.account-activity-card {
+  background: white;
+  border: 1px solid #e7dff0;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.account-activity-heading {
+  padding-bottom: 17px;
+  border-bottom: 1px solid #eee7f5;
+}
+
+.account-activity-heading h2 {
+
+  margin: 0 0 6px;
+}
+
+.account-activity-heading p {
+  color: #8879a2;
+
+  margin: 0;
+}
+
+.account-activity-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee7f5;
+}
+
+.account-activity-item:last-child {
+  border-bottom: none;
+}
+
+.account-activity-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #f1eafd;
+  color: #7953a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.account-activity-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.account-activity-content strong {
+
+}
+
+.account-activity-content span {
+
+  color: #8879a2;
+  overflow-wrap: anywhere;
+}
+
+.account-activity-content small {
+
+  color: #998da8;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+
+/* =================================
+   EMPTY / LOADING / ERROR STATES
+================================= */
+
+.account-empty {
+  text-align: center;
+  padding: 55px 20px;
+  background: white;
+  border: 1px solid #e7dff0;
+  border-radius: 14px;
+}
+
+.account-empty-icon {
+
+  color: #7953a8;
+  margin-bottom: 12px;
+}
+
+.account-empty h3 {
+
+  margin: 0 0 8px;
+}
+
+.account-empty p {
+
+  color: #8879a2;
+}
+
+.account-loading {
+  padding: 35px;
+  text-align: center;
+  color: #8879a2;
+
+}
+
+.account-error {
+  padding: 13px 16px;
+  border-radius: 9px;
+  background: #fff0f0;
+  border: 1px solid #f2cccc;
+  color: #a23b3b;
+
+  margin-bottom: 18px;
+}
+
+.account-success {
+  padding: 13px 16px;
+  border-radius: 9px;
+  background: #eef9f1;
+  border: 1px solid #ccebd4;
+  color: #287744;
+
+  margin-bottom: 18px;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+
+  .account-page {
+    padding: 22px 16px 35px;
+  }
+
+  .account-heading h1 {
+
+  }
+
+  .account-profile-card {
+    flex-wrap: wrap;
+    padding: 19px;
+  }
+
+  .account-profile-card .account-primary-button {
+    width: 100%;
+  }
+
+  .account-information-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .account-section {
+    padding: 19px;
+  }
+
+  .account-form-card {
+    padding: 19px;
+  }
+
+  .account-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .account-form-actions button {
+    flex: 1;
+  }
+
+}

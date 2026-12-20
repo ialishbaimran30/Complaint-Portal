@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { NOTICE_DURATION_MS } from "../services/studentPresentation.js";
+import WordLimitedTextarea from "../components/WordLimitedTextarea.jsx";
+import { wordLimitError } from "../services/textLimits.js";
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const MAX_FILES = 3;
@@ -28,6 +31,7 @@ export default function GuidedComplaint() {
   const [loading, setLoading] = useState(true);
   const [loadingQuestions, setLoadingQuestions] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [isAnonymous, setIsAnonymous] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -152,12 +156,17 @@ export default function GuidedComplaint() {
   async function submitComplaint(event) {
     event.preventDefault();
     if (!selectedType || submitting || attachmentError) return;
+    for (const question of questions) {
+      const invalid = wordLimitError(answers[question.field_key] || "", question.label);
+      if (invalid) { setError(invalid); return; }
+    }
     setSubmitting(true);
     setError("");
     try {
       const formData = new FormData();
       formData.append("type_id", String(selectedType.id));
       formData.append("answers", JSON.stringify(answers));
+      formData.append("is_anonymous", isAnonymous.toString());
       attachments.forEach((file) => formData.append("attachments", file));
 
       const response = await fetch(`${API_URL}/api/guided/submit`, {
@@ -171,6 +180,10 @@ export default function GuidedComplaint() {
       }
       const data = await response.json();
       if (!response.ok) throw new Error(errorMessage(data, "Could not submit complaint."));
+      sessionStorage.setItem("univoice-submission", JSON.stringify({
+        id: data.complaint.complaint_code || data.complaint.id,
+        expiresAt: Date.now() + NOTICE_DURATION_MS,
+      }));
       navigate("/dashboard", {
         replace: true,
         state: { complaintCreated: true, complaintCode: data.complaint?.complaint_code },
@@ -183,13 +196,12 @@ export default function GuidedComplaint() {
   }
 
   return (
-    <main className="guided-page">
+    <main className={`guided-page ${step === 1 ? "guided-choose-concern" : "guided-share-details"}`}>
       <div className="guided-container">
         <header className="guided-topbar">
           <button type="button" className="guided-back-link" onClick={() => step === 2 ? backToTypes() : navigate("/dashboard") }>
             ← {step === 2 ? "Change concern" : "Dashboard"}
           </button>
-          <span>STUDENT WORKSPACE</span>
         </header>
 
         <div className="guided-heading">
@@ -207,9 +219,9 @@ export default function GuidedComplaint() {
           <section className="guided-form-card" ref={formCardRef}>
             {step === 1 ? (
               <>
-                <h2>What would you like to report?</h2>
+                <h2 id="concern-list-heading">What would you like to report?</h2>
                 {loading ? <p role="status">Loading concern types...</p> : (
-                  <div className="guided-type-list">
+                  <div className="guided-type-list" role="region" aria-labelledby="concern-list-heading" tabIndex={0}>
                     {types.map((type) => (
                       <button key={type.id} type="button" className="guided-type-button" disabled={loadingQuestions} onClick={() => selectType(type)}>
                         <div><strong>{type.name}</strong><small>{type.description}</small></div>
@@ -227,7 +239,7 @@ export default function GuidedComplaint() {
                   <div className="guided-field" key={question.id}>
                     <label htmlFor={`guided-${question.id}`}>{question.label}{question.required && " *"}</label>
                     {question.input_type === "textarea" ? (
-                      <textarea id={`guided-${question.id}`} value={answers[question.field_key] || ""} onChange={(e) => changeAnswer(question.field_key, e.target.value)} placeholder={question.placeholder || ""} rows={5} maxLength={5000} required={Boolean(question.required)} disabled={submitting} />
+                      <WordLimitedTextarea id={`guided-${question.id}`} label={question.label} value={answers[question.field_key] || ""} onChange={(e) => changeAnswer(question.field_key, e.target.value)} placeholder={question.placeholder || ""} rows={5} maxLength={5000} required={Boolean(question.required)} disabled={submitting} />
                     ) : question.input_type === "select" ? (
                       <select id={`guided-${question.id}`} value={answers[question.field_key] || ""} onChange={(e) => changeAnswer(question.field_key, e.target.value)} required={Boolean(question.required)} disabled={submitting}>
                         <option value="">Select an option</option>
@@ -238,6 +250,26 @@ export default function GuidedComplaint() {
                     )}
                   </div>
                 ))}
+
+                <div className="guided-anonymous-section">
+                  <label className="guided-anonymous-option">
+                    <input
+                      type="checkbox"
+                      checked={isAnonymous}
+                      onChange={(e) => setIsAnonymous(e.target.checked)}
+                      disabled={submitting}
+                    />
+
+                    <span>
+                      <strong>Submit this complaint anonymously</strong>
+                      <small>
+                        Your identity will be hidden from complaint reviewers
+                        and will not be displayed with your complaint.
+                        You can still track its progress from your account.
+                      </small>
+                    </span>
+                  </label>
+                </div>
 
                 <div className="guided-attachment-section">
                   <div className="guided-attachment-heading"><h3>Supporting evidence</h3><span>Optional</span></div>

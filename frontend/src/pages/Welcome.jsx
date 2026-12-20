@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import UetLogo from "../components/UetLogo.jsx";
 
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:8000"
@@ -33,7 +34,7 @@ export default function Welcome() {
         if (!controller.signal.aborted) {
           setError(
             err.message === "Failed to fetch"
-              ? "Backend se connection nahi ho saka. Dobara try karein."
+              ? "Backend cannot be connected. Try again!"
               : err.message
           );
         }
@@ -57,6 +58,29 @@ export default function Welcome() {
     ]
       .filter(Boolean)
       .join(" ");
+    if (item.items?.length) {
+      return (
+        <details key={item.id} className="wp-staff-dropdown">
+          <summary className={className}>
+            {item.label} <span aria-hidden="true">▾</span>
+          </summary>
+
+          <div className="wp-staff-options">
+            {item.items.map((option) => (
+              <Link
+                key={option.id}
+                to={option.href}
+                onClick={(event) => {
+                  event.currentTarget.closest("details")?.removeAttribute("open");
+                }}
+              >
+                {option.label}
+              </Link>
+            ))}
+          </div>
+        </details>
+      );
+    }
 
     // Same-page links scroll to the matching section.
     if (item.href.startsWith("#")) {
@@ -147,6 +171,47 @@ export default function Welcome() {
           align-items: center;
           flex-wrap: wrap;
           gap: 12px;
+        }
+
+        .wp-staff-dropdown {
+          position: relative;
+        }
+
+        .wp-staff-dropdown summary {
+          cursor: pointer;
+          list-style: none;
+          white-space: nowrap;
+          gap: 8px;
+        }
+
+        .wp-staff-dropdown summary::-webkit-details-marker {
+          display: none;
+        }
+
+        .wp-staff-options {
+          position: absolute;
+          inset-inline-end: 0;
+          top: calc(100% + 8px);
+          z-index: 10;
+          min-width: 160px;
+          padding: 5px;
+          background: white;
+          border: 1px solid #e5deeb;
+          border-radius: 10px;
+          box-shadow: 0 8px 22px #2520361a;
+        }
+
+        .wp-staff-options a {
+          display: block;
+          padding: 9px 12px;
+          border-radius: 6px;
+          color: #292238;
+          text-decoration: none;
+        }
+
+        .wp-staff-options a:hover,
+        .wp-staff-options a:focus-visible {
+          background: #f0e9f8;
         }
 
         .wp-nav-text {
@@ -501,9 +566,7 @@ export default function Welcome() {
                 aria-label="Main navigation"
               >
                 <Link to="/" className="wp-brand">
-                  <span className="wp-logo" aria-hidden="true">
-                    {content.brand.logo}
-                  </span>
+                  <UetLogo />
 
                   {content.brand.name}
                 </Link>

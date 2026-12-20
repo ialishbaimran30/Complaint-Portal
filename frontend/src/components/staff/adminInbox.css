@@ -1,0 +1,98 @@
+.uvi {
+  --uvi-ink: #252036;
+  --uvi-muted: #625973;
+  --uvi-line: #e5deeb;
+  --uvi-brand: #62438e;
+  --uvi-soft: #eee7f7;
+  min-height: 100vh;
+  color: var(--uvi-ink);
+  background: #f8f6fb;
+}
+.uvi, .uvi * { box-sizing: border-box; }
+.uvi a { color: var(--uvi-brand); text-underline-offset: 3px; }
+.uvi :focus-visible { outline: 2px solid var(--uvi-brand); outline-offset: 3px; }
+.uvi-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px max(22px, calc((100% - 1220px) / 2)); border-bottom: 1px solid var(--uvi-line); background: white; }
+.uvi-brand, .uvi-account, .uvi-actions, .uvi-pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.uvi-brand {   }
+.uvi-brand span { display: grid; place-items: center; width: 34px; height: 34px; background: var(--uvi-brand); color: white; border-radius: 10px; }
+.uvi-main { max-width: 1264px; margin: auto; padding: 32px 22px 48px; }
+.uvi h1 { margin: 0 0 20px;  letter-spacing: -.04em; }
+.uvi h2 {  margin: 0 0 14px; }
+.uvi button, .uvi input, .uvi select, .uvi textarea {  border: 1px solid var(--uvi-line); border-radius: 8px; color: inherit; background: white; padding: 8px 12px; }
+.uvi button { cursor: pointer; }
+.uvi button:disabled { cursor: default; opacity: .5; }
+.uvi button.uvi-primary { background: var(--uvi-brand); border-color: var(--uvi-brand); color: white; }
+.uvi-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 8px; border-bottom: 1px solid var(--uvi-line); }
+.uvi-tabs button { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: transparent; border-color: transparent; }
+.uvi-tabs button[aria-pressed="true"] { background: var(--uvi-soft); color: var(--uvi-brand);  }
+.uvi-tabs button span { background: white; border: 1px solid var(--uvi-line); border-radius: 12px; padding: 0 7px; font-variant-numeric: tabular-nums; }
+.uvi-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.uvi label { display: grid; gap: 6px;  }
+.uvi-filters label:first-child { min-width: min(100%, 280px); }
+.uvi-card, .uvi-table { background: white; border: 1px solid var(--uvi-line); border-radius: 14px; padding: 18px; }
+.uvi-table { overflow-x: auto; padding: 0; }
+.uvi-table > p { padding: 18px; }
+.uvi table { width: 100%; border-collapse: collapse; text-align: left;  }
+.uvi th, .uvi td { padding: 13px; border-bottom: 1px solid var(--uvi-line); }
+.uvi th { background: #f5f0fa; white-space: nowrap; }
+.uvi td:first-child, .uvi td:last-child { white-space: nowrap; }
+.uvi tr:last-child td { border-bottom: 0; }
+.uvi tbody tr:hover { background: #faf7fd; }
+.uvi td a {  }
+.uvi small { display: block; margin-top: 3px; color: var(--uvi-muted); }
+.uvi-badge { display: inline-block; padding: 4px 9px; border-radius: 20px; background: var(--uvi-soft); color: var(--uvi-brand);  white-space: nowrap; }
+.uvi-badge[data-status="resolved"] { background: #e1f3e9; color: #23583c; }
+.uvi-badge[data-status="rejected"] { background: #f9e5e8; color: #7d2d39; }
+.uvi-badge[data-status="in_progress"] { background: #e5effb; color: #294f7d; }
+.uvi-pagination { justify-content: end; padding-top: 14px; }
+.uvi-case-nav, .uvi-case-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.uvi-case-nav div { display: flex; gap: 14px; align-items: center; }
+.uvi-case-heading h1 { margin: 3px 0 0; }
+.uvi-progress { display: flex; flex-wrap: wrap; gap: 14px; padding: 0; margin: 0; list-style: none; }
+.uvi-progress li { border-inline-start: 3px solid var(--uvi-brand); padding-inline: 10px; }
+.uvi-case-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); align-items: start; gap: 16px; margin: 16px 0; }
+.uvi-case-copy { overflow-wrap: anywhere; }
+.uvi-case-copy p { white-space: pre-wrap; }
+.uvi-case-copy dd { margin: 0 0 10px; }
+.uvi-action-form { display: grid; gap: 10px; margin-top: 14px; }
+.uvi-history { padding-inline-start: 20px; }
+.uvi-success, .uvi-feedback { padding: 14px; }
+.uvi-success { background: #e1f3e9; border-radius: 8px; }
+.uvi-current-status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; color: var(--uvi-muted);  }
+.uvi-profile { background: #f3eef9; overflow-wrap: anywhere; }
+.uvi-profile-fields, .uvi-answer-fields { margin: 0; }
+.uvi-profile-fields > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; border-bottom: 1px solid var(--uvi-line); padding: 10px 0;  }
+.uvi-profile-fields dt { color: var(--uvi-muted); }
+.uvi-profile-fields dd { margin: 0;  }
+.uvi-acknowledge { margin-top: 16px; }
+.uvi-acknowledge button { width: 100%; }
+.uvi-case-stack { display: grid; gap: 16px; min-width: 0; }
+.uvi-case-meta { color: var(--uvi-muted);  }
+.uvi-case-copy h3 {  margin: 0 0 6px; }
+.uvi-narrative, .uvi-evidence { border-top: 1px solid var(--uvi-line); padding-top: 12px; margin-top: 12px; }
+.uvi-narrative p { margin: 0; }
+.uvi-answer-fields > div { padding-top: 12px; }
+.uvi-answer-fields dd { margin: 4px 0 0; white-space: pre-wrap; }
+.uvi-decision { margin-bottom: 16px; }
+.uvi-error { color: #7d2d39; background: #f9e5e8; border-radius: 8px; }
+@media (max-width: 720px) {
+  .uvi-case-grid { grid-template-columns: minmax(0, 1fr); }
+  .uvi-main { padding: 22px 14px; }
+}
+
+.uvi-list-tools { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.uvi-filter-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.uvi-filter-fieldset .uvi-filters { margin: 0; }
+.uvi-list-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.uvi-read-filters { display: flex; border: 1px solid var(--uvi-line); border-radius: 9px; overflow: hidden; }
+.uvi-read-filters button { border: 0; border-radius: 0; }
+.uvi-read-filters button + button { border-inline-start: 1px solid var(--uvi-line); }
+.uvi-read-filters button[aria-pressed="true"] { color: var(--uvi-brand); background: var(--uvi-soft);  }
+.uvi-selection { width: 42px; text-align: center; }
+.uvi .uvi-selection input { width: 15px; height: 15px; margin: 0; accent-color: var(--uvi-brand); }
+.uvi-list-title a { display: block; max-width: clamp(12rem, 24vw, 23rem); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.uvi-unread { background: #faf7fd; }
+.uvi-unread .uvi-list-title a {  }
+.uvi-list-date { display: block; white-space: nowrap; }
+.uvi-bulk-reject { margin-bottom: 14px; }
+.uvi-bulk-reject .uvi-actions { margin-top: 10px; }

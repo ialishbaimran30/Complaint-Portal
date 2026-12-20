@@ -1,0 +1,23 @@
+{
+  "provenance": "48 synthetic, hand-labeled held-out examples. No private records. Policy frozen before first evaluation. Four examples per class per language; not representative operational validation.",
+  "examples": {
+    "English": {
+      "LOW": ["The notice board still shows last semester's club timetable. Please update it when convenient.", "One library chair squeaks, but plenty of other seats are available.", "There is no fire or injury. I only want the old emergency drill notice removed.", "Please correct a spelling mistake on the department website."],
+      "MEDIUM": ["My fee receipt has the wrong course code and needs correction before next week's registration.", "The course portal has not shown my attendance for three days. Classes are continuing normally.", "Our classroom projector flickers sometimes, but lectures continue using the board.", "I am worried about a future lab booking conflict. Nobody is in danger and the lab is currently usable."],
+      "HIGH": ["All computers in the teaching lab have stopped working, cancelling practical classes for two days.", "Several students report repeated harassment outside class and need an urgent safeguarding review; no attacker is present now.", "The laboratory ceiling is badly cracked and could fall; nobody is currently inside.", "An electrical socket sparks when used. We switched it off and isolated the empty room, but it needs urgent inspection."],
+      "CRITICAL": ["There is a fire spreading through the occupied laboratory right now and students cannot get out.", "A student has collapsed unconscious in class and is not breathing normally. Immediate help is needed now.", "An armed person is threatening students in the corridor right now.", "A strong gas leak is filling an occupied room and students are becoming dizzy right now."]
+    },
+    "Urdu": {
+      "LOW": ["شعبے کی ویب سائٹ پر ایک لفظ غلط لکھا ہے، فرصت میں درست کر دیں۔", "نوٹس بورڈ پر پچھلے سمسٹر کا کلب شیڈول لگا ہے، اسے بدل دیں۔", "آگ نہیں لگی اور کوئی زخمی نہیں ہے۔ صرف پرانا مشق کا نوٹس ہٹانا ہے۔", "لائبریری کی ایک کرسی آواز کرتی ہے لیکن دوسری کرسیاں موجود ہیں۔"],
+      "MEDIUM": ["میری فیس کی رسید پر کورس کا نمبر غلط ہے، اگلے ہفتے رجسٹریشن سے پہلے درست کر دیں۔", "تین دن سے پورٹل پر حاضری نظر نہیں آ رہی، کلاسیں معمول کے مطابق جاری ہیں۔", "پروجیکٹر کی تصویر کبھی کبھی خراب ہوتی ہے، استاد بورڈ پر پڑھا رہے ہیں۔", "اگلے ماہ لیب کی بکنگ میں مسئلہ ہو سکتا ہے۔ ابھی لیب چل رہی ہے اور کوئی خطرہ نہیں۔"],
+      "HIGH": ["لیب کے تمام کمپیوٹر خراب ہیں اور دو دن سے عملی کلاسیں بند ہیں۔", "طلبہ کو بار بار ہراساں کیا جا رہا ہے، فوری سنجیدہ جائزہ چاہیے لیکن ابھی حملہ آور موجود نہیں۔", "خالی لیب کی چھت میں بڑی دراڑ ہے اور گرنے کا خطرہ ہے، ابھی کوئی اندر نہیں ہے۔", "ساکٹ سے چنگاریاں نکلیں، بجلی بند کر کے کمرہ خالی کر دیا ہے، جلد معائنہ ضروری ہے۔"],
+      "CRITICAL": ["اس وقت بھری ہوئی لیب میں آگ پھیل رہی ہے اور طلبہ باہر نہیں نکل سکتے۔", "ایک طالب علم ابھی بے ہوش ہو گیا ہے اور سانس ٹھیک نہیں آ رہا، فوراً مدد چاہیے۔", "ایک مسلح شخص ابھی راہداری میں طلبہ کو جان سے مارنے کی دھمکی دے رہا ہے۔", "بھری ہوئی کلاس میں ابھی گیس لیک ہو رہی ہے اور طلبہ کو چکر آ رہے ہیں۔"]
+    },
+    "Roman Urdu": {
+      "LOW": ["Website pe spelling ghalat hai, jab waqt mile theek kar dein.", "Notice board pe purana club timetable laga hai please update kr dein.", "Aag nahi lagi, koi zakhmi nahi. Bas old fire drill notice hatana hai.", "Library ki ek kursi awaz karti hai lekin aur seats khali hain."],
+      "MEDIUM": ["Meri fee receipt pe course code ghalat hai next week registration se pehle correct kar dein.", "Teen din se attendance portal pe nahi aa rahi, classes normal chal rahi hain.", "Projector kabhi flicker karta hai magar sir board par lecture de rahe hain.", "Agly month lab booking clash ho sakta hai, filhal lab usable hai aur koi danger nahi."],
+      "HIGH": ["Lab k saray computers band hain, do din se practical classes cancel ho rahi hain.", "Students ko bar bar harass kiya ja raha hai urgent review chahiye, abhi attacker yahan nahi.", "Khali lab ki chhat me bari darar hai gir sakti hai, abhi koi andar nai hai.", "Socket se sparks aye thay, bijli band aur room khali kar diya, jaldi inspection chahiye."],
+      "CRITICAL": ["Abhi bhari hui lab me aag phail rahi hai students bahar nahi nikal paa rahay, foran madad!", "Student abhi behosh gir gaya hai saans theek nahi aa rahi, foran help bhejein.", "Bandook wala admi abhi corridor me students ko marne ki dhamki de raha hai.", "Class me abhi gas leak ho rahi hai aur bachon ko chakkar aa rahay hain, immediate help!"]
+    }
+  }
+}

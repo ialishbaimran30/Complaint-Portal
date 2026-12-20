@@ -1,7 +1,22 @@
 fastapi
+# Standard extras include the WebSocket implementation used by student notifications.
 uvicorn[standard]
 sqlalchemy
 psycopg[binary]
 pwdlib[argon2]
 python-dotenv
 email-validator
+# Required by FastAPI Form/File/UploadFile routes.
+python-multipart
+# Provides PIL for profile-photo decoding and validation.
+Pillow
+# Resend REST transport and official Svix webhook signature verification.
+httpx
+svix
+# Direct local RAG integration; Python 3.10 resolves a compatible release.
+chromadb
+torch==2.14.1
+transformers==4.46.3
+sentencepiece==0.2.3
+safetensors==0.8.0
+scikit-learn==1.7.2

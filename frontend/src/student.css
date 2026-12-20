@@ -1,0 +1,259 @@
+.student-portal {
+  --purple: var(--uet-blue);
+  --purple-hover: var(--uet-blue-hover);
+  --text: var(--uet-ink);
+  --muted: var(--uet-muted);
+  --border: var(--uet-line);
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  background: #f5f8fc;
+  color: var(--text);
+
+}
+.student-portal, .student-portal * { box-sizing: border-box; }
+.student-portal h1 {  line-height: 1.25;  }
+.student-portal h2 {  line-height: 1.35;  }
+.student-portal h3 {   }
+.student-portal button, .student-portal input, .student-portal select, .student-portal textarea {  }
+.student-portal button, .student-portal a { touch-action: manipulation; }
+.student-portal a { color: var(--purple); text-underline-offset: 3px; }
+.student-portal :focus-visible { outline: 3px solid #1b69a9; outline-offset: 3px; }
+.student-header { position: sticky; top: 0; z-index: 20; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 14px 24px; background: white; border-bottom: 1px solid var(--border); }
+.student-brand { display: flex; gap: 10px; align-items: center;   }
+.student-header-actions { display: flex; gap: 18px; align-items: center; }
+.student-portal .student-menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-left: 6px;  }
+.student-header button { border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--purple); padding: 8px 12px; cursor: pointer; }
+.student-sidebar { position: sticky; top: 79px; align-self: start; display: flex; flex-direction: column; gap: 24px; padding: 24px 16px; border-right: 1px solid var(--border); background: white; height: calc(100dvh - 80px); overflow-y: auto; }
+.student-sidebar nav { display: grid; gap: 10px; }
+.student-sidebar[hidden] { display: none; }
+.student-sidebar a { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 9px; color: var(--text); text-decoration: none; }
+.student-sidebar a.active, .student-sidebar a:hover { background: #fff0ac; color: var(--purple); }
+.student-portal .student-logout { margin-top: auto; padding: 12px 16px; border: 1px solid #e5b7bf; border-radius: 9px; background: #fff7f8; color: #a12b42; text-align: left; cursor: pointer; }
+.profile-required-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #d92d20; flex-shrink: 0; }
+.student-sidebar-closed { grid-template-columns: minmax(0, 1fr); }
+.student-main { min-width: 0; padding: 24px clamp(16px, 3vw, 36px); }
+.student-dashboard { max-width: 1400px; margin: auto; }
+.student-portal .dashboard-heading { margin: 8px 0 28px; }
+.student-portal .primary-button { display: inline-block; text-decoration: none; color: white;  }
+.student-portal .stat-card p {  }
+.student-portal .student-updates { width: 100%; }
+.student-portal .student-updates .updates-list { padding: 0; list-style: none; }
+.student-portal .update-item h3 { margin: 0 0 6px; }
+.student-portal .update-item p {  }
+.student-portal .update-item small, .student-portal small {  }
+.student-success { padding: 14px 18px; border: 1px solid #ccebd4; border-radius: 9px; color: #286440; background: #eef9f1; }
+.student-portal .notification-popup { width: min(380px, calc(100vw - 32px)); max-height: 420px; overflow-y: auto; }
+.student-portal .notification-popup p {  }
+.student-portal .notification-popup ul { padding-left: 20px; }
+.student-portal .my-complaints-page, .student-portal .complaint-detail-page, .student-portal .account-page { padding: 0; }
+.student-portal .my-complaints-heading p, .student-portal .account-heading p, .student-portal .account-form-description {  }
+.student-portal .my-complaints-table th, .student-portal .my-complaints-table td {  }
+.student-portal .my-complaints-table th:nth-child(2) { width: 26%; }
+.student-portal .my-complaints-table th:nth-child(5) { width: 25%; }
+.student-portal .my-complaints-table td:last-child button { margin: 3px 6px 3px 0;  white-space: normal; }
+.student-portal .complaint-status {  white-space: normal; }
+.student-portal .student-qa { margin: 0; }
+.student-qa > div { margin: 0 0 20px; }
+.student-qa dt {  }
+.student-qa dd {  margin: 5px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.student-portal .complaint-summary-info span, .student-portal .complaint-summary-info strong, .student-portal .complaint-information-section p, .student-portal .complaint-timeline-content p {  }
+.student-portal .complaint-timeline-content h4 {  }
+.student-portal .account-info-item span {   }
+.student-portal .account-info-item strong {   }
+.student-portal .account-form-group label {  }
+.student-portal .account-profile-info p, .student-portal .account-member-since {  }
+/* Keep the shared header and sidebar usable while the guided form scrolls. */
+html:has(.student-portal .guided-page), body:has(.student-portal .guided-page), #root:has(.student-portal .guided-page) { height: auto; overflow: auto; }
+.student-portal .guided-page { padding: 0; height: calc(100dvh - 130px); min-height: 450px; max-height: none; }
+.student-portal .guided-heading > p, .student-portal .guided-heading > span, .student-portal .guided-topbar, .student-portal .guided-progress > div {  }
+.student-portal .guided-field label, .student-portal .guided-type-button strong {  }
+.student-portal .guided-type-button small, .student-portal .guided-help-card p, .student-portal .guided-attachment-description, .student-portal .guided-anonymous-option small {  }
+.student-portal .guided-upload-area small, .student-portal .guided-attachment-heading span {  }
+@media (max-width: 850px) {
+  .student-portal { grid-template-columns: 190px minmax(0, 1fr); }
+  .student-sidebar-closed { grid-template-columns: minmax(0, 1fr); }
+  .student-main { padding: 20px 14px; }
+  .student-header { padding: 12px 16px; }
+  .student-account-email {  }
+
+
+}
+@media (max-width: 600px) {
+  .student-portal { grid-template-columns: minmax(0, 1fr); }
+  .student-header { gap: 10px; }
+  .student-brand {  }
+  .student-sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .student-logout { margin-top: 8px; }
+  .student-portal .guided-page { min-height: 560px; }
+}
+@media print {
+  .student-header, .student-sidebar { display: none !important; }
+  .student-portal { display: block; }
+  .student-main { padding: 0; }
+}
+.auth-page.student-auth {  }
+.student-auth .auth-field, .student-auth .auth-subtitle, .student-auth .auth-switch,
+.student-auth .auth-show-password, .student-auth .auth-error, .student-auth .auth-success {  }
+.student-auth .auth-field input, .student-auth .auth-submit {  }
+.student-auth .auth-home, .student-auth .auth-footer {  }
+
+/* Student palette: deep blue, butter yellow and white. */
+.student-portal { --blue: #123b63; --yellow: #fff0ac; --surface: #fff; }
+.student-uet-logo { width: var(--uet-logo-width); height: auto; object-fit: contain; }
+.student-brand { flex-shrink: 0; }
+.student-header-actions { min-width: 0; }
+.student-profile-prompt { position: relative; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.student-account-email { overflow-wrap: anywhere; }
+.student-portal .profile-setup-popup { display: inline-block; padding: 7px 12px; border: 1px solid #dec65d; border-radius: 9px; background: var(--yellow); color: #123b63;   text-decoration: none; }
+.student-sidebar { background: #123b63; border-color: #123b63; }
+.student-sidebar a { color: white; }
+.student-sidebar a.active, .student-sidebar a:hover { color: #123b63; background: var(--yellow); }
+.student-sidebar .profile-required-dot { outline: 2px solid white; }
+.student-sidebar :focus-visible { outline-color: #fff0ac; }
+.student-portal { --student-header-height: 79px; --student-control-height: 52px; grid-template-rows: auto auto 1fr; }
+.student-sidebar-control { grid-column: 1 / -1; grid-row: 2; position: sticky; top: var(--student-header-height); z-index: 19; display: flex; align-items: center; min-height: var(--student-control-height); padding: 4px 16px; background: white; border-bottom: 1px solid var(--uet-line); }
+.student-portal .student-sidebar-control .student-menu-toggle { margin: 0; border: 1px solid var(--uet-line); border-radius: 8px; background: white; color: var(--uet-blue); cursor: pointer; }
+.student-sidebar { grid-row: 3; grid-column: 1; top: calc(var(--student-header-height) + var(--student-control-height)); height: calc(100dvh - var(--student-header-height) - var(--student-control-height)); }
+.student-main { grid-row: 3; grid-column: 2; }
+.student-sidebar-closed .student-main { grid-column: 1; }
+/* Both guided steps use the grid space remaining below the actual header. */
+@media (min-width: 901px) and (min-height: 560px) {
+  html:has(.student-portal .guided-page), body:has(.student-portal .guided-page), #root:has(.student-portal .guided-page) { height: 100dvh; overflow: hidden; }
+  .student-portal:has(.guided-page) { height: 100dvh; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr); overflow: hidden; }
+  .student-portal:has(.guided-page) .student-sidebar { position: static; height: 100%; min-height: 0; align-self: stretch; }
+  .student-main:has(.guided-page) { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding-block: 12px 16px; }
+  .student-portal .guided-page { height: 100%; min-height: 0; max-height: 100%; flex: 1; }
+  .guided-page .guided-form-card { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .guided-page .guided-help-card { min-height: 0; overflow-y: auto; }
+  .guided-choose-concern .guided-form-card { display: flex; flex-direction: column; overflow: hidden; }
+  .guided-choose-concern .guided-form-card h2 { flex-shrink: 0; }
+  .guided-choose-concern .guided-type-list { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+  .guided-choose-concern .guided-type-button { flex-shrink: 0; }
+}
+@media (max-width: 900px), (max-height: 559px) {
+  .student-portal .guided-page { height: auto; min-height: 0; max-height: none; overflow: visible; }
+  .guided-page .guided-container, .guided-page .guided-form-card { height: auto; max-height: none; overflow: visible; }
+  .guided-page .guided-grid { display: block; height: auto; min-height: 0; overflow: visible; flex: none; }
+  .guided-page .guided-type-list { max-height: none; overflow: visible; }
+  .guided-page .guided-help-card { display: none; }
+}
+.student-toast { position: fixed; top: 100px; right: 24px; z-index: 40; display: flex; align-items: center; gap: 18px; max-width: calc(100vw - 32px); padding: 14px 18px; border: 1px solid #79ae8c; border-left: 5px solid #277344; border-radius: 10px; color: #195c34; background: #e5f5e9; box-shadow: 0 10px 28px #123b6326;  }
+.student-toast button { background: transparent; border: 0; color: inherit; cursor: pointer;  }
+.student-portal .my-complaints-footer .student-pagination { margin: 0; }
+@media (max-width: 600px) {
+  .student-portal { --student-header-height: 140px; }
+  .student-sidebar { position: static; grid-row: 3; height: auto; }
+  .student-main { grid-column: 1; grid-row: 4; }
+  .student-sidebar-closed .student-main { grid-row: 3; }
+  .student-toast { top: 16px; right: 16px; }
+}
+.student-portal .student-logout { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 8px 12px; min-height: 40px; border-color: #b72b3a; color: #fff; background: #b42332;   }
+.student-logout:hover { background: #8b1726; }
+.student-portal .student-bell { position: relative; width: 44px; height: 44px; display: grid; place-items: center; padding: 8px; }
+.student-unread-count { position: absolute; inset: -5px -7px auto auto; min-width: 21px; padding: 1px 5px; border-radius: 20px; color: #fff; background: #b42332;   }
+.student-profile-photo { display: block; width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 2px solid #d9e2eb; }
+.student-portal .account-avatar { background: var(--yellow); color: #123b63; width: 82px; height: 82px; }
+.student-portal .statistics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.student-portal .stat-card { border: 1px solid #d9e2eb; border-top: 4px solid #123b63; min-height: 108px; }
+.student-portal .stat-card:last-child { border-top-color: #d5b638; background: #fffbed; }
+.student-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.student-section-heading h2 { margin: 0; }
+.student-portal .student-secondary-button, .student-portal .student-pagination button { display: inline-block; border: 1px solid #b7cadc; border-radius: 8px; padding: 7px 13px; color: #123b63; background: white; text-decoration: none;   cursor: pointer; }
+.student-portal .student-updates .updates-list { gap: 12px; }
+.student-updates .update-item { padding-block: 8px; border-bottom: 1px solid #e5ebf1; }
+.student-updates .update-item:last-child { border-bottom: 0; }
+.student-portal .student-updates .update-item h3, .student-portal .student-updates .update-item p {  margin: 0 0 4px; }
+.student-pagination { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+.student-pagination button:disabled { opacity: .5; cursor: default; }
+.student-update-history .updates-list { list-style: none; padding: 0; }
+.student-portal .notification-popup { color: #172b42; padding: 18px; border-color: #d9e2eb; box-shadow: 0 12px 32px #123b6324; }
+.student-portal .notification-popup .student-notification-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.student-notification-list li { padding: 12px 10px; border-bottom: 1px solid #d9e2eb; border-radius: 6px; }
+.student-notification-list .notification-unread { background: #fffbed; border-left: 3px solid #d5b638; }
+.student-notification-list a {  }
+.student-notification-list p { margin: 5px 0; }
+.notification-actions { display: flex; gap: 8px; margin-top: 9px; }
+.student-portal .notification-actions button {  padding: 5px 8px; }
+.student-portal .content-card, .student-portal .account-section, .student-portal .account-form-card,
+.student-portal .complaint-information-card, .student-portal .complaint-timeline-card,
+.student-portal .my-complaints-table-card { background: white; border-color: #d9e2eb; }
+.student-portal .action-card, .student-portal .complaint-summary-card,
+.student-portal .account-profile-card { background: #fffbed; border-color: #e6d995; }
+.student-portal .action-label { background: #fff0ac; color: #123b63; }
+.student-portal .account-heading h1, .student-portal .account-profile-info h2,
+.student-portal .account-section-heading h2, .student-portal .account-info-item strong,
+.student-portal .account-form-group label, .student-portal .my-complaints-heading h1,
+.student-portal .complaint-information-section h3, .student-portal .complaint-timeline-content h4,
+.student-portal .complaint-information-card h1 { color: #172b42; }
+.student-portal .account-heading p, .student-portal .account-info-item span,
+.student-portal .account-profile-info p, .student-portal .account-member-since,
+.student-portal .complaint-summary-info span, .student-portal .complaint-timeline-content p { color: #526479; }
+.student-portal .account-primary-button, .student-portal .my-complaints-primary,
+.student-portal .complaint-print-button, .student-portal .complaint-attachment button,
+.student-portal .complaint-filter.active { background: #123b63; color: white; border-color: #123b63; }
+.student-portal .account-primary-button:hover, .student-portal .my-complaints-primary:hover { background: #0b2947; }
+.student-portal .account-secondary-button, .student-portal .account-back-button,
+.student-portal .complaint-back-button, .student-portal .complaint-view-button,
+.student-portal .my-complaints-back-link, .student-portal .complaint-filter { color: #123b63; border-color: #b7cadc; }
+.student-portal .account-form-group input, .student-portal .my-complaints-search,
+.student-portal .my-complaints-filters, .student-portal .complaint-attachment { border-color: #c9d7e5; }
+.student-portal .account-form-group input:disabled { background: #f1f5f9; color: #526479; }
+.student-portal .guided-page { --guided-purple: #123b63; --guided-purple-hover: #0b2947; --guided-border: #d9e2eb; --guided-text: #172b42; --guided-muted: #526479; background: #f5f8fc; }
+.student-portal .guided-help-card { background: #fff0ac; border-color: #e0cc77; }
+.student-portal .guided-help-card p, .student-portal .guided-help-card h3 { color: #263d52; }
+.student-portal .guided-type-button:hover, .student-portal .guided-secondary-button:hover,
+.student-portal .guided-upload-area:hover { background: #fffbed; }
+.student-portal .guided-upload-area, .student-portal .guided-anonymous-section { background: #f7fafc; border-color: #b7cadc; }
+.student-portal .guided-upload-icon, .student-portal .guided-attachment-heading span,
+.student-portal .guided-progress > div span, .student-portal .guided-attachment-item button,
+.student-portal .complaint-summary-icon { background: #fff0ac; color: #123b63; }
+.student-portal .guided-progress > div.current span { background: #123b63; color: white; }
+.student-portal .guided-field input:focus, .student-portal .guided-field select:focus,
+.student-portal .guided-field textarea:focus { outline-color: #6e9bc2; border-color: #123b63; }
+.student-portal .complaint-timeline-marker span { background: #123b63; border-color: #dce7f1; }
+.student-portal .complaint-timeline-marker::after { background: #dce7f1; }
+.student-portal .complaint-status.submitted { color: #775000; background: #fff0ac; }
+.student-portal .complaint-status.in_progress { color: #154d81; background: #e1efff; }
+.student-portal .complaint-status.awaiting_review { color: #714c00; background: #ffe7ab; }
+.student-portal .complaint-status.resolved { color: #17613c; background: #ddf4e7; }
+.student-portal .complaint-status.rejected { color: #9a2033; background: #ffe5e9; }
+.student-portal .my-complaints-toolbar { flex-wrap: wrap; }
+.student-portal .my-complaints-search { min-width: 0; width: min(100%, 310px); }
+.student-portal .my-complaints-table-wrapper { overflow: visible; }
+.student-portal .my-complaints-table { min-width: 0; width: 100%; table-layout: fixed; }
+.student-portal .my-complaints-table th { background: #eaf1f8; color: #123b63; }
+.student-portal .my-complaints-table th, .student-portal .my-complaints-table td { padding: 12px 9px;  }
+.student-portal .my-complaints-table th:nth-child(1), .student-portal .my-complaints-table td:nth-child(1) { width: 4%; }
+.student-portal .my-complaints-table th:nth-child(2), .student-portal .my-complaints-table td:nth-child(2) { width: 36%; }
+.student-portal .my-complaints-table th:nth-child(3), .student-portal .my-complaints-table td:nth-child(3) { width: 20%; }
+.student-portal .my-complaints-table th:nth-child(4), .student-portal .my-complaints-table td:nth-child(4) { width: 15%; }
+.student-portal .my-complaints-table th:nth-child(5), .student-portal .my-complaints-table td:nth-child(5) { width: 25%; }
+.complaint-subject-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.complaint-row-actions { display: flex; align-items: center; gap: 7px; }
+.student-portal .my-complaints-table .complaint-row-actions button { margin: 0; padding: 7px 8px;  white-space: nowrap; }
+.auth-page.student-auth { --purple: #123b63; --purple-hover: #0b2947; --text: #172b42; --muted: #526479; --border: #d9e2eb; background: #f5f8fc; }
+.student-auth .auth-info { background: #fff0ac; }
+.student-auth .auth-art { background: #fffbed; border-color: #d6bf55; }
+.student-auth .auth-field input { background: white; }
+@media (max-width: 1100px) {
+  .student-portal .my-complaints-table thead { display: none; }
+  .student-portal .my-complaints-table, .student-portal .my-complaints-table tbody { display: block; }
+  .student-portal .my-complaints-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 12px; gap: 10px 16px; border-bottom: 1px solid #d9e2eb; }
+  .student-portal .my-complaints-table td:nth-child(n) { display: block; width: auto; border: 0; padding: 0; min-width: 0; }
+  .student-portal .my-complaints-table td::before { content: attr(data-label); display: block;   color: #526479; margin-bottom: 4px; }
+  .student-portal .my-complaints-table .complaint-subject, .student-portal .my-complaints-table td:last-child { grid-column: 1 / -1; }
+  .student-portal .my-complaints-table td:first-child { display: none; }
+  .student-header { gap: 10px; }
+  .student-uet-logo { width: var(--uet-logo-width); }
+}
+@media (max-width: 600px) {
+  .student-header { align-items: flex-start; }
+  .student-brand { flex: 1; }
+  .student-header-actions { width: 100%; justify-content: space-between; }
+  .student-account-email {  }
+  .student-profile-prompt { gap: 6px; }
+  .student-portal .statistics-grid { grid-template-columns: minmax(0, 1fr); }
+  .student-portal .notification-popup { position: fixed; top: 140px; right: 12px; max-height: calc(100dvh - 160px); }
+}

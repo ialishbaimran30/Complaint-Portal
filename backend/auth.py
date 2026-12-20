@@ -1,6 +1,8 @@
 import hashlib
 import os
+import re
 import secrets
+from typing import Literal
 import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,6 +18,7 @@ from fastapi import (
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from pwdlib import PasswordHash
 from sqlalchemy import (
+    Boolean,
     DateTime,
     ForeignKey,
     String,
@@ -32,11 +35,15 @@ from sqlalchemy.orm import (
     mapped_column,
     sessionmaker,
 )
+from typing import Literal
 
 logger = logging.getLogger("uvicorn.error")
 # ---------- Environment and database ----------
 
-load_dotenv(Path(__file__).with_name(".env"))
+# Retain names only, never credential values, to diagnose inherited overrides.
+ENV_FILE = Path(__file__).with_name(".env").resolve()
+INHERITED_ENV_NAMES = frozenset(os.environ)
+load_dotenv(ENV_FILE)
 
 FRONTEND_ORIGIN = os.getenv(
     "FRONTEND_ORIGIN",
@@ -77,7 +84,7 @@ router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 class Base(DeclarativeBase):
     pass
 
-
+     
 class User(Base):
     __tablename__ = "users"
 
@@ -87,12 +94,43 @@ class User(Base):
         unique=True,
         index=True,
     )
+    role: Mapped[str] = mapped_column(
+    String(12),
+    default="student",
+    server_default="student",
+    )
 
     password_hash: Mapped[str] = mapped_column(String(255))
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
+    )
+
+    full_name: Mapped[str | None] = mapped_column(
+    String(150),
+    nullable=True
+    )
+
+    student_id: Mapped[str | None] = mapped_column(
+        String(50),
+        nullable=True
+    )
+
+    department: Mapped[str | None] = mapped_column(
+        String(120),
+        nullable=True
+    )
+
+    program: Mapped[str | None] = mapped_column(
+        String(120),
+        nullable=True
+    )
+
+    phone_number: Mapped[str | None] = mapped_column(
+        String(30),
+        nullable=True
     )
 
 
@@ -129,12 +167,49 @@ def get_db():
 class LoginInput(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
+    expected_role: Literal["admin", "hod"] | None = None
 
 
 class SignupInput(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
     confirm_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("email")
+    @classmethod
+    def student_email(cls, value):
+        email = str(value).lower()
+        if not re.fullmatch(r"\d{4}[a-z]{2,}\d+@student\.uet\.edu\.pk", email):
+            raise ValueError("Use your student email, for example 2024ce71@student.uet.edu.pk.")
+        return email
+
+class LoginActivity(Base):
+
+    __tablename__ = "login_activities"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        index=True
+    )
+
+    ip_address: Mapped[str | None] = mapped_column(
+        String(45),
+        nullable=True
+    )
+
+    user_agent: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
 
 
 # ---------- Authentication helpers ----------
@@ -150,11 +225,23 @@ def require_frontend_origin(request: Request):
 def hash_token(token: str):
     return hashlib.sha256(token.encode()).hexdigest()
 
-
+ROLE_DASHBOARDS = {
+    "student": "/dashboard",
+    "admin": "/admin",
+    "hod": "/hod",
+}
 def public_user(user: User):
     return {
         "id": user.id,
         "email": user.email,
+        "role": user.role,
+        "dashboard_path": ROLE_DASHBOARDS[user.role],
+        "full_name": user.full_name,
+        "student_id": user.student_id,
+        "department": user.department,
+        "program": user.program,
+        "phone_number": user.phone_number,
+        "created_at": user.created_at,
     }
 
 
@@ -228,19 +315,22 @@ def get_current_user(
 
     user = db.get(User, session.user_id)
 
-    if not user:
+    if not user or not user.is_active:
         raise HTTPException(
             status_code=401,
             detail="Please log in to continue.",
         )
 
     return user
-
+def get_current_student(user: User = Depends(get_current_user)):
+    if user.role != "student":
+        raise HTTPException(403, "Student account required.")
+    return user
 
 # ---------- Page content ----------
 
 @router.get("/page/{mode}")
-def get_auth_page(mode: str, response: Response):
+def get_auth_page(mode: str, response: Response, as_admin: bool = False,as_role: Literal["admin", "hod"] | None = None,):
     if mode not in {"login", "signup"}:
         raise HTTPException(
             status_code=404,
@@ -249,6 +339,11 @@ def get_auth_page(mode: str, response: Response):
 
     response.headers["Cache-Control"] = "no-store"
     signup = mode == "signup"
+    staff_role = (as_role or ("admin" if as_admin else None)) if mode == "login" else None
+    staff_title = {
+        "admin": "Sign in as Admin",
+        "hod": "HOD sign in",
+    }.get(staff_role)    
 
         # Email and password appear on BOTH login and signup.
     fields = [
@@ -256,7 +351,7 @@ def get_auth_page(mode: str, response: Response):
             "name": "email",
             "label": "University email",
             "type": "email",
-            "placeholder": "name@university.edu",
+            "placeholder": "name@university.edu" if staff_role else "2024ce71@student.uet.edu.pk",
             "autocomplete": "email",
             "max_length": 320,
         },
@@ -297,11 +392,19 @@ def get_auth_page(mode: str, response: Response):
         "home_label": "← Back to home",
         "eyebrow": "Student complaint portal",
         "title": (
-            "Create your account" if signup else "Welcome back"
+            "Create your account" if signup  else staff_title if staff_role else "Welcome back"
         ),
         "subtitle": (
             "Join UniVoice and make your voice heard."
             if signup else "Log in to your UniVoice account."
+        ),
+        "admin_notice": (
+            {
+                "title": "Administrator access"  if staff_role == "admin" else "HOD access",
+                "description": "Use your assigned university account.",
+            }
+            if staff_role
+            else None
         ),
         "fields": fields,
         "show_password_label": "Show password",
@@ -371,11 +474,15 @@ def signup(
     user = User(
         email=email,
         password_hash=password_hasher.hash(data.password),
+        role="student",
     )
 
     db.add(user)
 
     try:
+        db.flush()
+        from recovery.models import StudentRecovery
+        db.add(StudentRecovery(user_id=user.id, requires_backup_verification=True))
         db.commit()
 
     except IntegrityError as exc:
@@ -439,20 +546,36 @@ def login(
         user.password_hash if user else dummy_hash,
     )
 
-    if not user or not valid:
+    if not user or not valid or not user.is_active:
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password.",
         )
+    if data.expected_role is not None and user.role != data.expected_role:
+        raise HTTPException(
+            status_code=403,
+            detail="Please sign in with an " + data.expected_role + " account.",
+        )
 
     create_session(request, response, db, user)
+    login_activity = LoginActivity(
+        user_id=user.id,
+        ip_address=(
+            request.client.host
+            if request.client else None
+        ),
+        user_agent=request.headers.get("user-agent")
+    )
+
+    db.add(login_activity)
+    db.commit()
     response.headers["Cache-Control"] = "no-store"
 
     return {
         "message": "You are now logged in.",
         "user": public_user(user),
     }
-
+   
 
 # ---------- Current user ----------
 

@@ -1,0 +1,11 @@
+.uvi-hod-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.uvi-badge.uvi-hod-escalated { color: #754608; background: #fff0cc; }
+.uvi-hod-notifications { position: relative; }
+.uvi-hod-alerts { position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 8px); width: min(340px, calc(100vw - 32px)); max-height: 350px; overflow: auto; box-shadow: 0 12px 36px #2520361a; }
+.uvi-hod-alerts ul { padding: 0; margin: 0; list-style: none; }
+.uvi-hod-alerts li + li { border-top: 1px solid var(--uvi-line); margin-top: 10px; padding-top: 10px; }
+.uvi .uvi-actions button[aria-pressed="true"]:not(.uvi-primary) { background: var(--uvi-soft); color: var(--uvi-brand); }
+@media (max-width: 640px) {
+  .uvi-hod-notifications { position: static; }
+  .uvi-hod-alerts { position: fixed; inset: 68px 16px auto; width: auto; }
+}

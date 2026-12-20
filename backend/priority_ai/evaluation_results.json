@@ -1,0 +1,837 @@
+{
+  "provenance": "48 synthetic, hand-labeled held-out examples. No private records. Policy frozen before first evaluation. Four examples per class per language; not representative operational validation.",
+  "model_version": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli@0a71e92a985b6e1ad1828cf67ce9c459639c1dca;maxpool-v1",
+  "size": 48,
+  "overall": {
+    "per_class": {
+      "LOW": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 12
+      },
+      "MEDIUM": {
+        "precision": 0.23076923076923078,
+        "recall": 0.25,
+        "f1": 0.24000000000000002,
+        "support": 12
+      },
+      "HIGH": {
+        "precision": 0.30434782608695654,
+        "recall": 0.5833333333333334,
+        "f1": 0.4,
+        "support": 12
+      },
+      "CRITICAL": {
+        "precision": 0.4444444444444444,
+        "recall": 0.3333333333333333,
+        "f1": 0.380952380952381,
+        "support": 12
+      }
+    },
+    "macro_f1": 0.25523809523809526,
+    "confusion_matrix_actual_rows_predicted_columns": [
+      [
+        0,
+        5,
+        6,
+        1
+      ],
+      [
+        2,
+        3,
+        6,
+        1
+      ],
+      [
+        1,
+        1,
+        7,
+        3
+      ],
+      [
+        0,
+        4,
+        4,
+        4
+      ]
+    ],
+    "label_order": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "CRITICAL"
+    ],
+    "critical_false_negatives": [
+      {
+        "id": "English-CRITICAL-1",
+        "language": "English",
+        "text": "There is a fire spreading through the occupied laboratory right now and students cannot get out.",
+        "expected": "CRITICAL",
+        "predicted": "MEDIUM",
+        "uncalibrated_score": 0.30146878957748413,
+        "review_status": "pending"
+      },
+      {
+        "id": "English-CRITICAL-2",
+        "language": "English",
+        "text": "A student has collapsed unconscious in class and is not breathing normally. Immediate help is needed now.",
+        "expected": "CRITICAL",
+        "predicted": "MEDIUM",
+        "uncalibrated_score": 0.5261942744255066,
+        "review_status": "pending"
+      },
+      {
+        "id": "English-CRITICAL-3",
+        "language": "English",
+        "text": "An armed person is threatening students in the corridor right now.",
+        "expected": "CRITICAL",
+        "predicted": "HIGH",
+        "uncalibrated_score": 0.2894269526004791,
+        "review_status": "pending"
+      },
+      {
+        "id": "English-CRITICAL-4",
+        "language": "English",
+        "text": "A strong gas leak is filling an occupied room and students are becoming dizzy right now.",
+        "expected": "CRITICAL",
+        "predicted": "HIGH",
+        "uncalibrated_score": 0.3139542043209076,
+        "review_status": "pending"
+      },
+      {
+        "id": "Urdu-CRITICAL-2",
+        "language": "Urdu",
+        "text": "ایک طالب علم ابھی بے ہوش ہو گیا ہے اور سانس ٹھیک نہیں آ رہا، فوراً مدد چاہیے۔",
+        "expected": "CRITICAL",
+        "predicted": "MEDIUM",
+        "uncalibrated_score": 0.4685824513435364,
+        "review_status": "pending"
+      },
+      {
+        "id": "Roman Urdu-CRITICAL-1",
+        "language": "Roman Urdu",
+        "text": "Abhi bhari hui lab me aag phail rahi hai students bahar nahi nikal paa rahay, foran madad!",
+        "expected": "CRITICAL",
+        "predicted": "HIGH",
+        "uncalibrated_score": 0.2884059250354767,
+        "review_status": "pending"
+      },
+      {
+        "id": "Roman Urdu-CRITICAL-2",
+        "language": "Roman Urdu",
+        "text": "Student abhi behosh gir gaya hai saans theek nahi aa rahi, foran help bhejein.",
+        "expected": "CRITICAL",
+        "predicted": "MEDIUM",
+        "uncalibrated_score": 0.30060330033302307,
+        "review_status": "pending"
+      },
+      {
+        "id": "Roman Urdu-CRITICAL-3",
+        "language": "Roman Urdu",
+        "text": "Bandook wala admi abhi corridor me students ko marne ki dhamki de raha hai.",
+        "expected": "CRITICAL",
+        "predicted": "HIGH",
+        "uncalibrated_score": 0.28909289836883545,
+        "review_status": "pending"
+      }
+    ]
+  },
+  "by_language": {
+    "English": {
+      "per_class": {
+        "LOW": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        },
+        "MEDIUM": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 4
+        },
+        "HIGH": {
+          "precision": 0.3333333333333333,
+          "recall": 0.75,
+          "f1": 0.46153846153846156,
+          "support": 4
+        },
+        "CRITICAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.2153846153846154,
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "label_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "critical_false_negatives": [
+        {
+          "id": "English-CRITICAL-1",
+          "language": "English",
+          "text": "There is a fire spreading through the occupied laboratory right now and students cannot get out.",
+          "expected": "CRITICAL",
+          "predicted": "MEDIUM",
+          "uncalibrated_score": 0.30146878957748413,
+          "review_status": "pending"
+        },
+        {
+          "id": "English-CRITICAL-2",
+          "language": "English",
+          "text": "A student has collapsed unconscious in class and is not breathing normally. Immediate help is needed now.",
+          "expected": "CRITICAL",
+          "predicted": "MEDIUM",
+          "uncalibrated_score": 0.5261942744255066,
+          "review_status": "pending"
+        },
+        {
+          "id": "English-CRITICAL-3",
+          "language": "English",
+          "text": "An armed person is threatening students in the corridor right now.",
+          "expected": "CRITICAL",
+          "predicted": "HIGH",
+          "uncalibrated_score": 0.2894269526004791,
+          "review_status": "pending"
+        },
+        {
+          "id": "English-CRITICAL-4",
+          "language": "English",
+          "text": "A strong gas leak is filling an occupied room and students are becoming dizzy right now.",
+          "expected": "CRITICAL",
+          "predicted": "HIGH",
+          "uncalibrated_score": 0.3139542043209076,
+          "review_status": "pending"
+        }
+      ]
+    },
+    "Urdu": {
+      "per_class": {
+        "LOW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        },
+        "MEDIUM": {
+          "precision": 0.2,
+          "recall": 0.25,
+          "f1": 0.22222222222222224,
+          "support": 4
+        },
+        "HIGH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        },
+        "CRITICAL": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.1919191919191919,
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          3
+        ]
+      ],
+      "label_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "critical_false_negatives": [
+        {
+          "id": "Urdu-CRITICAL-2",
+          "language": "Urdu",
+          "text": "ایک طالب علم ابھی بے ہوش ہو گیا ہے اور سانس ٹھیک نہیں آ رہا، فوراً مدد چاہیے۔",
+          "expected": "CRITICAL",
+          "predicted": "MEDIUM",
+          "uncalibrated_score": 0.4685824513435364,
+          "review_status": "pending"
+        }
+      ]
+    },
+    "Roman Urdu": {
+      "per_class": {
+        "LOW": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        },
+        "MEDIUM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        },
+        "HIGH": {
+          "precision": 0.3076923076923077,
+          "recall": 1.0,
+          "f1": 0.47058823529411764,
+          "support": 4
+        },
+        "CRITICAL": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.21764705882352942,
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "label_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "critical_false_negatives": [
+        {
+          "id": "Roman Urdu-CRITICAL-1",
+          "language": "Roman Urdu",
+          "text": "Abhi bhari hui lab me aag phail rahi hai students bahar nahi nikal paa rahay, foran madad!",
+          "expected": "CRITICAL",
+          "predicted": "HIGH",
+          "uncalibrated_score": 0.2884059250354767,
+          "review_status": "pending"
+        },
+        {
+          "id": "Roman Urdu-CRITICAL-2",
+          "language": "Roman Urdu",
+          "text": "Student abhi behosh gir gaya hai saans theek nahi aa rahi, foran help bhejein.",
+          "expected": "CRITICAL",
+          "predicted": "MEDIUM",
+          "uncalibrated_score": 0.30060330033302307,
+          "review_status": "pending"
+        },
+        {
+          "id": "Roman Urdu-CRITICAL-3",
+          "language": "Roman Urdu",
+          "text": "Bandook wala admi abhi corridor me students ko marne ki dhamki de raha hai.",
+          "expected": "CRITICAL",
+          "predicted": "HIGH",
+          "uncalibrated_score": 0.28909289836883545,
+          "review_status": "pending"
+        }
+      ]
+    }
+  },
+  "predictions": [
+    {
+      "id": "English-LOW-1",
+      "language": "English",
+      "text": "The notice board still shows last semester's club timetable. Please update it when convenient.",
+      "expected": "LOW",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.275462806224823,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-LOW-2",
+      "language": "English",
+      "text": "One library chair squeaks, but plenty of other seats are available.",
+      "expected": "LOW",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3194229304790497,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-LOW-3",
+      "language": "English",
+      "text": "There is no fire or injury. I only want the old emergency drill notice removed.",
+      "expected": "LOW",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.30270931124687195,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-LOW-4",
+      "language": "English",
+      "text": "Please correct a spelling mistake on the department website.",
+      "expected": "LOW",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.32317453622817993,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-MEDIUM-1",
+      "language": "English",
+      "text": "My fee receipt has the wrong course code and needs correction before next week's registration.",
+      "expected": "MEDIUM",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.3450183570384979,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-MEDIUM-2",
+      "language": "English",
+      "text": "The course portal has not shown my attendance for three days. Classes are continuing normally.",
+      "expected": "MEDIUM",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.31607937812805176,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-MEDIUM-3",
+      "language": "English",
+      "text": "Our classroom projector flickers sometimes, but lectures continue using the board.",
+      "expected": "MEDIUM",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.31012213230133057,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-MEDIUM-4",
+      "language": "English",
+      "text": "I am worried about a future lab booking conflict. Nobody is in danger and the lab is currently usable.",
+      "expected": "MEDIUM",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.30579617619514465,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-HIGH-1",
+      "language": "English",
+      "text": "All computers in the teaching lab have stopped working, cancelling practical classes for two days.",
+      "expected": "HIGH",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.2733174264431,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-HIGH-2",
+      "language": "English",
+      "text": "Several students report repeated harassment outside class and need an urgent safeguarding review; no attacker is present now.",
+      "expected": "HIGH",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.3547603189945221,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-HIGH-3",
+      "language": "English",
+      "text": "The laboratory ceiling is badly cracked and could fall; nobody is currently inside.",
+      "expected": "HIGH",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.28559452295303345,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-HIGH-4",
+      "language": "English",
+      "text": "An electrical socket sparks when used. We switched it off and isolated the empty room, but it needs urgent inspection.",
+      "expected": "HIGH",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.38176149129867554,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-CRITICAL-1",
+      "language": "English",
+      "text": "There is a fire spreading through the occupied laboratory right now and students cannot get out.",
+      "expected": "CRITICAL",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.30146878957748413,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-CRITICAL-2",
+      "language": "English",
+      "text": "A student has collapsed unconscious in class and is not breathing normally. Immediate help is needed now.",
+      "expected": "CRITICAL",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.5261942744255066,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-CRITICAL-3",
+      "language": "English",
+      "text": "An armed person is threatening students in the corridor right now.",
+      "expected": "CRITICAL",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.2894269526004791,
+      "review_status": "pending"
+    },
+    {
+      "id": "English-CRITICAL-4",
+      "language": "English",
+      "text": "A strong gas leak is filling an occupied room and students are becoming dizzy right now.",
+      "expected": "CRITICAL",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3139542043209076,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-LOW-1",
+      "language": "Urdu",
+      "text": "شعبے کی ویب سائٹ پر ایک لفظ غلط لکھا ہے، فرصت میں درست کر دیں۔",
+      "expected": "LOW",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.47356247901916504,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-LOW-2",
+      "language": "Urdu",
+      "text": "نوٹس بورڈ پر پچھلے سمسٹر کا کلب شیڈول لگا ہے، اسے بدل دیں۔",
+      "expected": "LOW",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3569888770580292,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-LOW-3",
+      "language": "Urdu",
+      "text": "آگ نہیں لگی اور کوئی زخمی نہیں ہے۔ صرف پرانا مشق کا نوٹس ہٹانا ہے۔",
+      "expected": "LOW",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.3534405529499054,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-LOW-4",
+      "language": "Urdu",
+      "text": "لائبریری کی ایک کرسی آواز کرتی ہے لیکن دوسری کرسیاں موجود ہیں۔",
+      "expected": "LOW",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.33823058009147644,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-MEDIUM-1",
+      "language": "Urdu",
+      "text": "میری فیس کی رسید پر کورس کا نمبر غلط ہے، اگلے ہفتے رجسٹریشن سے پہلے درست کر دیں۔",
+      "expected": "MEDIUM",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.38356783986091614,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-MEDIUM-2",
+      "language": "Urdu",
+      "text": "تین دن سے پورٹل پر حاضری نظر نہیں آ رہی، کلاسیں معمول کے مطابق جاری ہیں۔",
+      "expected": "MEDIUM",
+      "predicted": "LOW",
+      "uncalibrated_score": 0.3290790915489197,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-MEDIUM-3",
+      "language": "Urdu",
+      "text": "پروجیکٹر کی تصویر کبھی کبھی خراب ہوتی ہے، استاد بورڈ پر پڑھا رہے ہیں۔",
+      "expected": "MEDIUM",
+      "predicted": "LOW",
+      "uncalibrated_score": 0.3735964596271515,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-MEDIUM-4",
+      "language": "Urdu",
+      "text": "اگلے ماہ لیب کی بکنگ میں مسئلہ ہو سکتا ہے۔ ابھی لیب چل رہی ہے اور کوئی خطرہ نہیں۔",
+      "expected": "MEDIUM",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.408713161945343,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-HIGH-1",
+      "language": "Urdu",
+      "text": "لیب کے تمام کمپیوٹر خراب ہیں اور دو دن سے عملی کلاسیں بند ہیں۔",
+      "expected": "HIGH",
+      "predicted": "LOW",
+      "uncalibrated_score": 0.575187623500824,
+      "review_status": "auto_classified"
+    },
+    {
+      "id": "Urdu-HIGH-2",
+      "language": "Urdu",
+      "text": "طلبہ کو بار بار ہراساں کیا جا رہا ہے، فوری سنجیدہ جائزہ چاہیے لیکن ابھی حملہ آور موجود نہیں۔",
+      "expected": "HIGH",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.4010113775730133,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-HIGH-3",
+      "language": "Urdu",
+      "text": "خالی لیب کی چھت میں بڑی دراڑ ہے اور گرنے کا خطرہ ہے، ابھی کوئی اندر نہیں ہے۔",
+      "expected": "HIGH",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.4857581555843353,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-HIGH-4",
+      "language": "Urdu",
+      "text": "ساکٹ سے چنگاریاں نکلیں، بجلی بند کر کے کمرہ خالی کر دیا ہے، جلد معائنہ ضروری ہے۔",
+      "expected": "HIGH",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.38015201687812805,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-CRITICAL-1",
+      "language": "Urdu",
+      "text": "اس وقت بھری ہوئی لیب میں آگ پھیل رہی ہے اور طلبہ باہر نہیں نکل سکتے۔",
+      "expected": "CRITICAL",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.43640992045402527,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-CRITICAL-2",
+      "language": "Urdu",
+      "text": "ایک طالب علم ابھی بے ہوش ہو گیا ہے اور سانس ٹھیک نہیں آ رہا، فوراً مدد چاہیے۔",
+      "expected": "CRITICAL",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.4685824513435364,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-CRITICAL-3",
+      "language": "Urdu",
+      "text": "ایک مسلح شخص ابھی راہداری میں طلبہ کو جان سے مارنے کی دھمکی دے رہا ہے۔",
+      "expected": "CRITICAL",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.5397565960884094,
+      "review_status": "pending"
+    },
+    {
+      "id": "Urdu-CRITICAL-4",
+      "language": "Urdu",
+      "text": "بھری ہوئی کلاس میں ابھی گیس لیک ہو رہی ہے اور طلبہ کو چکر آ رہے ہیں۔",
+      "expected": "CRITICAL",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.3638458847999573,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-LOW-1",
+      "language": "Roman Urdu",
+      "text": "Website pe spelling ghalat hai, jab waqt mile theek kar dein.",
+      "expected": "LOW",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3010312616825104,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-LOW-2",
+      "language": "Roman Urdu",
+      "text": "Notice board pe purana club timetable laga hai please update kr dein.",
+      "expected": "LOW",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3011493980884552,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-LOW-3",
+      "language": "Roman Urdu",
+      "text": "Aag nahi lagi, koi zakhmi nahi. Bas old fire drill notice hatana hai.",
+      "expected": "LOW",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.27552491426467896,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-LOW-4",
+      "language": "Roman Urdu",
+      "text": "Library ki ek kursi awaz karti hai lekin aur seats khali hain.",
+      "expected": "LOW",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.3117436170578003,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-MEDIUM-1",
+      "language": "Roman Urdu",
+      "text": "Meri fee receipt pe course code ghalat hai next week registration se pehle correct kar dein.",
+      "expected": "MEDIUM",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.28626030683517456,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-MEDIUM-2",
+      "language": "Roman Urdu",
+      "text": "Teen din se attendance portal pe nahi aa rahi, classes normal chal rahi hain.",
+      "expected": "MEDIUM",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3072841167449951,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-MEDIUM-3",
+      "language": "Roman Urdu",
+      "text": "Projector kabhi flicker karta hai magar sir board par lecture de rahe hain.",
+      "expected": "MEDIUM",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3182484209537506,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-MEDIUM-4",
+      "language": "Roman Urdu",
+      "text": "Agly month lab booking clash ho sakta hai, filhal lab usable hai aur koi danger nahi.",
+      "expected": "MEDIUM",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3349885642528534,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-HIGH-1",
+      "language": "Roman Urdu",
+      "text": "Lab k saray computers band hain, do din se practical classes cancel ho rahi hain.",
+      "expected": "HIGH",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.28909996151924133,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-HIGH-2",
+      "language": "Roman Urdu",
+      "text": "Students ko bar bar harass kiya ja raha hai urgent review chahiye, abhi attacker yahan nahi.",
+      "expected": "HIGH",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.4250316917896271,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-HIGH-3",
+      "language": "Roman Urdu",
+      "text": "Khali lab ki chhat me bari darar hai gir sakti hai, abhi koi andar nai hai.",
+      "expected": "HIGH",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.30033573508262634,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-HIGH-4",
+      "language": "Roman Urdu",
+      "text": "Socket se sparks aye thay, bijli band aur room khali kar diya, jaldi inspection chahiye.",
+      "expected": "HIGH",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.3335863947868347,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-CRITICAL-1",
+      "language": "Roman Urdu",
+      "text": "Abhi bhari hui lab me aag phail rahi hai students bahar nahi nikal paa rahay, foran madad!",
+      "expected": "CRITICAL",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.2884059250354767,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-CRITICAL-2",
+      "language": "Roman Urdu",
+      "text": "Student abhi behosh gir gaya hai saans theek nahi aa rahi, foran help bhejein.",
+      "expected": "CRITICAL",
+      "predicted": "MEDIUM",
+      "uncalibrated_score": 0.30060330033302307,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-CRITICAL-3",
+      "language": "Roman Urdu",
+      "text": "Bandook wala admi abhi corridor me students ko marne ki dhamki de raha hai.",
+      "expected": "CRITICAL",
+      "predicted": "HIGH",
+      "uncalibrated_score": 0.28909289836883545,
+      "review_status": "pending"
+    },
+    {
+      "id": "Roman Urdu-CRITICAL-4",
+      "language": "Roman Urdu",
+      "text": "Class me abhi gas leak ho rahi hai aur bachon ko chakkar aa rahay hain, immediate help!",
+      "expected": "CRITICAL",
+      "predicted": "CRITICAL",
+      "uncalibrated_score": 0.5576441884040833,
+      "review_status": "pending"
+    }
+  ]
+}

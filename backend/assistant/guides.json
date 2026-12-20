@@ -1,0 +1,527 @@
+[
+  {
+    "id": "student-file",
+    "role": "student",
+    "topic": "filing",
+    "title": "File a complaint",
+    "question_en": "How do I file a complaint?",
+    "question_ur": "Main complaint kaise file karun?",
+    "terms": [
+      "file",
+      "submit",
+      "filing",
+      "darj",
+      "shikayat kar",
+      "report"
+    ],
+    "en": [
+      "Open Dashboard and select File a complaint.",
+      "Choose Academic Concern, Campus Facilities, Safety & Wellbeing, or Student Services.",
+      "Answer the category questions and the required Tell us what happened field. Each written field allows at most 255 words; shorter character limits still apply.",
+      "Optionally attach evidence or select anonymous submission, then submit once. Keep the actual tracking ID shown in the confirmation."
+    ],
+    "ur": [
+      "Dashboard kholen aur File a complaint par click karen.",
+      "Apni concern category chunen: Academic Concern, Campus Facilities, Safety & Wellbeing ya Student Services.",
+      "Category ke sawalon aur zaroori Tell us what happened field ka jawab den. Har likhe hue jawab ki had 255 alfaaz hai; chhoti character limits bhi lagu hain.",
+      "Zaroorat ho to evidence lagayen ya anonymous option chunen, phir aik baar submit karen. Confirmation wala asal tracking ID sambhal kar rakhen."
+    ],
+    "links": [
+      {
+        "label": "File a Complaint",
+        "path": "/file-complaint"
+      }
+    ]
+  },
+  {
+    "id": "student-profile",
+    "role": "student",
+    "topic": "profile",
+    "title": "Set up your profile",
+    "question_en": "How do I set up or edit my profile?",
+    "question_ur": "Main apna profile kaise mukammal ya edit karun?",
+    "terms": [
+      "profile",
+      "account",
+      "name",
+      "phone",
+      "photo",
+      "tasveer"
+    ],
+    "en": [
+      "Open My Account and select Edit Profile.",
+      "Save your full name. A phone number and profile photo are optional.",
+      "For a new account, enter an accessible Backup Email different from your university login and save. Confirm the link sent to that address.",
+      "Setup reminders remain until required saved fields and backup verification are complete. Existing accounts can add a backup voluntarily.",
+      "If you change a verified backup, the old address stays active for recovery until the new address is verified. Use Resend verification in Edit Profile if needed."
+    ],
+    "ur": [
+      "My Account se Edit Profile kholen.",
+      "Apna poora naam save karen. Phone aur profile photo optional hain.",
+      "Naye account ke liye university login se mukhtalif accessible Backup Email save karen aur us address par aya link confirm karen.",
+      "Required fields aur backup verification poori hone tak reminders rehte hain. Purane accounts backup apni marzi se add kar sakte hain.",
+      "Backup badalne par purana verified address naye address ki tasdeeq tak recovery ke liye active rehta hai. Zaroorat par Edit Profile se verification dobara mangwayen."
+    ],
+    "links": [
+      {
+        "label": "Edit Profile",
+        "path": "/account/edit"
+      }
+    ]
+  },
+  {
+    "id": "student-evidence",
+    "role": "student",
+    "topic": "evidence",
+    "title": "Attach supporting evidence",
+    "question_en": "How do I attach evidence?",
+    "question_ur": "Main evidence ya file kaise attach karun?",
+    "terms": [
+      "evidence",
+      "attach",
+      "upload",
+      "pdf",
+      "screenshot",
+      "saboot",
+      "file lag"
+    ],
+    "en": [
+      "On Share Details, use Choose supporting files.",
+      "Evidence is optional: at most three files, each no larger than 5 MB. Accepted formats are PDF, JPG, JPEG, PNG and WEBP.",
+      "Remove an incorrect selection before submitting. Check any file validation message.",
+      "Never place passwords or other secrets in your complaint or evidence."
+    ],
+    "ur": [
+      "Share Details mein Choose supporting files par click karen.",
+      "Evidence optional hai: zyada se zyada teen files, har file 5 MB tak. PDF, JPG, JPEG, PNG aur WEBP manzoor hain.",
+      "Ghalat file ko submit karne se pehle hata den. File validation ka paigham parhen.",
+      "Complaint ya evidence mein password ya doosre secrets na likhen."
+    ],
+    "links": [
+      {
+        "label": "File a Complaint",
+        "path": "/file-complaint"
+      }
+    ]
+  },
+  {
+    "id": "student-tracking",
+    "role": "student",
+    "topic": "tracking",
+    "title": "Track your complaints",
+    "question_en": "How do I track a complaint?",
+    "question_ur": "Main apni complaint ka status kaise dekhun?",
+    "terms": [
+      "track",
+      "status",
+      "progress",
+      "peshraft",
+      "tracking"
+    ],
+    "en": [
+      "Open My Complaints and use search or the status tabs.",
+      "Open View Details or a more link to see the complete complaint and visible update history.",
+      "Dashboard Latest Updates shows the four newest visible events; View All opens the full paginated history.",
+      "Ask UniVoice can look up your own tracking ID or your latest complaint. Its database lookup works without local AI."
+    ],
+    "ur": [
+      "My Complaints kholen aur search ya status tabs istemal karen.",
+      "Mukammal complaint aur updates ke liye View Details ya more link kholen.",
+      "Dashboard ke Latest Updates mein chaar naye visible events hain. View All se poori paginated history khulti hai.",
+      "Ask UniVoice ko apna tracking ID den ya apni latest complaint poochhen. Database lookup local AI band hone par bhi chalta hai."
+    ],
+    "links": [
+      {
+        "label": "My Complaints",
+        "path": "/my-complaints"
+      },
+      {
+        "label": "Update history",
+        "path": "/updates"
+      }
+    ]
+  },
+  {
+    "id": "student-notifications",
+    "role": "student",
+    "topic": "notifications",
+    "title": "Notifications and email milestones",
+    "question_en": "How do notifications and email tracking work?",
+    "question_ur": "Notifications aur email tracking kaise kaam karti hai?",
+    "terms": [
+      "notification",
+      "bell",
+      "email",
+      "open detected",
+      "viewed",
+      "paigham"
+    ],
+    "en": [
+      "Open the notification bell for your visible complaint updates. You can mark notifications read or dismiss them.",
+      "Dismissal does not delete the original update from the complaint history.",
+      "Email sent, delivered, open detected, and HOD portal view are separate milestones and appear only when recorded.",
+      "An email open signal is not proof the HOD read or reviewed the complaint. Email tracking may be unavailable."
+    ],
+    "ur": [
+      "Apni visible complaint updates ke liye bell kholen. Notification ko read mark ya dismiss kar sakte hain.",
+      "Dismiss karne se asal complaint history ka update delete nahin hota.",
+      "Email sent, delivered, open detected aur HOD portal view alag milestones hain; sirf recorded hone par dikhte hain.",
+      "Email open ka signal is baat ka saboot nahin ke HOD ne complaint parhi ya review ki. Email tracking na bhi ho sakti hai."
+    ],
+    "links": [
+      {
+        "label": "Update history",
+        "path": "/updates"
+      }
+    ]
+  },
+  {
+    "id": "student-escalation",
+    "role": "student",
+    "topic": "escalation",
+    "title": "Acceptance and HOD escalation",
+    "question_en": "When does a complaint reach the HOD?",
+    "question_ur": "Complaint HOD tak kab escalate hoti hai?",
+    "terms": [
+      "escalat",
+      "hod",
+      "accept",
+      "reject",
+      "department"
+    ],
+    "en": [
+      "Admin opens and acknowledges a complaint, then accepts it or rejects it with a reason.",
+      "Acceptance schedules the next escalation step; opening and acknowledgement alone do not schedule it.",
+      "The automatic worker routes eligible accepted open complaints to the designated HOD. You can follow the visible status and updates.",
+      "Rejected, resolved and already escalated cases are skipped. Missing routing or acceptance records require staff attention."
+    ],
+    "ur": [
+      "Admin complaint khol kar acknowledge karta hai, phir accept karta hai ya wajah ke saath reject karta hai.",
+      "Acceptance ke baad escalation schedule hoti hai; sirf kholne ya acknowledge karne se schedule nahin hoti.",
+      "Automatic worker eligible accepted open case ko designated HOD tak bhejta hai. Portal mein status aur visible updates dekhen.",
+      "Rejected, resolved aur already escalated cases skip hote hain. Routing ya acceptance record na ho to staff ko dekhna hoga."
+    ],
+    "links": [
+      {
+        "label": "My Complaints",
+        "path": "/my-complaints"
+      }
+    ]
+  },
+  {
+    "id": "admin-review",
+    "role": "admin",
+    "topic": "review",
+    "title": "Acknowledge and accept complaints",
+    "question_en": "How do I acknowledge and accept a complaint?",
+    "question_ur": "Main complaint ko acknowledge aur accept kaise karun?",
+    "terms": [
+      "acknowledg",
+      "accept",
+      "review",
+      "screen",
+      "approve"
+    ],
+    "en": [
+      "Open the complaint details from the Admin inbox. Opening full details marks that complaint read for your Admin account.",
+      "Select Acknowledge complaint before accepting or rejecting.",
+      "Select Accept to record the acceptance timestamp. Acceptance alone does not make the student status In Progress.",
+      "Bulk acceptance or rejection requires every selected complaint to have been opened and acknowledged. Ask UniVoice cannot perform any action."
+    ],
+    "ur": [
+      "Admin inbox se complaint ki full details kholen. Is se aap ke Admin account mein woh complaint read hoti hai.",
+      "Accept ya reject karne se pehle Acknowledge complaint chunen.",
+      "Accept se acceptance timestamp record hota hai. Sirf acceptance se student status In Progress nahin hota.",
+      "Bulk accept ya reject se pehle har selected complaint ko kholna aur acknowledge karna zaroori hai. Ask UniVoice koi action perform nahin karta."
+    ],
+    "links": [
+      {
+        "label": "Admin inbox",
+        "path": "/admin"
+      }
+    ]
+  },
+  {
+    "id": "admin-reject",
+    "role": "admin",
+    "topic": "rejection",
+    "title": "Reject with a reason",
+    "question_en": "How do I reject a complaint?",
+    "question_ur": "Main complaint reject kaise karun?",
+    "terms": [
+      "reject",
+      "rejection",
+      "reason",
+      "wajah"
+    ],
+    "en": [
+      "Open and acknowledge the complaint, then select Reject.",
+      "In the popup, enter a non-blank reason of at most 255 words and within the existing character limit.",
+      "Confirm Rejection saves it; Cancel makes no change. A failed request keeps the popup and reason available.",
+      "The more link closes the popup and opens or focuses full details; it never confirms rejection. Rejected cases do not escalate."
+    ],
+    "ur": [
+      "Complaint kholen aur acknowledge karen, phir Reject chunen.",
+      "Popup mein wajah likhen: khali na ho, 255 alfaaz se zyada na ho aur character limit ke andar ho.",
+      "Confirm Rejection save karta hai; Cancel se koi tabdeeli nahin hoti. Request fail ho to popup aur likhi wajah rehti hai.",
+      "More link popup band kar ke full details kholta ya focus karta hai; rejection confirm nahin karta. Rejected case escalate nahin hota."
+    ],
+    "links": [
+      {
+        "label": "Admin inbox",
+        "path": "/admin"
+      }
+    ]
+  },
+  {
+    "id": "admin-escalation",
+    "role": "admin",
+    "topic": "escalation",
+    "title": "Acceptance and HOD escalation",
+    "question_en": "When can I escalate a complaint?",
+    "question_ur": "Main complaint kab escalate kar sakta hun?",
+    "terms": [
+      "escalat",
+      "hod",
+      "accept",
+      "reject",
+      "department"
+    ],
+    "en": [
+      "Admin opens and acknowledges a complaint, then accepts it or rejects it with a reason.",
+      "Acceptance schedules the next escalation step; opening and acknowledgement alone do not schedule it.",
+      "The automatic worker routes eligible accepted open complaints to the designated HOD. You can follow the visible status and updates.",
+      "Rejected, resolved and already escalated cases are skipped. Missing routing or acceptance records require staff attention."
+    ],
+    "ur": [
+      "Admin complaint khol kar acknowledge karta hai, phir accept karta hai ya wajah ke saath reject karta hai.",
+      "Acceptance ke baad escalation schedule hoti hai; sirf kholne ya acknowledge karne se schedule nahin hoti.",
+      "Automatic worker eligible accepted open case ko designated HOD tak bhejta hai. Portal mein status aur visible updates dekhen.",
+      "Rejected, resolved aur already escalated cases skip hote hain. Routing ya acceptance record na ho to staff ko dekhna hoga."
+    ],
+    "links": [
+      {
+        "label": "Admin inbox",
+        "path": "/admin"
+      }
+    ]
+  },
+  {
+    "id": "admin-notifications",
+    "role": "admin",
+    "topic": "notifications",
+    "title": "Live inbox and notification bell",
+    "question_en": "How do Admin notifications and filters work?",
+    "question_ur": "Admin notifications aur filters kaise kaam karte hain?",
+    "terms": [
+      "notification",
+      "bell",
+      "unread",
+      "read",
+      "search",
+      "filter",
+      "hide",
+      "remove",
+      "email",
+      "track",
+      "status",
+      "progress"
+    ],
+    "en": [
+      "Use the bell for live incoming complaints. Opening the menu or selecting a row does not mark a complaint read; opening full details does.",
+      "Search matches title or tracking ID as you type. Tabs and All, Read, Unread filters change the displayed rows.",
+      "Tab badges count the full visible dashboard dataset across pages. Remove from dashboard persistently hides a case for Admins without deleting its record or HOD/student access.",
+      "For a live tracking reply, give Ask UniVoice a tracking ID. Email delivery, open signals and authenticated HOD views are separate recorded events."
+    ],
+    "ur": [
+      "Nayi complaints ke liye bell istemal karen. Menu kholne ya row select karne se complaint read nahin hoti; full details kholne se hoti hai.",
+      "Search title ya tracking ID par type karte hue filter hota hai. Tabs aur All, Read, Unread filters rows badalte hain.",
+      "Tab badges poore visible dashboard dataset ko ginte hain. Remove from dashboard Admins ke liye case chhupata hai, record ya HOD/student access delete nahin karta.",
+      "Live tracking ke liye Ask UniVoice ko tracking ID den. Email delivery, open signal aur authenticated HOD view alag recorded events hain."
+    ],
+    "links": [
+      {
+        "label": "Admin inbox",
+        "path": "/admin"
+      }
+    ]
+  },
+  {
+    "id": "hod-resolution",
+    "role": "hod",
+    "topic": "resolution",
+    "title": "Resolve an eligible complaint",
+    "question_en": "How do I resolve a complaint?",
+    "question_ur": "Main complaint resolve kaise karun?",
+    "terms": [
+      "resolv",
+      "resolution",
+      "close",
+      "hal kar",
+      "khatam"
+    ],
+    "en": [
+      "Open an eligible complaint routed to your HOD department.",
+      "Select the red Resolve Complaint button to resolve directly; a prior Record Review step or remarks entry is not required.",
+      "Wait for the successful action response. The status, case history and student-visible update refresh.",
+      "Resolved is terminal. Ask UniVoice cannot resolve, reopen or alter a complaint."
+    ],
+    "ur": [
+      "Apne HOD department ki routed aur eligible complaint kholen.",
+      "Seedha resolve karne ke liye laal Resolve Complaint button chunen. Pehle Record Review ya remarks dena zaroori nahin.",
+      "Successful action response ka intezar karen. Status, case history aur student ka visible update refresh hota hai.",
+      "Resolved terminal hai. Ask UniVoice complaint resolve, reopen ya change nahin kar sakta."
+    ],
+    "links": [
+      {
+        "label": "HOD inbox",
+        "path": "/hod"
+      }
+    ]
+  },
+  {
+    "id": "hod-progress",
+    "role": "hod",
+    "topic": "progress",
+    "title": "Mark a complaint In Progress",
+    "question_en": "How do I mark a complaint In Progress?",
+    "question_ur": "Main complaint In Progress kaise mark karun?",
+    "terms": [
+      "in progress",
+      "mark",
+      "kaam shuru",
+      "accept",
+      "review"
+    ],
+    "en": [
+      "Open full complaint details from your HOD inbox.",
+      "An incoming escalated case displays Escalated. On an eligible open case, choose Mark In Progress.",
+      "No remarks field or separate Update button is needed. The student-visible status updates after success.",
+      "The button is disabled once the case is already In Progress. Resolve Complaint remains available until resolution."
+    ],
+    "ur": [
+      "HOD inbox se complaint ki full details kholen.",
+      "Naya escalated case Escalated dikhata hai. Eligible open case par Mark In Progress chunen.",
+      "Remarks field ya alag Update button zaroori nahin. Success ke baad student-visible status update hota hai.",
+      "Case pehle hi In Progress ho to yeh button disabled hota hai. Resolution tak Resolve Complaint available rehta hai."
+    ],
+    "links": [
+      {
+        "label": "HOD inbox",
+        "path": "/hod"
+      }
+    ]
+  },
+  {
+    "id": "hod-notifications",
+    "role": "hod",
+    "topic": "notifications",
+    "title": "HOD bell, unread state and tracking",
+    "question_en": "How do HOD notifications work?",
+    "question_ur": "HOD notifications aur unread state kaise kaam karti hai?",
+    "terms": [
+      "notification",
+      "bell",
+      "unread",
+      "read",
+      "search",
+      "filter",
+      "email",
+      "track",
+      "status",
+      "peshraft"
+    ],
+    "en": [
+      "The bell and unread badge show routed complaints visible to your signed-in HOD account.",
+      "Opening the bell leaves cases unread. Opening full complaint details records your account's read state; other HODs have separate read state.",
+      "Use live title/tracking-ID search and All, Read, Unread filters. Tab counts use your full accessible dataset and do not change just because a read filter changes.",
+      "Give a tracking ID for live tracking. Email sent, delivered, open detected and an authenticated HOD portal view are separate facts; an open signal is not proof of review."
+    ],
+    "ur": [
+      "Bell aur unread badge aap ke signed-in HOD account ki routed complaints dikhate hain.",
+      "Bell kholne se cases unread rehte hain. Full details kholne se aap ke account ki read state record hoti hai; doosre HOD ki read state alag hai.",
+      "Live title/tracking-ID search aur All, Read, Unread filters istemal karen. Tab counts poore accessible dataset se aate hain aur sirf read filter badalne se nahin badalte.",
+      "Live tracking ke liye tracking ID den. Email sent, delivered, open detected aur authenticated HOD portal view alag facts hain; open signal review ka saboot nahin."
+    ],
+    "links": [
+      {
+        "label": "HOD inbox",
+        "path": "/hod"
+      }
+    ]
+  },
+  {
+    "id": "hod-escalation",
+    "role": "hod",
+    "topic": "escalation",
+    "title": "Acceptance and HOD escalation",
+    "question_en": "How are complaints escalated to my department?",
+    "question_ur": "Complaints mere HOD department tak kaise escalate hoti hain?",
+    "terms": [
+      "escalat",
+      "hod",
+      "accept",
+      "reject",
+      "department"
+    ],
+    "en": [
+      "Admin opens and acknowledges a complaint, then accepts it or rejects it with a reason.",
+      "Acceptance schedules the next escalation step; opening and acknowledgement alone do not schedule it.",
+      "The automatic worker routes eligible accepted open complaints to the designated HOD. You can follow the visible status and updates.",
+      "Rejected, resolved and already escalated cases are skipped. Missing routing or acceptance records require staff attention."
+    ],
+    "ur": [
+      "Admin complaint khol kar acknowledge karta hai, phir accept karta hai ya wajah ke saath reject karta hai.",
+      "Acceptance ke baad escalation schedule hoti hai; sirf kholne ya acknowledge karne se schedule nahin hoti.",
+      "Automatic worker eligible accepted open case ko designated HOD tak bhejta hai. Portal mein status aur visible updates dekhen.",
+      "Rejected, resolved aur already escalated cases skip hote hain. Routing ya acceptance record na ho to staff ko dekhna hoga."
+    ],
+    "links": [
+      {
+        "label": "HOD inbox",
+        "path": "/hod"
+      }
+    ]
+  },
+  {
+    "id": "student-recovery",
+    "role": "student",
+    "topic": "recovery",
+    "title": "Student password recovery",
+    "question_en": "How do I reset my Student password?",
+    "question_ur": "Student password bhool jaun to reset kaise karun?",
+    "terms": [
+      "password",
+      "forgot",
+      "reset",
+      "backup",
+      "verify",
+      "verification",
+      "bhool"
+    ],
+    "en": [
+      "On Student sign-in select Forgot password? beside Show password.",
+      "Enter your university email. The confirmation is generic; a reset link is sent only if that Student account has a verified backup email.",
+      "Open the email link and enter matching new passwords of 8 to 128 characters. Links expire and work only once.",
+      "After reset sign in with your university email and new password. Old sessions are revoked.",
+      "To add, replace or resend verification for your backup, use My Account, Edit Profile. An unverified address cannot receive reset links."
+    ],
+    "ur": [
+      "Student sign-in par Show password ke paas Forgot password? kholen.",
+      "University email likhen. Jawab generic hota hai; reset link sirf verified backup email par bheja jata hai.",
+      "Email link khol kar 8 se 128 characters ke matching naye passwords likhen. Link expire hota hai aur aik dafa chalta hai.",
+      "Reset ke baad university email aur naye password se login karen. Purane sessions band ho jate hain.",
+      "Backup add ya replace karne aur verification dobara mangwane ke liye My Account, Edit Profile kholen. Unverified address par reset link nahin jata."
+    ],
+    "links": [
+      {
+        "label": "Edit Profile",
+        "path": "/account/edit"
+      },
+      {
+        "label": "Forgot password",
+        "path": "/forgot-password"
+      }
+    ]
+  }
+]

@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, func
-from sqlalchemy.orm import Session
+from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, func, Boolean, event, inspect
+from priority import classify_priority
+from sqlalchemy.orm import Session, relationship
+from priority_ai.models import ComplaintPriority
 from datetime import datetime, timezone
 
 from auth import Base, engine, get_db, get_current_user
@@ -32,6 +34,8 @@ class Complaint(Base):
 
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=False)
+    priority = Column(String(8), nullable=False, default="standard", server_default="standard")
+    ai_priority = relationship(ComplaintPriority, uselist=False, lazy="selectin", passive_deletes=True, cascade="all, delete-orphan")
 
     department = Column(String(100), nullable=False)
 
@@ -50,6 +54,12 @@ class Complaint(Base):
         default="no",
         nullable=False
     )
+    
+    is_anonymous = Column(
+    Boolean,
+    default=False,
+    nullable=False
+)
 
     created_at = Column(
         DateTime(timezone=True),
@@ -63,9 +73,21 @@ class Complaint(Base):
     )
 
 
+@event.listens_for(Complaint, "before_insert")
+def classify_new_complaint(_mapper, _connection, complaint):
+    complaint.priority = classify_priority(complaint.title, complaint.description)
+
+
+@event.listens_for(Complaint, "before_update")
+def classify_changed_complaint(_mapper, _connection, complaint):
+    state = inspect(complaint)
+    if state.attrs.title.history.has_changes() or state.attrs.description.history.has_changes():
+        complaint.priority = classify_priority(complaint.title, complaint.description)
+
+
 # Create the complaints table.
 # Existing user and authentication tables remain untouched.
-Base.metadata.create_all(bind=engine)
+# Tables are created together in main after all related models are registered.
 
 
 # -----------------------------------

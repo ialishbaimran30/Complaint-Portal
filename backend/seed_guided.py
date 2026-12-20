@@ -23,8 +23,7 @@ CONFIG = [
             ("matter", "What is your concern related to?", "select",
              ["Teaching", "Examinations", "Grading", "Attendance", "Other"]),
             ("course", "Which course or subject is involved?", "text", None),
-            ("summary", "Briefly summarize your concern", "text", None),
-            ("details", "Explain what happened", "textarea", None),
+            ("details", "Tell us what happened", "textarea", None),
             ("incident_date", "When did this happen?", "date", None),
         ]
     },
@@ -38,10 +37,7 @@ CONFIG = [
             ("facility", "Which facility is affected?", "select",
              ["Classroom", "Library", "Washroom", "Cafeteria", "Other"]),
             ("location", "Where is the problem located?", "text", None),
-            ("urgency", "How urgent is the issue?", "select",
-             ["Low", "Medium", "High"]),
-            ("summary", "Briefly summarize the problem", "text", None),
-            ("details", "Explain the facility issue", "textarea", None),
+            ("details", "Tell us what happened", "textarea", None),
         ]
     },
     {
@@ -56,8 +52,7 @@ CONFIG = [
               "Discrimination", "Other"]),
             ("location", "Where did this happen? (optional)", "text", None),
             ("incident_date", "When did this happen? (optional)", "date", None),
-            ("summary", "Briefly summarize your concern", "text", None),
-            ("details", "Describe the situation", "textarea", None),
+            ("details", "Tell us what happened", "textarea", None),
         ]
     },
     {
@@ -68,8 +63,7 @@ CONFIG = [
         "department": "Student Support",
         "questions": [
             ("topic", "What kind of concern is this?", "text", None),
-            ("summary", "Briefly summarize your concern", "text", None),
-            ("details", "Tell us about your concern", "textarea", None),
+            ("details", "Tell us what happened", "textarea", None),
             ("outcome", "What outcome are you hoping for?", "textarea", None),
         ]
     }
@@ -86,11 +80,7 @@ def seed():
                 GuidedType.code == item["code"]
             ).first()
 
-            if existing:
-                # Avoid duplicate types on repeated runs.
-                continue
-
-            complaint_type = GuidedType(
+            complaint_type = existing or GuidedType(
                 code=item["code"],
                 name=item["name"],
                 description=item["description"],
@@ -112,19 +102,20 @@ def seed():
                     "outcome", "topic"
                 }
 
-                db.add(GuidedQuestion(
-                    type_id=complaint_type.id,
-                    field_key=key,
-                    label=label,
-                    placeholder="Enter your answer",
-                    input_type=field_type,
-                    required=key not in optional_keys,
-                    sort_order=order,
-                    options_json=(
-                        json.dumps(options)
-                        if options else None
-                    )
-                ))
+                record = db.query(GuidedQuestion).filter_by(
+                    type_id=complaint_type.id, field_key=key
+                ).first()
+                if record is None:
+                    record = GuidedQuestion(type_id=complaint_type.id, field_key=key)
+                    db.add(record)
+                record.label = label
+                record.placeholder = "Enter your answer"
+                record.input_type = field_type
+                record.required = key not in optional_keys
+                record.sort_order = order
+                record.options_json = json.dumps(options) if options else None
+                # Retain legacy summary rows and all stored answer JSON. The
+                # form API excludes summary without destroying old submissions.
 
         db.commit()
         print("Guided complaint options saved.")

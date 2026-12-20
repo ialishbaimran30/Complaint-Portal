@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import UetLogo from "./UetLogo.jsx";
+import { Link, useNavigate, useSearchParams} from "react-router-dom";
 
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:8000"
@@ -27,6 +28,12 @@ function getConnectionError(error) {
 
 export default function AuthPage({ mode }) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedRole = searchParams.get("as");
+  const staffRole =
+    mode === "login" && (requestedRole === "admin" || requestedRole === "hod")
+      ? requestedRole
+      : null;
   const [page, setPage] = useState(null);
   const [user, setUser] = useState(null);
 
@@ -52,7 +59,7 @@ export default function AuthPage({ mode }) {
 
       try {
         const response = await fetch(
-          `${API_URL}/api/auth/page/${mode}`,
+          `${API_URL}/api/auth/page/${mode}${staffRole ? `?as_role=${staffRole}` : ""}`,
           {
             signal: controller.signal,
           }
@@ -84,8 +91,8 @@ export default function AuthPage({ mode }) {
 
         if (!controller.signal.aborted) {
     // If user is already logged in, open dashboard.
-          if (currentUser) {
-              navigate("/dashboard", { replace: true });
+          if (currentUser && (!staffRole || currentUser.role === staffRole)) {
+              navigate(currentUser.dashboard_path, { replace: true });
               return;
           }
 
@@ -104,9 +111,8 @@ export default function AuthPage({ mode }) {
     }
 
     loadPage();
-
     return () => controller.abort();
-  }, [mode, attempt, navigate]);
+  }, [mode, attempt, navigate,staffRole]);
 
   // Submit the login or signup form.
   async function handleSubmit(event) {
@@ -118,6 +124,9 @@ export default function AuthPage({ mode }) {
 
     const form = event.currentTarget;
     const payload = Object.fromEntries(new FormData(form));
+    if (staffRole) {
+      payload.expected_role = staffRole;
+    }
 
     setSubmitting(true);
     setError("");
@@ -147,7 +156,8 @@ export default function AuthPage({ mode }) {
 
       // Redirect to dashboard after successful login.
       if (mode === "login") {
-          navigate("/dashboard", { replace: true });
+          sessionStorage.removeItem("univoice-submission");
+          navigate(data.user.dashboard_path, { replace: true });
           return;
       }
 
@@ -220,7 +230,7 @@ export default function AuthPage({ mode }) {
           min-height: 100dvh;
           background: #f8f6fc;
           color: var(--text);
-          font-family: "DM Sans", Arial, sans-serif;
+
           line-height: 1.5;
         }
 
@@ -256,8 +266,8 @@ export default function AuthPage({ mode }) {
           align-items: center;
           gap: 10px;
           color: var(--text) !important;
-          font-size: 22px;
-          font-weight: 700;
+
+
           letter-spacing: -0.6px;
         }
 
@@ -272,7 +282,7 @@ export default function AuthPage({ mode }) {
         }
 
         .auth-home {
-          font-size: 13px;
+
         }
 
         /* Main integrated panel */
@@ -318,7 +328,7 @@ export default function AuthPage({ mode }) {
           border: 1px solid #d5c6e9;
           border-radius: 50%;
           background: #e2d6f0;
-          font-size: 88px;
+
           line-height: 1;
         }
 
@@ -333,7 +343,7 @@ export default function AuthPage({ mode }) {
           border-radius: 11px;
           background: white;
           color: var(--purple);
-          font-size: 20px;
+
           box-shadow: 0 5px 18px rgba(76, 48, 110, 0.08);
         }
 
@@ -351,40 +361,40 @@ export default function AuthPage({ mode }) {
         .auth-introduction h2 {
           margin: 0 0 7px;
           color: var(--purple);
-          font-size: 21px;
+
           line-height: 1.25;
-          font-weight: 600;
+
           letter-spacing: -0.5px;
         }
 
         .auth-introduction p {
           margin: 0;
           color: var(--muted);
-          font-size: 12px;
+
           line-height: 1.6;
         }
 
         .auth-eyebrow {
           margin: 0 0 6px;
           color: var(--purple);
-          font-size: 10px;
-          font-weight: 700;
+
+
           letter-spacing: 1.6px;
           text-transform: uppercase;
         }
 
         .auth-title {
           margin: 0 0 6px;
-          font-size: 25px;
+
           line-height: 1.25;
-          font-weight: 600;
+
           letter-spacing: -0.7px;
         }
 
         .auth-subtitle {
           margin: 0 0 16px;
           color: var(--muted);
-          font-size: 12px;
+
         }
 
         /* Form fields */
@@ -397,8 +407,8 @@ export default function AuthPage({ mode }) {
         .auth-field {
           display: grid;
           gap: 5px;
-          font-size: 12px;
-          font-weight: 500;
+
+
         }
 
         .auth-field input {
@@ -410,8 +420,8 @@ export default function AuthPage({ mode }) {
           border-radius: 8px;
           background: #fdfcfe;
           color: var(--text);
-          font: inherit;
-          font-size: 14px;
+
+
         }
 
         .auth-field input::placeholder {
@@ -428,7 +438,7 @@ export default function AuthPage({ mode }) {
           gap: 8px;
           margin-top: 11px;
           color: var(--muted);
-          font-size: 12px;
+
         }
 
         .auth-show-password input {
@@ -447,9 +457,9 @@ export default function AuthPage({ mode }) {
           border-radius: 8px;
           background: var(--purple);
           color: white;
-          font: inherit;
-          font-size: 14px;
-          font-weight: 600;
+
+
+
           cursor: pointer;
         }
 
@@ -467,13 +477,13 @@ export default function AuthPage({ mode }) {
           padding-top: 13px;
           border-top: 1px solid var(--border);
           color: var(--muted);
-          font-size: 12px;
+
           text-align: center;
         }
 
         .auth-switch a {
           margin-left: 5px;
-          font-weight: 600;
+
         }
 
         /* Messages and account details */
@@ -481,7 +491,7 @@ export default function AuthPage({ mode }) {
         .auth-error,
         .auth-success {
           margin: 12px 0 0;
-          font-size: 12px;
+
           overflow-wrap: anywhere;
         }
 
@@ -501,19 +511,19 @@ export default function AuthPage({ mode }) {
 
         .auth-account dt {
           color: var(--muted);
-          font-size: 12px;
+
         }
 
         .auth-account dd {
           margin: 4px 0 0;
-          font-size: 14px;
+
           overflow-wrap: anywhere;
         }
 
         .auth-footer {
           margin: 12px 0 0;
           color: var(--muted);
-          font-size: 11px;
+
           text-align: center;
         }
 
@@ -538,7 +548,7 @@ export default function AuthPage({ mode }) {
           .auth-art {
             width: 130px;
             height: 130px;
-            font-size: 65px;
+
           }
 
           .auth-form-side {
@@ -566,7 +576,7 @@ export default function AuthPage({ mode }) {
           }
 
           .auth-introduction h2 {
-            font-size: 19px;
+
           }
 
           .auth-subtitle {
@@ -592,11 +602,11 @@ export default function AuthPage({ mode }) {
 
           .auth-brand {
             gap: 7px;
-            font-size: 18px;
+
           }
 
           .auth-home {
-            font-size: 12px;
+
           }
 
           .auth-main {
@@ -618,13 +628,13 @@ export default function AuthPage({ mode }) {
           .auth-art {
             width: 75px;
             height: 75px;
-            font-size: 38px;
+
           }
 
           .auth-art-badge {
             width: 27px;
             height: 27px;
-            font-size: 15px;
+
           }
 
           .auth-form-side {
@@ -632,12 +642,12 @@ export default function AuthPage({ mode }) {
           }
 
           .auth-field input {
-            font-size: 16px;
+
           }
         }
       `}</style>
 
-      <div className="auth-page">
+      <div className={`auth-page ${staffRole ? "" : "student-auth"}`}>
         {loading ? (
           <div className="auth-feedback" role="status">
             Loading...
@@ -658,9 +668,7 @@ export default function AuthPage({ mode }) {
           <>
             <header className="auth-header">
               <Link to="/" className="auth-brand">
-                <span className="auth-logo" aria-hidden="true">
-                  {page.logo}
-                </span>
+                <UetLogo className="student-uet-logo" />
 
                 {page.brand}
               </Link>
@@ -672,34 +680,29 @@ export default function AuthPage({ mode }) {
 
             <main className="auth-main">
               <div className="auth-panel">
-                {/* Left: illustration only */}
-                <aside className="auth-info">
-                    <div className="auth-art" aria-hidden="true">
-                        🏛
-                        <span className="auth-art-badge">✓</span>
-                    </div>
-
-                    <div className="auth-panel-copy">
-                        <h2>{page.panel_title}</h2>
-
-                        <p>{page.panel_description}</p>
-
-                        <ul className="auth-benefits">
-                        {page.benefits.map((item) => (
-                            <li key={item.id}>
-                            <span aria-hidden="true">✓</span>
-                            <span>{item.text}</span>
-                            </li>
-                        ))}
-                        </ul>
-                    </div>
-                    </aside>
-
+                <aside className="auth-info" aria-label="UET Lahore">
+                  <UetLogo className="auth-panel-logo" />
+                  <div className="auth-panel-copy">
+                    <h2>{page.panel_title}</h2>
+                    <p>{page.panel_description}</p>
+                    <ul className="auth-benefits">
+                      {page.benefits.map(item => <li key={item.id}>
+                        <span aria-hidden="true">✓</span><span>{item.text}</span>
+                      </li>)}
+                    </ul>
+                  </div>
+                </aside>
                 {/* Right: all text and form content */}
                 <section
                   className="auth-form-side"
                   aria-labelledby="auth-title"
                 >
+                  {staffRole && page.admin_notice && (
+                    <div className="auth-admin-notice">
+                      <strong>{page.admin_notice.title}</strong>
+                      <span>{page.admin_notice.description}</span>
+                    </div>
+                  )}
                   <p className="auth-eyebrow">
                     {page.eyebrow}
                   </p>
@@ -771,7 +774,7 @@ export default function AuthPage({ mode }) {
                           ))}
                         </div>
 
-                        <label className="auth-show-password">
+                        <div className="auth-password-options"><label className="auth-show-password">
                           <input
                             type="checkbox"
                             checked={showPassword}
@@ -783,6 +786,9 @@ export default function AuthPage({ mode }) {
 
                           {page.show_password_label}
                         </label>
+                        {mode === 'login' && !staffRole && <Link className="auth-forgot-password" to="/forgot-password">Forgot password?</Link>}
+                        </div>
+                        {mode === 'login' && !staffRole && searchParams.get('reset') === 'success' && <p role="status">Password reset successfully. Sign in with your university email and new password.</p>}
 
                         <button
                           type="submit"
@@ -812,16 +818,13 @@ export default function AuthPage({ mode }) {
                       {message}
                     </p>
                   )}
-
-                  {!user && (
+                  {!user && !staffRole && (
                     <p className="auth-switch">
                       {page.switch_text}
-
-                      <Link to={page.switch_path}>
-                        {page.switch_label}
-                      </Link>
+                      <Link to={page.switch_path}>{page.switch_label}</Link>
                     </p>
                   )}
+
                 </section>
               </div>
 

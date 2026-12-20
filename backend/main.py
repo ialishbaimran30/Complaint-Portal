@@ -9,13 +9,46 @@ from auth import (
     router as auth_router,
 )
 from auth import Base, engine
-
+from account import router as account_router
+from fastapi import Depends
+from staff.admin_inbox import router as admin_inbox_router
+from auth import get_current_student
+from staff.routes import router as staff_router
+from staff.hod_inbox import router as hod_inbox_router
+from student_notifications import router as student_notifications_router
+from assistant.routes import router as assistant_router
+from recovery.routes import router as recovery_router
 Base.metadata.create_all(bind=engine)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    import logging
+    import json
+    import os
+    import sys
+    from pathlib import Path
+    from email_service import configuration
+    # Log from the serving process itself, not a separate diagnostic interpreter.
+    # configuration() contains only public settings and credential-presence flags.
+    logging.getLogger('uvicorn.error').info('UniVoice mail runtime %s', json.dumps({
+        'pid': os.getpid(), 'backend_file': str(Path(__file__).resolve()),
+        'env_file': str(Path(__file__).with_name('.env').resolve()),
+        'python': sys.executable, 'settings': configuration(),
+    }))
     init_auth_db()
-    yield
+    import asyncio
+    from contextlib import suppress
+    from priority_ai.classifier import classifier
+    from staff.escalation import deadline_worker
+    retry = asyncio.create_task(deadline_worker())
+    try:
+        # Escalation catch-up does not wait for ML model initialization.
+        await asyncio.to_thread(classifier.load)
+        yield
+    finally:
+        retry.cancel()
+        with suppress(asyncio.CancelledError):
+            await retry
 
 
 app = FastAPI(
@@ -28,14 +61,23 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[FRONTEND_ORIGIN],
     allow_credentials=True,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+
 )
 
 # Register login/signup endpoints.
 app.include_router(auth_router)
 app.include_router(complaints_router)
 app.include_router(guided_router)
+app.include_router(account_router)
+app.include_router(staff_router)
+app.include_router(admin_inbox_router)
+app.include_router(hod_inbox_router)
+app.include_router(student_notifications_router)
+app.include_router(assistant_router)
+app.include_router(recovery_router)
+
 @app.get("/api/welcome")
 def get_welcome_page():
     return {
@@ -55,6 +97,23 @@ def get_welcome_page():
                 "label": "Log in",
                 "href": "/login",
                 "style": "secondary",
+            },
+            {
+                "id": "staff-login",
+                "label": "Staff sign in",
+                "style": "secondary",
+                "items": [
+                    {
+                        "id": "admin-login",
+                        "label": "Admin",
+                        "href": "/login?as=admin",
+                    },
+                    {
+                        "id": "hod-login",
+                        "label": "HOD / VC",
+                        "href": "/login?as=hod",
+                    },
+                ],
             },
             {
                 "id": "signup",
