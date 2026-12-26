@@ -1,0 +1,314 @@
+{
+  "version": "univoice-char-logreg-synthetic-v3",
+  "provenance": "Synthetic authored examples only; no private or independently verified records.",
+  "counts": {
+    "train": {
+      "en": {
+        "URGENT": 29,
+        "STANDARD": 47
+      },
+      "ur": {
+        "URGENT": 18,
+        "STANDARD": 22
+      },
+      "roman_ur": {
+        "URGENT": 18,
+        "STANDARD": 22
+      }
+    },
+    "validation": {
+      "en": {
+        "URGENT": 4,
+        "STANDARD": 4
+      },
+      "ur": {
+        "URGENT": 2,
+        "STANDARD": 2
+      },
+      "roman_ur": {
+        "URGENT": 2,
+        "STANDARD": 2
+      }
+    },
+    "test": {
+      "en": {
+        "URGENT": 5,
+        "STANDARD": 7
+      },
+      "ur": {
+        "URGENT": 3,
+        "STANDARD": 3
+      },
+      "roman_ur": {
+        "URGENT": 3,
+        "STANDARD": 3
+      }
+    }
+  },
+  "metrics": {
+    "validation/all": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "support": 16,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        }
+      }
+    },
+    "validation/en": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "support": 8,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      }
+    },
+    "validation/ur": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "support": 4,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        }
+      }
+    },
+    "validation/roman_ur": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "support": 4,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        }
+      }
+    },
+    "test/all": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          13,
+          0
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "support": 24,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 13
+        }
+      }
+    },
+    "test/en": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "support": 12,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 7
+        }
+      }
+    },
+    "test/ur": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "support": 6,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        }
+      }
+    },
+    "test/roman_ur": {
+      "urgent_recall": 1.0,
+      "standard_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_actual_standard_urgent": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "support": 6,
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "false_positives": [],
+      "per_class": {
+        "URGENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "STANDARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        }
+      }
+    }
+  }
+}

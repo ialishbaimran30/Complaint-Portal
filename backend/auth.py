@@ -7,7 +7,6 @@ import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from dotenv import load_dotenv
 from fastapi import (
     APIRouter,
     Depends,
@@ -41,30 +40,31 @@ logger = logging.getLogger("uvicorn.error")
 # ---------- Environment and database ----------
 
 # Retain names only, never credential values, to diagnose inherited overrides.
-ENV_FILE = Path(__file__).with_name(".env").resolve()
-INHERITED_ENV_NAMES = frozenset(os.environ)
-load_dotenv(ENV_FILE)
+from runtime_config import ENV_FILE, INHERITED_ENV_NAMES
 
-FRONTEND_ORIGIN = os.getenv(
-    "FRONTEND_ORIGIN",
-    "http://localhost:5173",
-)
+FRONTEND_ORIGIN = (os.getenv('FRONTEND_URL') or os.getenv('FRONTEND_ORIGIN', 'http://localhost:5173')).rstrip('/')
 
 COOKIE_SECURE = (
     os.getenv("COOKIE_SECURE", "false").lower() == "true"
 )
 
 COOKIE_NAME = "univoice_session"
+COOKIE_SAMESITE = os.getenv('COOKIE_SAMESITE', 'lax').lower()
+if COOKIE_SAMESITE not in {'lax', 'strict', 'none'} or (COOKIE_SAMESITE == 'none' and not COOKIE_SECURE):
+    raise RuntimeError('COOKIE_SAMESITE must be lax/strict/none; none requires COOKIE_SECURE=true')
 SESSION_SECONDS = 24 * 60 * 60
 
 database_url = URL.create(
     "postgresql+psycopg",
-    username=os.environ["DB_USER"],
-    password=os.environ["DB_PASSWORD"],
+    username=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
     host=os.getenv("DB_HOST", "localhost"),
     port=int(os.getenv("DB_PORT", "5432")),
-    database=os.environ["DB_NAME"],
+    database=os.getenv("DB_NAME"),
 )
+if os.getenv('DATABASE_URL'):
+    from sqlalchemy.engine import make_url
+    database_url = make_url(os.environ['DATABASE_URL']).set(drivername='postgresql+psycopg')
 
 engine = create_engine(database_url, pool_pre_ping=True)
 
@@ -154,7 +154,9 @@ class UserSession(Base):
 
 
 def init_auth_db():
-    Base.metadata.create_all(bind=engine)
+    # New staff ownership records require the explicit, reviewed migration.
+    Base.metadata.create_all(bind=engine, tables=[table for table in Base.metadata.sorted_tables
+                                                if not table.info.get('explicit_migration')])
 
 
 def get_db():
@@ -285,7 +287,7 @@ def create_session(
         max_age=SESSION_SECONDS,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="lax",
+        samesite=COOKIE_SAMESITE,
         path="/",
     )
 
@@ -615,7 +617,7 @@ def logout(
         path="/",
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="lax",
+        samesite=COOKIE_SAMESITE,
     )
 
     return {"message": "You have been logged out."}

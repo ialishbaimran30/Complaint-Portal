@@ -44,7 +44,7 @@ const copy = {
     { name: "password", label: "Password", type: "password" },
   ], submit_label: "Log in", busy_label: "Please wait", show_password_label: "Show password",
 };
-const json = (body, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }));
+const json = (body, status = 200, headers = {}) => Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...headers } }));
 const adminCopy = { brand: "UniVoice", heading: "Complaints", search: "Search by title or tracking ID", logout: "Sign out", department: "Department", accept: "Accept", reject: "Reject", read_filter: "Read status", previous: "Previous", next: "Next", actions: "Actions", choose: "Choose", note: "Staff note" };
 const hodCopy = { ...adminCopy, tracking: "Tracking ID", complaint: "Complaint", status: "Status", received: "Received", details: "Complaint details", back: "Complaints", case_info: "Case info", history: "Case history", progress: "Progress" };
 
@@ -96,6 +96,21 @@ async function fetchFixture(url, options = {}) {
   const method = options.method || "GET";
   model.requests.push({ path, url, method, body: options.body });
   if (path === "/api/auth/me") return model.loggedIn ? json({ user: { ...model.profile, role: model.role || "student", dashboard_path: model.role ? `/${model.role}` : "/dashboard" } }) : json({ detail: "Log in" }, 401);
+  if (path.startsWith('/api/staff-account')) {
+    if(path==='/api/staff-account' && model.staffMigrationMissing) return json({detail:'Account Settings is awaiting the staff account migration. Contact your administrator.'},503);
+    model.staffAccount ||= {id:1,role:model.role || 'admin',username:'staff_user',email:'staff@example.com',email_verified:true,pending_email:null};
+    if (path.endsWith('/forgot-password')) return json({message:'If this staff account has a verified registered email, we will attempt to send a password reset link there. Please check your inbox.'});
+    if (path.endsWith('/reset-password')) {model.loggedIn=false;return json({message:'Password reset successfully.'});}
+    if (path.endsWith('/verify-email')) return json({message:'Email verified successfully. Sign in with your registered email.'});
+    if (model.staffAccountError) return json({detail:'Current password is incorrect.'},400);
+    if (path.endsWith('/username')) {model.staffAccount.username=JSON.parse(options.body).username.toLowerCase();return json({message:'Username changed successfully.',account:model.staffAccount});}
+    if (path.endsWith('/email')) {
+      model.staffAccount.pending_email=JSON.parse(options.body).email;
+      return json({message:'Verification email sent. Check your inbox and spam folder.',account:model.staffAccount,
+        delivery:model.mailError?{status:'failed',message:'The email could not be sent. Your current email remains active.'}:{status:'accepted'}});
+    }
+    return json({account:model.staffAccount});
+  }
   if (path === "/api/assistant/config") return json({ enabled: model.assistantEnabled !== false, role: model.role || "student", quick_actions: [
     { en: "How do I file a complaint?", ur: "Main complaint kaise file karun?" },
     { en: model.role ? "Check complaint status" : "Check my latest complaint status", ur: "Meri latest complaint ka status batao" },
@@ -203,8 +218,10 @@ async function fetchFixture(url, options = {}) {
       model.profile.profile_complete = !!model.profile.full_name;
       return json({ message: 'Backup email verified. Return to Edit Profile or your dashboard.' });
     }
+    if (model.providerRetryAfter) return json({ detail: 'Email provider is temporarily rate limited. Please retry.' },503,{'Retry-After':String(model.providerRetryAfter)});
+    if (model.resend429) return json({ detail: 'Please wait before requesting another verification email.' },429,{'Retry-After':'30'});
     if (model.mailError) return json({ detail: 'Your backup email is saved, but the verification email could not be sent. Please retry using Resend verification email after 60 seconds.' },503);
-    return json({ message: 'Verification email sent. Check your inbox and spam folder.', verification_delivery: { status: 'accepted' } });
+    return json({ message: 'Verification email sent. Check your inbox and spam folder.', verification_delivery: { status: 'accepted', retry_after:model.mailRetryAfter } });
   }
   if (path === "/api/student/notifications") return json(notificationSnapshot());
   if (path.startsWith("/api/student/notifications/")) {
@@ -219,8 +236,8 @@ async function fetchFixture(url, options = {}) {
       pending_backup_email: options.body.get('backup_email') || model.profile.pending_backup_email,
       photo_url: options.body.get("photo") ? "/api/account/profile/photo?v=test" : model.profile.photo_url };
       return json({ profile: model.profile, verification_delivery: model.mailError
-        ? { status: 'failed', message: 'Your backup email is saved, but the verification email could not be sent. Please retry using Resend verification email after 60 seconds.' }
-        : { status: 'accepted', message: 'Verification email sent. Check your inbox and spam folder.' } });
+        ? { status: 'failed', retry_after:model.mailRetryAfter, message: 'Your backup email is saved, but the verification email could not be sent. Please retry using Resend verification email after 60 seconds.' }
+        : { status: 'accepted', retry_after:model.mailRetryAfter, message: 'Verification email sent. Check your inbox and spam folder.' } });
   }
   if (path === "/api/account/profile") {
     if (method === "PATCH") {
@@ -265,7 +282,7 @@ async function mount(path = "/dashboard", overrides = {}) {
   Object.assign(model, overrides);
   globalThis.fetch = fetchFixture;
   window.confirm = message => { model.confirmations.push(message); return model.confirm; };
-  sessionStorage.clear();
+  if (!overrides.keepSession) sessionStorage.clear();
   window.history.replaceState({}, "", path);
   root = createRoot(document.getElementById("root"));
   await act(async () => root.render(createElement(App)));
@@ -1216,11 +1233,11 @@ test('HOD live status changes clamp a now-empty final page', async () => {
   await unmount();
 });
 
-test('Student recovery routes are themed, manual verification is explicit, and staff sign-in has no recovery link', async () => {
+test('shared recovery routes are themed, manual verification is explicit, and each sign-in has its own recovery link', async () => {
   await mount('/login',{loggedIn:false});
   assert.ok(document.querySelector('a[href="/forgot-password"]')); await unmount();
   for(const role of ['admin','hod']) {
-    await mount(`/login?as=${role}`,{loggedIn:false}); assert.equal(document.querySelector('a[href="/forgot-password"]'),null); await unmount();
+    await mount(`/login?as=${role}`,{loggedIn:false}); assert.ok(document.querySelector(`a[href="/staff/forgot-password?as=${role}"]`)); await unmount();
   }
   await mount('/forgot-password',{loggedIn:false});
   await fill(document.querySelector('.recovery-card input'),'2024ce71@student.uet.edu.pk');
@@ -1274,6 +1291,193 @@ test('backup email delivery failures remain pending and allow a visible resend r
   assert.equal(document.querySelector('.account-error'),null);
   assert.match(text(),/Verification email sent/);
   assert.match(text(),/Verification pending for backup@example.com/);
+  await unmount();
+});
+
+test('verification cooldown uses backend state, provider Retry-After and survives reload', async () => {
+  const originalNow=Date.now;
+  let current=originalNow();
+  Date.now=()=>current;
+  try {
+    const profile={...fixture().profile,full_name:'Student',pending_backup_email:'backup@example.com',verification_retry_after:45};
+    await mount('/account/edit',{profile});
+    assert.equal(findButton('Resend verification email').disabled,true);
+    assert.match(text(),/resend verification in 45 seconds/);
+    await click(findButton('Resend verification email'));
+    assert.equal(model.requests.filter(item=>item.path.endsWith('/resend-verification')).length,0);
+    current+=46000;
+    await act(async()=>window.dispatchEvent(new window.Event('focus')));
+    model.providerRetryAfter=120;
+    await click(findButton('Resend verification email'));
+    assert.equal(findButton('Resend verification email').disabled,true);
+    assert.match(text(),/resend verification in 120 seconds/);
+    await unmount();
+    await mount('/account/edit',{profile:{...profile,verification_retry_after:0},keepSession:true});
+    assert.equal(findButton('Resend verification email').disabled,true);
+    assert.match(text(),/resend verification in 120 seconds/);
+    current+=121000;
+    await act(async()=>window.dispatchEvent(new window.Event('focus')));
+    model.mailRetryAfter=60;
+    await click(findButton('Resend verification email'));
+    assert.match(text(),/Verification email sent/);
+    assert.match(text(),/resend verification in 60 seconds/);
+    await unmount();
+  } finally {Date.now=originalNow;}
+});
+
+test('Save success and resend 429 synchronize the visible cooldown',async()=>{
+  const originalNow=Date.now;
+  let current=originalNow();Date.now=()=>current;
+  try {
+    await mount('/account/edit',{mailRetryAfter:60});
+    await fill(document.querySelector('#full-name'),'Student');
+    await fill(document.querySelector('#backup-email'),'backup@example.com');
+    await act(async()=>document.querySelector('.account-form-card form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.match(text(),/resend verification in 60 seconds/);
+    current+=61000;
+    await act(async()=>window.dispatchEvent(new window.Event('focus')));
+    model.resend429=true;
+    await click(findButton('Resend verification email'));
+    assert.match(text(),/resend verification in 30 seconds/);
+    assert.equal(findButton('Resend verification email').disabled,true);
+    await unmount();
+  } finally {Date.now=originalNow;}
+});
+
+test('Admin and HOD account settings are connected, private changes require password, and failures remain visible',async()=>{
+  for(const role of ['admin','hod']) {
+    await mount(`/${role}/account`,{role});
+    assert.ok(document.querySelector(`a[href="/${role}/account"][aria-current="page"]`));
+    assert.equal(document.querySelector('.staff-account input[readonly]').value,'staff_user');
+    assert.match(text(),/staff@example.com/);
+    const usernameForm=document.querySelector('input[name="username"]').form;
+    await fill(usernameForm.elements.username,'NewStaff');
+    await fill(usernameForm.elements.username_password,'CurrentTest123!');
+    await act(async()=>usernameForm.dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.match(text(),/Username changed successfully/);
+    assert.equal(document.querySelector('.staff-account input[readonly]').value,'newstaff');
+    const emailForm=document.querySelector('input[name="email"]').form;
+    await fill(emailForm.elements.email,'replacement@example.com');
+    await fill(emailForm.elements.email_password,'CurrentTest123!');
+    await act(async()=>emailForm.dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.match(text(),/Verification pending for replacement@example.com/);
+    assert.equal(emailForm.querySelector('input[readonly]').value,'staff@example.com');
+    assert.ok(model.requests.some(item=>item.path==='/api/staff-account/email' && JSON.parse(item.body).current_password==='CurrentTest123!'));
+    model.staffAccountError=true;
+    await fill(usernameForm.elements.username,'OtherName');
+    await fill(usernameForm.elements.username_password,'WrongPassword');
+    await act(async()=>usernameForm.dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.match(document.querySelector('.staff-account-error').textContent,/Current password is incorrect/);
+    await unmount();
+  }
+});
+
+test('staff settings recover after migration and clear stale errors on retry or focus',async()=>{
+  for(const role of ['admin','hod']) {
+    await mount(`/${role}/account`,{role,staffMigrationMissing:true});
+    assert.match(text(),/awaiting the staff account migration/);
+    model.staffMigrationMissing=false;
+    if(role==='admin') await click(findButton('Retry Account Settings'));
+    else await act(async()=>window.dispatchEvent(new window.Event('focus')));
+    assert.match(text(),/Account Information/);
+    assert.match(text(),/Change Username/);
+    assert.match(text(),/Change Email/);
+    assert.doesNotMatch(text(),/awaiting the staff account migration/);
+    assert.equal(document.querySelector('.staff-account-error'),null);
+    await unmount();
+  }
+});
+
+test('role-specific recovery supports generic responses, password visibility, and correct sign-in redirects',async()=>{
+  for(const role of ['admin','hod']) {
+    await mount(`/staff/forgot-password?as=${role}`,{loggedIn:false});
+    assert.match(text(),/Registered email/);
+    assert.equal(document.querySelector('.recovery-back-button').getAttribute('href'),`/login?as=${role}`);
+    assert.ok(document.querySelector('.recovery-back-button svg'));
+    await fill(document.querySelector('.recovery-card input'),'staff@example.com');
+    await act(async()=>document.querySelector('.recovery-card form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.match(text(),/If this staff account has a verified registered email/);
+    assert.ok(model.requests.some(item=>item.path==='/api/staff-account/forgot-password' && new URL(item.url).searchParams.get('role')===role));
+    await unmount();
+    await mount(`/staff/reset-password?as=${role}#token=${'t'.repeat(43)}`,{loggedIn:false});
+    await click(document.querySelector('[aria-label="Show new password"]'));
+    assert.equal(document.querySelector('#recovery-new-password').type,'text');
+    await click(document.querySelector('[aria-label="Show confirm password"]'));
+    assert.equal(document.querySelector('#recovery-confirm-password').type,'text');
+    await fill(document.querySelector('#recovery-new-password'),'NewPassword123!');
+    await fill(document.querySelector('#recovery-confirm-password'),'NewPassword123!');
+    await act(async()=>document.querySelector('.recovery-card form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.equal(window.location.pathname,'/login');
+    assert.equal(new URLSearchParams(window.location.search).get('as'),role);
+    assert.match(text(),/Password reset successfully/);
+    await unmount();
+  }
+  await mount('/reset-password#token='+'s'.repeat(43),{loggedIn:false});
+  assert.equal(document.querySelector('.recovery-back-button').getAttribute('href'),'/login');
+  await click(document.querySelector('[aria-label="Show new password"]'));
+  assert.equal(document.querySelector('#recovery-new-password').type,'text');
+  assert.match(document.querySelector('.recovery-brand img').alt,/Engineering/);
+  await unmount();
+});
+
+test('Ask UniVoice drags with mouse and touch, persists positions and clamps on resize without accidental opening',async()=>{
+  const width=window.innerWidth,height=window.innerHeight;
+  function pointer(button,type,x,y,pointerType='mouse',id=1){
+    const event=new window.MouseEvent(type,{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0});
+    Object.defineProperties(event,{pointerId:{value:id},pointerType:{value:pointerType}});
+    button.dispatchEvent(event);
+  }
+  window.localStorage.removeItem('univoice-assistant-position-v1');
+  try{
+    for(const [role,type,path] of [['student','mouse','/dashboard'],['student','touch','/my-complaints'],
+      ['student','mouse','/complaint/71'],['student','touch','/updates'],['student','mouse','/account'],
+      ['student','touch','/account/edit'],['student','mouse','/file-complaint'],['admin','touch','/admin'],['hod','mouse','/hod']]){
+      await mount(path,{role:role==='student'?undefined:role});
+      const button=document.querySelector('.ask-launcher');
+      assert.equal(document.querySelectorAll('.ask-launcher').length,1);
+      await act(async()=>{pointer(button,'pointerdown',100,100,type);pointer(button,'pointermove',250,200,type);pointer(button,'pointerup',250,200,type);});
+      await click(button);
+      assert.equal(document.getElementById('askUniVoice-panel'),null);
+      assert.equal(document.getElementById('ask-univoice-panel'),null);
+      const stored=JSON.parse(window.localStorage.getItem('univoice-assistant-position-v1'));
+      assert.equal(parseFloat(document.querySelector('.ask-univoice').style.left),stored.x);
+      await unmount();
+      await mount(path,{role:role==='student'?undefined:role});
+      assert.equal(parseFloat(document.querySelector('.ask-univoice').style.left),stored.x);
+      await click(document.querySelector('.ask-launcher'));
+      assert.ok(document.getElementById('ask-univoice-panel'));
+      Object.defineProperty(window,'innerWidth',{value:320,configurable:true});
+      Object.defineProperty(window,'innerHeight',{value:420,configurable:true});
+      await act(async()=>window.dispatchEvent(new window.Event('resize')));
+      const box=document.querySelector('.ask-univoice');
+      assert.ok(parseFloat(box.style.left)>=8 && parseFloat(box.style.left)+185<=320);
+      assert.ok(parseFloat(box.style.top)>=8 && parseFloat(box.style.top)+44<=420);
+      assert.ok(parseFloat(document.querySelector('.ask-panel').style.left)>=12);
+      await unmount();
+      Object.defineProperty(window,'innerWidth',{value:width,configurable:true});
+      Object.defineProperty(window,'innerHeight',{value:height,configurable:true});
+    }
+  }finally{
+    Object.defineProperty(window,'innerWidth',{value:width,configurable:true});
+    Object.defineProperty(window,'innerHeight',{value:height,configurable:true});
+    window.localStorage.removeItem('univoice-assistant-position-v1');
+  }
+});
+
+test('complaint details show the scheduled portal deadline before escalation and actual time afterward',async()=>{
+  await mount('/admin/complaints/1',{role:'admin',adminItems:[{id:1,title:'Synthetic complaint',complaint_code:'UV-TIMES',
+    status:'submitted',screening:'eligible',accepted_at:'2026-12-17T12:00:00Z',created_at:'2026-12-16T12:00:00Z'}]});
+  assert.match(text(),/Scheduled escalation:/);
+  assert.doesNotMatch(text(),/Escalated on/);
+  await unmount();
+  await mount('/admin/complaints/1',{role:'admin',adminItems:[{id:1,title:'Synthetic complaint',complaint_code:'UV-TIMES',
+    status:'submitted',screening:'eligible',accepted_at:'2026-12-17T12:00:00Z',escalated_at:'2026-12-18T12:00:00Z',created_at:'2026-12-16T12:00:00Z'}]});
+  assert.match(text(),/Escalated on/);
+  assert.doesNotMatch(text(),/Scheduled escalation:/);
+  await unmount();
+  await mount('/hod/complaints/1',{role:'hod',hodItems:[{id:1,title:'Synthetic complaint',complaint_code:'UV-TIMES',
+    status:'submitted',screening:'eligible',escalated_at:'2026-12-18T12:00:00Z',created_at:'2026-12-16T12:00:00Z'}]});
+  assert.match(text(),/Escalated on/);
   await unmount();
 });
 

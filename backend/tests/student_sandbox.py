@@ -30,6 +30,9 @@ with patch.dict(os.environ, {
     "DB_USER": "test", "DB_PASSWORD": "test", "DB_NAME": "test",
     "DB_PORT": "5432", "FRONTEND_ORIGIN": "http://localhost:5174",
     "COOKIE_SECURE": "false",
+    "COOKIE_SAMESITE": "lax", "DATABASE_URL": "", "FRONTEND_URL": "",
+    "UNIVOICE_ESCALATION_EMAIL_ENABLED": "false",
+    "UNIVOICE_LOAD_DOTENV": "false",
 }), patch("dotenv.load_dotenv"), patch("sqlalchemy.create_engine", return_value=engine):
     import main
     import auth
@@ -37,6 +40,12 @@ with patch.dict(os.environ, {
     import guided
     import seed_guided
     from staff import routes, models
+
+# Synthetic sender configuration only; never load private mail settings in tests.
+import runtime_config
+runtime_config.LOCAL_FILE_ENABLED = False
+os.environ['BREVO_API_KEY'] = 'synthetic-test-key'
+os.environ['BREVO_SENDER_EMAIL'] = 'sender@example.com'
 
 # SQLite has no timezone-aware timestamp type; restore UTC on test loads only.
 @event.listens_for(auth.SessionLocal, "loaded_as_persistent")

@@ -843,11 +843,14 @@ async def submit_guided_complaint(
         # Save structured answers.
         from priority_ai.classifier import classifier
         from priority_ai.models import ComplaintPriority
+        # Questions and category/routing labels are application text, not the
+        # student's report. Keep historical descriptions/Q&A intact for display.
+        classification_text='\n\n'.join(value for value in clean_answers.values() if value)
         try:
-            classification = await classifier.classify(complaint.title, complaint.description, complaint_type.department)
+            classification = await classifier.classify(complaint.title, classification_text, complaint_type.department)
         except Exception:
             from priority_ai.classifier import pending
-            classification = pending("AI priority classification failed; human priority review required.")
+            classification = pending("AI priority classification failed; human priority review required.",complaint.title,classification_text)
         complaint.ai_priority = ComplaintPriority(complaint_id=complaint.id, **classification)
 
         submission = GuidedSubmission(
@@ -1243,6 +1246,9 @@ def get_guided_complaint_details(
 
 
 def complaint_detail_payload(db, complaint):
+    from staff.models import StaffCase
+    from staff.workflow import escalation_available_at
+    case=db.get(StaffCase,complaint.id)
     submission = (
         db.query(GuidedSubmission)
         .filter(
@@ -1305,6 +1311,9 @@ def complaint_detail_payload(db, complaint):
 
     return {
         **serialize_complaint(complaint),
+
+        "escalation_available_at": escalation_available_at(case,complaint),
+        "escalated_at": case.escalated_at if case else None,
 
         "description": portal_description(complaint.description),
 

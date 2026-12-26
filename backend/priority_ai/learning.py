@@ -13,6 +13,7 @@ import math
 import os
 from pathlib import Path
 import re
+from priority_ai.context import MIN_URGENT_SCORE, ROUTING_POLICY, urgent_decision
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / ".priority_models"
@@ -110,14 +111,27 @@ def evaluate(dataset, artifact):
     if hashlib.sha256(dataset.read_bytes()).hexdigest() != artifact["dataset_sha256"]:
         raise ValueError("Evaluation dataset must match the candidate's frozen train/validation/test manifest.")
     rows = [validate_row(json.loads(line)) for line in dataset.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-    report = {"version": artifact["version"], "dataset_sha256": artifact["dataset_sha256"], "metrics": {}}
+    report = {"version": artifact["version"], "dataset_sha256": artifact["dataset_sha256"], "decision_policy":ROUTING_POLICY, "metrics": {}}
     for split in ("validation", "test"):
         heldout = [r for r in rows if r["split"] == split]
         for language in ("all", *LANGUAGES):
             group = heldout if language == "all" else [r for r in heldout if r["language"] == language]
-            report["metrics"][f"{split}/{language}"] = binary_metrics(group, [score(artifact, r["text"]) >= artifact["threshold"] for r in group])
+            report["metrics"][f"{split}/{language}"] = binary_metrics(group, [urgent_decision(score(artifact,r['text']),r['text'],artifact['threshold']) for r in group])
     report["passes"] = all(m["urgent_recall"] >= .95 and m["standard_recall"] >= .75 and m["macro_f1"] >= .85 for m in report["metrics"].values())
     return report
+
+
+def fit_artifact(training, version, digest, regularization=1):
+    """Shared JSON-only character NLP fit for verified and synthetic datasets."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    vectorizer = TfidfVectorizer(analyzer='char', ngram_range=(3, 5), max_features=20000,
+        lowercase=True, preprocessor=lambda s: ' '.join(s.casefold().split()))
+    classifier = LogisticRegression(class_weight='balanced', random_state=71, max_iter=1000, C=regularization)
+    classifier.fit(vectorizer.fit_transform([r['text'] for r in training]), [r['label'] == 'URGENT' for r in training])
+    return {'type':'char_ngram_logistic_v1','version':version,'dataset_sha256':digest,'decision_policy':ROUTING_POLICY,
+            'vocabulary':{k:int(v) for k,v in vectorizer.vocabulary_.items()},'idf':vectorizer.idf_.tolist(),
+            'coefficients':classifier.coef_[0].tolist(),'intercept':float(classifier.intercept_[0]),'threshold':MIN_URGENT_SCORE}
 
 
 def train(dataset, version):
@@ -130,8 +144,6 @@ def train(dataset, version):
             if counts[split, language, label] < minimum]
     if gaps:
         raise ValueError("Insufficient independently verified data (at least 180 balanced examples required): " + "; ".join(gaps))
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.linear_model import LogisticRegression
     directory = version_path(version)
     digest = hashlib.sha256(dataset.read_bytes()).hexdigest()
     if (directory / "model.json").exists():
@@ -140,18 +152,13 @@ def train(dataset, version):
             raise ValueError("Versions are immutable; choose a new version for changed data.")
         return json.loads((directory / "evaluation.json").read_text(encoding="utf-8"))
     training = [r for r in rows if r["split"] == "train"]
-    vectorizer = TfidfVectorizer(analyzer="char", ngram_range=(3, 5), max_features=20000, lowercase=True, preprocessor=lambda s: " ".join(s.casefold().split()))
-    classifier = LogisticRegression(class_weight="balanced", random_state=71, max_iter=1000)
-    classifier.fit(vectorizer.fit_transform([r["text"] for r in training]), [r["label"] == "URGENT" for r in training])
-    artifact = {"type": "char_ngram_logistic_v1", "version": version, "dataset_sha256": digest,
-                "vocabulary": {k: int(v) for k, v in vectorizer.vocabulary_.items()}, "idf": vectorizer.idf_.tolist(),
-                "coefficients": classifier.coef_[0].tolist(), "intercept": float(classifier.intercept_[0]), "threshold": .3}
-    report = {"version": version, "dataset_sha256": digest, "counts": {"/".join(k): v for k, v in counts.items()}, "metrics": {}}
+    artifact = fit_artifact(training, version, digest)
+    report = {"version": version, "dataset_sha256": digest, "decision_policy":ROUTING_POLICY, "counts": {"/".join(k): v for k, v in counts.items()}, "metrics": {}}
     for split in ("validation", "test"):
         heldout = [r for r in rows if r["split"] == split]
         for language in ("all", *LANGUAGES):
             group = heldout if language == "all" else [r for r in heldout if r["language"] == language]
-            report["metrics"][f"{split}/{language}"] = binary_metrics(group, [score(artifact, r["text"]) >= artifact["threshold"] for r in group])
+            report["metrics"][f"{split}/{language}"] = binary_metrics(group, [urgent_decision(score(artifact,r['text']),r['text'],artifact['threshold']) for r in group])
     # Fixed promotion gates; never tune on the test split. No inference outcome is a label.
     report["passes"] = all(m["urgent_recall"] >= .95 and m["standard_recall"] >= .75 and m["macro_f1"] >= .85 for m in report["metrics"].values())
     write_json(directory / "model.json", artifact)
@@ -170,6 +177,8 @@ def promote(version, rollback=False):
             raise ValueError("Candidate evaluation does not match the immutable model/data version.")
         if not report.get("passes"):
             raise ValueError("Candidate did not pass held-out evaluation gates; current model remains active.")
+        if report.get('decision_policy')!=ROUTING_POLICY:
+            raise ValueError('Re-evaluate this candidate under the current routing policy before promotion.')
     if rollback and version not in {"base", *[entry["to"] for entry in registry["history"]]}:
         raise ValueError("Rollback target must have been explicitly promoted previously.")
     registry["history"].append({"at": datetime.now(timezone.utc).isoformat(), "from": registry["active"], "to": version,
@@ -194,14 +203,16 @@ def apply_active_candidate(result, title, description):
         if not artifact or result.get("priority_level") is None:
             return result
         value = score(artifact, title + "\n" + description)
-        uncertain = .3 < value < .7
-        return {**result, "escalation_route": "urgent" if uncertain or value >= artifact["threshold"] else "standard",
+        text=title+'\n'+description
+        uncertain = .35 <= value <= .65
+        urgent=urgent_decision(value,text,artifact['threshold'])
+        return {**result, "escalation_route": "urgent" if urgent else "standard",
                 "priority_review_status": "pending" if uncertain else "calibrated",
                 "model_version": result["model_version"] + ";" + artifact["version"],
                 "ai_priority_reason": result["ai_priority_reason"] + f" Verified-label calibration layer: {artifact['version']}; uncalibrated score {value:.4f}."}
     except Exception:
-        return {**result, "escalation_route": "urgent", "priority_review_status": "pending",
-                "ai_priority_reason": result["ai_priority_reason"] + " Promoted calibration unavailable; conservative fallback requires internal review."}
+        return {**result, "priority_review_status": "pending",
+                "ai_priority_reason": result["ai_priority_reason"] + " Promoted calibration unavailable; original contextual decision retained for internal review."}
 
 
 def collect(identity, output):

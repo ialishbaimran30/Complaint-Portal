@@ -1,6 +1,6 @@
 .recovery-page { min-height: 100dvh; display: grid; place-content: center; gap: 1.5rem; padding: 1.5rem; background: var(--uet-background); color: var(--uet-ink); }
-.recovery-brand { display: flex; align-items: center; justify-content: center; gap: 1rem; color: var(--uet-blue); font-weight: 700; text-decoration: none; }
-.recovery-brand img { width: 100px; height: auto; }
+.recovery-brand { display: flex; flex-direction:column; align-items: center; justify-content: center; gap: .7rem; color: var(--uet-blue); font-weight: 700; text-decoration: none; margin-bottom:1.25rem; }
+.recovery-page .recovery-brand .uet-logo { width: clamp(110px,24vw,145px); max-width:100%; height: auto; object-fit:contain; }
 .recovery-card { width: min(100%, 520px); padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--uet-line); border-top: 6px solid var(--uet-blue); border-radius: 1rem; background: white; overflow-wrap: anywhere; }
 .recovery-card form, .recovery-card label { display: grid; gap: .65rem; }
 .recovery-card form { margin-block: 1.5rem; gap: 1.1rem; }
@@ -11,3 +11,11 @@
 .recovery-card :is(input, button, a):focus-visible { outline: 3px solid #a87b00; outline-offset: 3px; }
 .recovery-success { padding: .8rem; color: #17533a; background: #eaf7ef; }
 .recovery-error { padding: .8rem; color: #8f1723; background: #ffe8eb; }
+.recovery-card {box-sizing:border-box;width:min(100%,540px);text-align:left;}
+.recovery-page {grid-template-columns:minmax(0,540px);justify-content:center;}
+.recovery-card h1,.recovery-role {text-align:center;color:var(--uet-blue);}
+.recovery-card input {box-sizing:border-box;}
+.recovery-password {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;}
+.recovery-card .recovery-visibility {width:auto;background:#edf2f7;color:var(--uet-blue);}
+.recovery-back-button {display:flex;justify-content:center;align-items:center;gap:.5rem;width:100%;box-sizing:border-box;padding:.8rem 1rem;border:1px solid var(--uet-blue);border-radius:.55rem;color:var(--uet-blue);background:#fff;font-weight:600;text-decoration:none;}
+.recovery-back-button:hover {background:#edf2f7;}

@@ -214,6 +214,10 @@ export default function ComplaintDetails() {
           </span>
 
           <div className="complaint-summary-info">
+            {(complaint.escalated_at || complaint.escalation_available_at) && <div>
+              <span>{complaint.escalated_at ? 'Escalated On' : 'Scheduled Escalation'}</span>
+              <strong>{formatDate(complaint.escalated_at || complaint.escalation_available_at)}</strong>
+            </div>}
 
             <div>
               <span>Complaint ID</span>

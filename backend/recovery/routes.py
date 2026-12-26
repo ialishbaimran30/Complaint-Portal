@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from datetime import timezone
 from auth import User, UserSession, get_current_student, get_db, password_hasher, require_frontend_origin
 from recovery.models import AccountToken, StudentRecovery, now
-from recovery.service import GENERIC, INVALID_LINK, backup_request, deliver, digest, issue, rate_allowed
+from recovery.service import GENERIC, INVALID_LINK, backup_request, deliver, digest, issue, rate_allowed, track_verification_backoff
 
 router = APIRouter(prefix='/api/student-recovery', tags=['Student recovery'], dependencies=[Depends(require_frontend_origin)])
 
@@ -23,14 +23,14 @@ class Reset(TokenInput):
     confirm_password: str = Field(min_length=8, max_length=128)
 
 
-def locked_token(db, raw, purpose):
+def locked_token(db, raw, purpose, roles=('student',)):
     first = db.get(AccountToken, digest(raw))
     if first is None: raise HTTPException(400, INVALID_LINK)
     user = db.scalar(select(User).where(User.id == first.user_id).with_for_update())
     token = db.scalar(select(AccountToken).where(AccountToken.token_hash == digest(raw)).with_for_update().execution_options(populate_existing=True))
     expires = token.expires_at if token else None
     if expires and expires.tzinfo is None: expires = expires.replace(tzinfo=timezone.utc)
-    if not user or user.role != 'student' or not user.is_active or not token or token.purpose != purpose or token.consumed_at or expires <= now():
+    if not user or user.role not in roles or not user.is_active or not token or token.purpose != purpose or token.consumed_at or expires <= now():
         raise HTTPException(400, INVALID_LINK)
     return user, token
 
@@ -73,9 +73,10 @@ def resend(db: Session = Depends(get_db), user=Depends(get_current_student)):
     message = backup_request(db, user, row.pending_email, resend=True)
     db.commit()
     result = deliver(*message, 'backup_verify')
+    track_verification_backoff(db, user.id, result)
     if result['status'] != 'accepted':
-        raise HTTPException(503, result['message'])
-    return {'message': result['message'], 'verification_delivery': result}
+        raise HTTPException(503, result['message'], headers={'Retry-After': str(result['retry_after'])})
+    return {'message': result['message'], 'verification_delivery': result, 'retry_after': result['retry_after']}
 
 
 @router.post('/reset-password')

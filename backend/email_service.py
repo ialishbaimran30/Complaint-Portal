@@ -1,132 +1,126 @@
-"""Shared existing SMTP transport, with the configured Resend REST alternative."""
+﻿"""Server-only Brevo transactional email over HTTPS; no SMTP fallback."""
+import argparse
+import json
 import os
-import smtplib
-import ssl
-import socket
-import sys
-from email.message import EmailMessage
+import time
+from uuid import uuid4
+import httpx
+from runtime_config import mail_values, diagnostics, value
+import logging
 
+ENDPOINT = 'https://api.brevo.com/v3/smtp/email'
+PROVIDER_CODES = {'permission_denied', 'unauthorized', 'invalid_parameter', 'missing_parameter',
+                  'not_enough_credits', 'duplicate_parameter', 'method_not_allowed', 'account_under_validation'}
+
+
+def provider_code(response):
+    try: code = response.json().get('code')
+    except (ValueError, AttributeError): return 'unavailable'
+    return code if isinstance(code, str) and code in PROVIDER_CODES else 'other'
 
 class EmailDeliveryError(RuntimeError):
-    """Safe diagnostic code; never include provider responses or credentials."""
-
-
-def configuration_errors(transport=None):
-    """Validate transport settings before connecting; return variable names only."""
-    if transport != 'smtp' and os.getenv('RESEND_API_KEY'):
-        return [] if os.getenv('RESEND_FROM') else ['RESEND_FROM is required']
-    errors = [key + ' is required' for key in ('UNIVOICE_SMTP_HOST', 'UNIVOICE_SMTP_FROM') if not os.getenv(key)]
-    if bool(os.getenv('UNIVOICE_SMTP_USER')) != bool(os.getenv('UNIVOICE_SMTP_PASSWORD')):
-        errors.append('UNIVOICE_SMTP_USER and UNIVOICE_SMTP_PASSWORD must be supplied together')
-    for key in ('UNIVOICE_SMTP_SSL', 'UNIVOICE_SMTP_STARTTLS'):
-        if key in os.environ and os.environ[key].lower() not in {'true', 'false'}:
-            errors.append(key + ' must be true or false')
-    implicit = os.getenv('UNIVOICE_SMTP_SSL', 'false').lower() == 'true'
-    try:
-        port = int(os.getenv('UNIVOICE_SMTP_PORT', '465' if implicit else '587'))
-        if not 1 <= port <= 65535: raise ValueError()
-        if port == 465 and not implicit:
-            errors.append('UNIVOICE_SMTP_SSL must be true for port 465')
-    except ValueError:
-        errors.append('UNIVOICE_SMTP_PORT must be an integer from 1 to 65535')
-    return errors
-
+    def __init__(self, code, *, retryable=False, uncertain=False, retry_after=60):
+        super().__init__(code)
+        self.retryable, self.uncertain, self.retry_after = retryable, uncertain, retry_after
 
 def failure_code(error):
-    """Never return raw SMTP/provider messages, which can contain private data."""
-    if isinstance(error, EmailDeliveryError): return str(error)
-    if isinstance(error, smtplib.SMTPAuthenticationError): return f'smtp_authentication_{error.smtp_code}'
-    if isinstance(error, smtplib.SMTPRecipientsRefused): return 'smtp_recipient_refused'
-    if isinstance(error, smtplib.SMTPSenderRefused): return f'smtp_sender_refused_{error.smtp_code}'
-    if isinstance(error, smtplib.SMTPDataError): return f'smtp_message_rejected_{error.smtp_code}'
-    if isinstance(error, smtplib.SMTPNotSupportedError): return 'smtp_tls_or_auth_unsupported'
-    if isinstance(error, ssl.SSLError): return 'smtp_tls_failed'
-    if isinstance(error, (TimeoutError, socket.timeout)): return 'sender_connection_timeout'
-    if isinstance(error, ConnectionError): return 'sender_connection_failed'
-    if isinstance(error, socket.gaierror): return 'sender_dns_failed'
-    # HTTP exceptions are classified by type, never by URL/request/response body.
-    return type(error).__name__
+    return str(error) if isinstance(error, EmailDeliveryError) else type(error).__name__
 
+def configuration_errors(transport=None):
+    settings = mail_values()
+    return [key + ' is required' for key in ('BREVO_API_KEY', 'BREVO_SENDER_EMAIL') if not settings[key]]
 
 def configuration():
-    """Only public settings and credential-presence flags, safe for local diagnosis."""
-    implicit_tls = os.getenv('UNIVOICE_SMTP_SSL', 'false').lower() == 'true'
-    auth_module = sys.modules.get('auth')
-    inherited = getattr(auth_module, 'INHERITED_ENV_NAMES', frozenset())
-    keys = ('RESEND_API_KEY', 'RESEND_FROM', 'UNIVOICE_SMTP_HOST', 'UNIVOICE_SMTP_PORT',
-            'UNIVOICE_SMTP_FROM', 'UNIVOICE_SMTP_USER', 'UNIVOICE_SMTP_PASSWORD',
-            'UNIVOICE_SMTP_STARTTLS', 'UNIVOICE_SMTP_SSL', 'FRONTEND_ORIGIN', 'UNIVOICE_PUBLIC_FRONTEND_URL')
-    return {
-        'env_file': str(getattr(auth_module, 'ENV_FILE', 'not loaded by auth')),
-        'setting_sources': {key: ('unset/default' if key not in os.environ else 'inherited environment' if key in inherited else 'backend/.env') for key in keys},
-        'transport': 'resend' if os.getenv('RESEND_API_KEY') else 'smtp',
-        'configuration_errors': configuration_errors(),
-        'smtp_effective_port': os.getenv('UNIVOICE_SMTP_PORT', '465' if implicit_tls else '587'),
-        'smtp_tls_mode': 'implicit_tls' if implicit_tls else ('starttls' if os.getenv('UNIVOICE_SMTP_STARTTLS', 'true').lower() == 'true' else 'plain'),
-        'public_frontend_url': os.getenv('UNIVOICE_PUBLIC_FRONTEND_URL', os.getenv('FRONTEND_ORIGIN', 'http://localhost:5173')),
-        **{key: os.getenv(key) for key in ('RESEND_FROM', 'UNIVOICE_SMTP_HOST',
-            'UNIVOICE_SMTP_PORT', 'UNIVOICE_SMTP_FROM', 'UNIVOICE_SMTP_STARTTLS',
-            'UNIVOICE_SMTP_SSL', 'FRONTEND_ORIGIN', 'UNIVOICE_PUBLIC_FRONTEND_URL')},
-        **{key + '_present': bool(os.getenv(key)) for key in
-           ('RESEND_API_KEY', 'UNIVOICE_SMTP_USER', 'UNIVOICE_SMTP_PASSWORD')},
-    }
+    return {'transport': 'brevo_https', 'configuration_errors': configuration_errors(),
+            'BREVO_API_KEY_present': bool(mail_values()['BREVO_API_KEY']),
+            'BREVO_SENDER_EMAIL_present': bool(mail_values()['BREVO_SENDER_EMAIL']),
+            'runtime': diagnostics(),
+            'public_frontend_url': value('FRONTEND_URL') or value('UNIVOICE_PUBLIC_FRONTEND_URL') or value('FRONTEND_ORIGIN', 'http://localhost:5173')}
+
+def send_email(recipient, subject, body, *, idempotency_key=None):
+    settings = mail_values()
+    missing = [name for name in ('BREVO_API_KEY', 'BREVO_SENDER_EMAIL') if not settings[name]]
+    if missing:
+        logging.getLogger(__name__).error('Brevo configuration unavailable: missing=%s runtime=%s', ','.join(missing), json.dumps(diagnostics()))
+        raise EmailDeliveryError('brevo_not_configured', retry_after=0)
+    key = idempotency_key or str(uuid4())
+    payload = {'sender': {'email': settings['BREVO_SENDER_EMAIL'],
+                          'name': settings['BREVO_SENDER_NAME'] or 'UniVoice | UET Lahore'},
+               'to': [{'email': recipient}], 'subject': subject, 'textContent': body,
+               'headers': {'idempotencyKey': key}}
+    for attempt in range(3):
+        try:
+            response = httpx.post(ENDPOINT, headers={'api-key': settings['BREVO_API_KEY'],
+                'accept': 'application/json', 'content-type': 'application/json'},
+                json=payload, timeout=httpx.Timeout(20, connect=5))
+        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout):
+            if attempt < 2:
+                time.sleep(.25 * (attempt + 1))
+                continue
+            raise EmailDeliveryError('brevo_connection_failed', retryable=True) from None
+        except httpx.TimeoutException:
+            raise EmailDeliveryError('brevo_timeout_outcome_unknown', uncertain=True) from None
+        except httpx.RequestError:
+            raise EmailDeliveryError('brevo_transport_outcome_unknown', uncertain=True) from None
+        if response.status_code == 201:
+            try: message_id = response.json().get('messageId')
+            except (ValueError, AttributeError): message_id = None
+            if not isinstance(message_id, str) or not message_id:
+                raise EmailDeliveryError('brevo_acceptance_missing', uncertain=True)
+            return {'transport': 'brevo', 'message_id': message_id}
+        logging.getLogger(__name__).warning('Brevo rejected request: http_status=%s provider_code=%s',
+                                            response.status_code, provider_code(response))
+        if response.status_code == 429:
+            try: retry = max(1, min(3600, int(response.headers.get('retry-after', '60'))))
+            except ValueError: retry = 60
+            if retry <= 2 and attempt < 2:
+                time.sleep(retry)
+                continue
+            raise EmailDeliveryError('brevo_rate_limited', retryable=True, retry_after=retry)
+        if response.status_code == 400:
+            try: duplicate = response.json().get('code') == 'duplicate_parameter'
+            except (ValueError, AttributeError): duplicate = False
+            if duplicate: raise EmailDeliveryError('brevo_duplicate_outcome_unknown', uncertain=True)
+        raise EmailDeliveryError(f'brevo_http_{response.status_code}', uncertain=response.status_code >= 500)
 
 
-def send_smtp(message):
-    host, sender = os.getenv('UNIVOICE_SMTP_HOST'), os.getenv('UNIVOICE_SMTP_FROM')
-    if not host or not sender:
-        raise EmailDeliveryError('sender_not_configured')
-    if configuration_errors('smtp'): raise EmailDeliveryError('smtp_configuration_invalid')
-    if not message.get('From'): message['From'] = sender
-    implicit_tls = os.getenv('UNIVOICE_SMTP_SSL', 'false').lower() == 'true'
-    transport = smtplib.SMTP_SSL if implicit_tls else smtplib.SMTP
-    options = {'context': ssl.create_default_context()} if implicit_tls else {}
-    with transport(host, int(os.getenv('UNIVOICE_SMTP_PORT', '465' if implicit_tls else '587')), timeout=15, **options) as smtp:
-        if not implicit_tls and os.getenv('UNIVOICE_SMTP_STARTTLS', 'true').lower() == 'true':
-            smtp.starttls(context=ssl.create_default_context())
-        username, password = os.getenv('UNIVOICE_SMTP_USER'), os.getenv('UNIVOICE_SMTP_PASSWORD')
-        if username:
-            if not password: raise EmailDeliveryError('smtp_password_missing')
-            smtp.login(username, password)
-        refused = smtp.send_message(message)
-        if refused: raise EmailDeliveryError('smtp_recipient_refused')
-    return {'transport': 'smtp'}
-
-
-def send_email(recipient, subject, body):
-    key, sender = os.getenv('RESEND_API_KEY'), os.getenv('RESEND_FROM')
-    if key:
-        if not sender: raise EmailDeliveryError('resend_sender_missing')
-        import httpx
-        response = httpx.post('https://api.resend.com/emails', headers={'Authorization': f'Bearer {key}'},
-            json={'from': sender, 'to': [recipient], 'subject': subject, 'text': body}, timeout=15)
-        if not response.is_success:
-            raise EmailDeliveryError(f'resend_http_{response.status_code}')
-        message_id = response.json().get('id')
-        if not isinstance(message_id, str) or not message_id:
-            raise EmailDeliveryError('resend_acceptance_missing')
-        return {'transport': 'resend', 'message_id': message_id}
-    message = EmailMessage()
-    message['To'], message['Subject'] = recipient, subject
-    message.set_content(body)
-    return send_smtp(message)
-
+def check_provider():
+    """Read-only provider diagnostics. Never return account/recipient/secret data."""
+    settings = mail_values()
+    if configuration_errors():
+        return {'configuration_errors': configuration_errors()}
+    result = {}
+    headers = {'api-key': settings['BREVO_API_KEY'], 'accept': 'application/json'}
+    for label, path in [('authentication', 'account'), ('sender', 'senders')]:
+        try:
+            response = httpx.get('https://api.brevo.com/v3/' + path, headers=headers,
+                                 timeout=httpx.Timeout(15, connect=5))
+            item = {'http_status': response.status_code}
+            if response.status_code == 200:
+                if label == 'authentication': item['verified'] = True
+                else:
+                    senders = response.json().get('senders', [])
+                    matches = [sender for sender in senders if sender.get('email', '').lower() == settings['BREVO_SENDER_EMAIL'].lower()]
+                    item.update(found=bool(matches), active=any(sender.get('active') is True for sender in matches))
+            else: item['provider_code'] = provider_code(response)
+            result[label] = item
+        except (httpx.HTTPError, ValueError, AttributeError) as error:
+            result[label] = {'error_code': type(error).__name__}
+    return result
 
 if __name__ == '__main__':
-    import argparse
-    import json
-    from pathlib import Path
-    import auth  # Same explicit backend/.env loader as the application.
-    print('Environment file:', Path(auth.__file__).with_name('.env'))
-    print(json.dumps(configuration(), indent=2))
-    parser = argparse.ArgumentParser(description='Safe email diagnosis; a test sends only when --test-to is explicitly supplied.')
-    parser.add_argument('--test-to', help='Controlled recipient inbox for one generic delivery test (no account tokens).')
+    import auth
+    parser = argparse.ArgumentParser(description='Safe Brevo configuration check; no network by default.')
+    parser.add_argument('--test-to', help='Explicitly send one generic test to an approved controlled inbox.')
+    parser.add_argument('--check-provider', action='store_true', help='Read-only connectivity/account/sender check; sends no mail.')
     args = parser.parse_args()
+    print(json.dumps(configuration(), indent=2))
+    if args.check_provider:
+        print(json.dumps(check_provider(), indent=2))
     if args.test_to:
         try:
-            result = send_email(args.test_to, 'UniVoice delivery test',
-                                'This is a UniVoice email transport test. It contains no student data or account links.')
-            print(json.dumps({'provider_accepted': True, 'transport': result['transport'], 'inbox_receipt_verified': False}))
+            send_email(args.test_to, 'UniVoice delivery test', 'UniVoice | UET Lahore\n\nControlled transactional email test. No student data.')
+            print(json.dumps({'provider_accepted': True, 'inbox_receipt_verified': False}))
         except Exception as error:
             print(json.dumps({'provider_accepted': False, 'error_code': failure_code(error), 'inbox_receipt_verified': False}))
             raise SystemExit(1)

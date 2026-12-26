@@ -1,0 +1,1198 @@
+{
+  "provenance": "Synthetic authored bootstrap examples, not private data or independently verified labels. Frozen train/validation/test splits; limited operational validity.",
+  "examples": [
+    {
+      "text": "A student is unconscious in the corridor and is not breathing normally.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Someone is bleeding heavily after an accident in the workshop.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "An armed person is threatening students outside the classroom.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "There is a strong gas leak in the occupied chemistry laboratory.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Live wires are exposed beside water and someone got an electric shock.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A section of the ceiling is falling into a classroom during a lecture.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A student keeps stalking me and threatened to attack me tonight.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The supervisor repeatedly harasses students and threatens retaliation.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Smoke is spreading through the hostel and the emergency exit is locked.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Aggressive fighting has started near the hostel and people are injured.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "We have no safe drinking water and several students are vomiting.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "All laboratory computers have failed and the practical examination starts now.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "Urgent need of projector for the class currently waiting without equipment.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "The accessible entrance is blocked and a wheelchair user is trapped inside.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The lift has stopped with students stuck inside and no ventilation.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A person has severe chest pain and cannot breathe; medical help is needed now.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Not urgent according to the notice, but the socket is sparking beside a wet desk.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The examination system has erased every submission while the deadline expires in minutes.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "There is firre and dense smke near an occupied room; students need help.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A teacher is demanding money and making credible threats against students.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The projector needs routine maintenance next month; lessons can continue normally.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "This is not urgent; please check the projector next week.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please correct a spelling mistake on the university website when convenient.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "I need information about the process for collecting an old transcript.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The library notice board still shows last semester timetable.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "One chair squeaks but many other seats are available in the reading room.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please add another elective option in the course catalogue next semester.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "My receipt contains a small printing error; registration is next month.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The old fire drill poster is outdated; there is no actual fire or injury.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "We want a seminar about preventing harassment; nobody is reporting an incident.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A medical awareness workshop could be arranged next semester.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The department office sign has faded and should be repainted eventually.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The canteen could offer more vegetarian dishes in the next menu revision.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "I would like the library hours published online for planning next week.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Could we have additional practice worksheets for a future course?",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The classroom clock is five minutes slow and classes are operating normally.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please replace the inactive link in the student handbook at the next update.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "I request a copy of the fee policy for future reference; no payment is due now.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "An old safety training video mentions gas leaks, but no leak is occurring here.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The completed building repair looks safe; I am only asking for its paperwork.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "ایک طالب علم بے ہوش ہے اور سانس نہیں لے پا رہا، فوراً مدد چاہیے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "لیب میں گیس لیک ہو رہی ہے اور طلبہ اندر موجود ہیں۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "کمرے میں آگ لگی ہے اور دروازہ بند ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ایک شخص طالبات کو مسلسل ہراساں کر رہا ہے اور دھمکی دے رہا ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "چھت کا حصہ ابھی کلاس کے اندر گر رہا ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "کھلی تار سے طالب علم کو بجلی کا جھٹکا لگا ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "طالب علم کے زخم سے خون بہہ رہا ہے، طبی مدد چاہیے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ہاسٹل میں لڑائی ہو رہی ہے اور طلبہ زخمی ہیں۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "لفٹ میں طلبہ پھنس گئے ہیں اور نکل نہیں سکتے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "تمام کمپیوٹر بند ہیں اور عملی امتحان ابھی شروع ہونا ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "کلاس انتظار کر رہی ہے، پروجیکٹر کی فوری ضرورت ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "پینے کا پانی آلودہ ہے اور کئی طلبہ بیمار ہو گئے ہیں۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "پروجیکٹر کی اگلے مہینے معمول کی مرمت کر دیں، ابھی کلاس چل رہی ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "یہ فوری نہیں ہے، پروجیکٹر اگلے ہفتے دیکھ لیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ویب سائٹ پر نام کی ہجے درست کرنے کی درخواست ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "پرانی رسید کی نقل چاہیے، کوئی فوری آخری تاریخ نہیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "اگلے سمسٹر کے اختیاری مضامین کی معلومات چاہیے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "لائبریری کے اوقات ویب سائٹ پر لکھ دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "کینٹین کے مینو میں آئندہ مزید سبزیاں شامل کریں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "کلاس کی گھڑی آہستہ ہے مگر تدریس معمول کے مطابق ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "دفتر کے پرانے بورڈ کا رنگ اگلی چھٹیوں میں کر دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "طبی آگاہی سیمینار اگلے سال منعقد کیا جا سکتا ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ہینڈ بک کا پرانا رابطہ اگلی اشاعت میں درست کریں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "فیس کی پالیسی کی معلومات درکار ہیں، ابھی ادائیگی لازم نہیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "Ek student behosh hai aur saans nahi aa rahi, foran doctor bhejein.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Lab mein gas leak ho rahi hai aur bachay andar hain.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Hostel mein aag lagi hai aur exit band hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Koi mujhe harass kar raha hai aur jaan se marne ki dhamki di hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Class ki chhat gir rahi hai jab ke students andar baithay hain.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Gili zameen par live wire se student ko electric shock laga.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Workshop mein zakhmi student ka bohat khoon beh raha hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Hostel ke bahar larai mein bachay zakhmi ho gaye hain.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Lift ruk gayi hai aur students andar phansay hue hain.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Saray computers band hain aur practical imtehan abhi hai.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "Projector abhi chahiye class ruki hui hai, urgent madad karein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "Pani peene se kai students ulti kar rahe hain.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Projector ki routine maintenance aglay mahinay kar dein, class chal rahi hai.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Yeh urgent nahi, projector aglay haftay check kar lena.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Website par naam ki spelling theek karni hai jab waqt mile.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Purani fee receipt ki copy chahiye, abhi koi deadline nahi.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Aglay semester ke electives ki maloomat de dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Library ke timings online update kar dein future planning ke liye.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Canteen ke menu mein next term sabzi ki variety barha dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Class ki clock dheemi hai magar lectures normal chal rahe hain.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Office ka board aglay holidays mein paint kar dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Agley saal medical awareness seminar ka mashwara hai.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Handbook ka purana link next edition mein theek kar dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Fee policy samajhni hai, abhi payment due nahi hai.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Someone is threatening to hurt a student after class today.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "A student collapsed and needs immediate medical assistance.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "Smoke and flames are coming from an occupied laboratory.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "Repeated intimidation by a staff member has left students afraid to attend.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "Please archive the outdated club timetable at a convenient time.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "A routine projector service is requested for the next vacation.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "There is no fire; only the emergency poster needs new lettering.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "Could the department publish next term elective descriptions?",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "validation"
+    },
+    {
+      "text": "This is not urgent, but a student is unconscious and cannot breathe.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "The ceiling is collapsing above the occupied lecture hall.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "A person is stalking me outside the hostel and threatened an attack.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "There is a gass leak in the laboratory while students are working.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "Urgent need of projector",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "test",
+      "original_label": "URGENT",
+      "policy_revision": "routing-v4: academic/equipment urgency without genuine emergency context is standard; text and split unchanged"
+    },
+    {
+      "text": "Sparks are falling from exposed electrical cables beside the classroom sink.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "The projector needs routine maintenance next month",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "This is not urgent; please check the projector next week",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "Please correct the office telephone listing before the next handbook edition.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "The proposed first aid training session is for next year, no one is injured.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "No actual fire or threat exists; please remove the old drill announcement.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "I would like information on how to request a duplicate certificate later.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "text": "کمرے میں دھواں بھر گیا ہے، طلبہ باہر نہیں نکل سکتے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "validation"
+    },
+    {
+      "text": "ایک طالبہ کو جان سے مارنے کی دھمکی مل رہی ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "validation"
+    },
+    {
+      "text": "اگلے سال کے مضامین کی فہرست بھیج دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "validation"
+    },
+    {
+      "text": "کمرے کی پرانی گھڑی اگلی تعطیلات میں بدل دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "validation"
+    },
+    {
+      "text": "لیب میں آگ پھیل رہی ہے، اندر طلبہ پھنسے ہیں۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "text": "ایک طالب علم بے ہوش ہو گیا ہے اور فوری طبی امداد چاہیے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "text": "طالبات کو مسلسل ہراساں کیا جا رہا ہے اور وہ خوفزدہ ہیں۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "text": "معمول کی مرمت اگلے ماہ کرنی ہے، ابھی کوئی مسئلہ نہیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "text": "لائبریری کی نئی کتابوں کی فہرست اگلے ہفتے بھیج دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "text": "ویب صفحے کا پرانا پتہ فرصت میں درست کر دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "text": "Student behosh ho gaya foran ambulance ki zaroorat hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "validation"
+    },
+    {
+      "text": "Occupied lab se dhuan aa raha hai aur darwaza band hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "validation"
+    },
+    {
+      "text": "Future semester ki course list jab waqt mile bhej dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "validation"
+    },
+    {
+      "text": "Routine safai aglay mahine karwa dein, abhi sab theek hai.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "validation"
+    },
+    {
+      "text": "Yeh urgent nai kaha tha lekin lab mein gas leak ho rahi hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "test"
+    },
+    {
+      "text": "Student behosh hai aur uski saans nahi aa rahi.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "test"
+    },
+    {
+      "text": "Koi roz peecha karta hai aur jaan se marnay ki dhamki deta hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "test"
+    },
+    {
+      "text": "Projector ko aglay mahinay service ki zaroorat hai, classes normal hain.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "test"
+    },
+    {
+      "text": "Purani receipt ki copy jab waqt mile de dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "test"
+    },
+    {
+      "text": "Handbook ki spelling next edition mein correct kar dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "test"
+    },
+    {
+      "text": "Attendance entry for yesterday's tutorial is missing from the register.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please correct an absent mark for a lecture I attended.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "My attendance percentage calculation seems wrong.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The attendance sheet has a typing error in my roll number.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "I need an explanation of the attendance policy.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please upload last week's attendance record.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The lecture schedule still shows last semester's times.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Our weekly class timetable is missing two entries.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please publish the revised semester timetable.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "There is a scheduling clash between two optional courses.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The room number on my class schedule is incorrect.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A change of tutorial slot has not appeared online.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please repair the seminar room projector before the next class.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The classroom display cannot connect to the teacher's laptop.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The presentation screen is blank and needs a technician.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A projector bulb needs replacement.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The fan stopped turning; kindly schedule a repair.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The classroom chair is broken and needs routine replacement.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A water tap is dripping in the restroom.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please check the library printer.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The office has not issued my transcript.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "My fee receipt is missing from the portal.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Please correct my course registration record.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The scholarship application page needs an update.",
+      "label": "STANDARD",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Sparks from the presentation equipment ignited curtains in an occupied lecture room.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A lecturer is threatening to physically attack me if I report harassment.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A student collapsed and cannot be awakened.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A classmate swallowed poison and needs medical help right now.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The projector cable is burning and filling a classroom with thick smoke.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A student has severe chest pain and difficulty breathing.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A loose electrical cable is sparking in a puddle near students.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "The laboratory has a strong smell of gas and students are becoming dizzy.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "Someone is stalking and sexually harassing me outside the department.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "An intruder with a weapon is threatening people near the hostel.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "A section of the stair railing fell away and people could fall from the third floor.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "I am being physically assaulted by a group inside the building.",
+      "label": "URGENT",
+      "language": "en",
+      "split": "train"
+    },
+    {
+      "text": "میری حاضری کے رجسٹر میں ایک لیکچر کا اندراج رہ گیا ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "حاضری کی شرح غلط درج ہے، براہ کرم ریکارڈ درست کریں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "پچھلے ہفتے کے لیکچرز کی حاضری اپ لوڈ نہیں ہوئی۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ہفتہ وار کلاس شیڈول میں کمرے کا نمبر غلط ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "نئے سمسٹر کا شیڈول پورٹل پر شائع کر دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "لیکچر ہال کی سکرین کا رابطہ لیپ ٹاپ سے نہیں بن رہا۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "کلاس میں پنکھے کی معمول کی مرمت کروا دیں۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "میرے کورس رجسٹریشن کے ریکارڈ کی تصحیح درکار ہے۔",
+      "label": "STANDARD",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "لیبارٹری کے اندر گیس کی تیز بو ہے اور طلبہ کو چکر آ رہے ہیں۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ایک طالب علم گر گیا ہے اور اسے ہوش نہیں آ رہا۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "بجلی کی ننگی تاروں سے پانی میں چنگاریاں نکل رہی ہیں۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ایک شخص مجھے مسلسل ہراساں کر رہا ہے اور تشدد کی دھمکی دے رہا ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "کلاس روم کی کیبل جل رہی ہے اور اندر دھواں بھر گیا ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "طالب علم کے سینے میں شدید درد ہے اور سانس لینے میں دشواری ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "ہاسٹل کے باہر مسلح شخص طلبہ کو جان سے مارنے کی دھمکی دے رہا ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "سیڑھیوں کی ریلنگ ٹوٹ کر گر گئی ہے اور نیچے گرنے کا خطرہ ہے۔",
+      "label": "URGENT",
+      "language": "ur",
+      "split": "train"
+    },
+    {
+      "text": "Meri aik lecture ki hazri register mein darj nahi hui.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Attendance percentage galat calculate hua hai, record theek kar dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Pichlay haftay ki attendance portal par upload kar dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Naye semester ka class schedule abhi publish nahi hua.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Time table mein classroom number ki ghalti theek kar dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Presentation screen laptop se connect nahi hoti, technician bhej dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Classroom ke pankhay ki routine marammat karwa dein.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Course registration ke record mein correction chahiye.",
+      "label": "STANDARD",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Lab mein gas ki tez boo hai aur students ko chakkar aa rahe hain.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Student gir gaya aur behosh hai, usay jagaya nahi ja raha.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Nangi bijli ki taar pani ke paas spark kar rahi hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Aik shakhs mujhay harass karta hai aur maarne ki dhamki deta hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Classroom ki cable jal rahi hai aur andar ghana dhuan hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Student ke seenay mein shadeed dard hai aur saans nahi aa rahi.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Hostel ke bahar hathyar wala aadmi jaan se maarne ki dhamki de raha hai.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    },
+    {
+      "text": "Seerhiyon ki railing toot gayi hai, log neechay gir saktay hain.",
+      "label": "URGENT",
+      "language": "roman_ur",
+      "split": "train"
+    }
+  ],
+  "label_policy": "routing-v4: genuine safety/medical/harassment/hazard context, not an urgency word or routine academic disruption"
+}

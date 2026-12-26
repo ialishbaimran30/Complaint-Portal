@@ -68,6 +68,7 @@ def record_event(db, complaint, actor, kind, note):
             actor_id=actor.id if actor else None,
             kind=kind,
             note=note,
+            created_at=utc_now(),
         )
     db.add(event)
     return event
@@ -135,6 +136,8 @@ def escalate(db, complaint, case, actor, note):
     clear(db, complaint.id)
     event = record_event(db, complaint, actor, "escalation", note)
     alerts = notify_hods(db, complaint, "escalation", recipient_ids=[hods[0].id])
+    for identity in db.scalars(select(User.id).where(User.role=='admin',User.is_active.is_(True))):
+        db.add(StaffAlert(complaint_id=complaint.id,recipient_id=identity,kind='admin_escalation'))
     queue_email(db, complaint, event, alerts)
     return True
 
@@ -142,13 +145,26 @@ def escalate(db, complaint, case, actor, note):
 def escalation_available_at(case, complaint=None):
     # Legacy cases without a confirmed acceptance event have no deadline. Never
     # substitute complaint creation, migration time or the current time here.
-    return (case.escalation_due_at or case.accepted_at + timedelta(hours=escalation_hours(complaint))) if case and case.accepted_at else None
+    if not case or not case.accepted_at:
+        return None
+    # Cap stale recorded seven-day deadlines even before an upgrade is applied.
+    hours=escalation_hours(complaint)
+    safeguard=case.accepted_at+timedelta(hours=hours)
+    if hours==24:
+        return safeguard
+    return min(case.escalation_due_at,safeguard) if case.escalation_due_at else safeguard
 
 
 def escalation_eligible(complaint, case, now=None):
     due = escalation_available_at(case, complaint)
     return bool(due and case.screening == "eligible" and case.escalated_at is None
-                and complaint.status not in CLOSED and (now or utc_now()) >= due)
+                and unanswered(complaint, case) and (now or utc_now()) >= due)
+
+
+def unanswered(complaint, case):
+    return (complaint.status in {'submitted', 'accepted', 'escalated'}
+            and not (complaint.admin_response or '').strip()
+            and not (case and (case.reviewed_at or case.resolved_at)))
 
 
 def acknowledged(db, complaint_id):
@@ -181,9 +197,20 @@ def screen_complaint(db, user, complaint, case, action, note):
     else:
         case.screening = "eligible"
         case.accepted_at = utc_now()
-        case.escalation_due_at = case.accepted_at + timedelta(hours=escalation_hours(complaint))
+        case.escalation_due_at = acceptance_deadline(complaint,case.accepted_at)
         message = "Accepted by Admin"
         db.add(ComplaintUpdate(complaint_id=complaint.id, event_type="accepted",
                                message=message, created_at=case.accepted_at))
     record_event(db, complaint, user, action, note if action == "reject" else message)
+    if action != 'reject' and escalation_hours(complaint)==4 and case.escalation_due_at <= case.accepted_at:
+        try:
+            escalate(db,complaint,case,user,'Automatically escalated immediately after urgent Admin acceptance.')
+        except HTTPException as error:
+            if error.status_code!=409:raise
+            # Acceptance and the persisted routing issue commit; the existing
+            # scheduler retries the due case when its authorized HOD is ready.
     return message
+
+
+def acceptance_deadline(complaint,stamp):
+    return stamp if escalation_hours(complaint)==4 else stamp+timedelta(hours=24)

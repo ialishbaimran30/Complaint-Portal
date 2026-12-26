@@ -1,4 +1,4 @@
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from uuid import uuid4
 
 from auth import Base
@@ -89,6 +89,12 @@ class AdminComplaintRead(Base):
     complaint_id = Column(Integer, ForeignKey("complaints.id", ondelete="CASCADE"), primary_key=True)
 
 
+class StaffAlertRead(Base):
+    __tablename__ = 'staff_alert_reads'
+    alert_id = Column(Integer, ForeignKey('staff_alerts.id', ondelete='CASCADE'), primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+
+
 class AdminRoutingRead(Base):
     """Read state for the current persisted routing issue, per Admin."""
     __tablename__ = "admin_routing_reads"
@@ -148,3 +154,25 @@ class ResendReceipt(Base):
     processed_at = Column(DateTime(timezone=True))
     body_hash = Column(String(64), nullable=False)
     failure_detail = Column(Text)
+
+
+class ComplaintReminderEmail(Base):
+    """One durable message per meaningful-activity window, independent of escalation."""
+    __tablename__ = 'complaint_reminder_emails'
+    __table_args__ = (UniqueConstraint('complaint_id','activity_at',name='uq_reminder_activity'),)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    complaint_id = Column(Integer, ForeignKey('complaints.id', ondelete='CASCADE'), nullable=False, index=True)
+    recipient_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
+    recipient_email = Column(String(320), nullable=False)
+    activity_at = Column(DateTime(timezone=True), nullable=False)
+    due_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    status = Column(String(24), nullable=False, default='queued')
+    provider_message_id = Column(String(128), unique=True)
+    payload_json = Column(Text)
+    attempts = Column(Integer, nullable=False, default=0)
+    first_attempt_at = Column(DateTime(timezone=True))
+    lease_until = Column(DateTime(timezone=True))
+    next_attempt_at = Column(DateTime(timezone=True))
+    accepted_at = Column(DateTime(timezone=True))
+    last_error = Column(Text)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)

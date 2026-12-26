@@ -16,6 +16,8 @@ import NotFound from "../../pages/NotFound.jsx";
 import { useAdminLive } from "../../services/useAdminLive.js";
 import { useDebouncedSearch } from "../../services/useDebouncedSearch.js";
 import "./adminInbox.css";
+import StaffAccountSettings from '../../pages/accounts/StaffAccountSettings.jsx';
+import StaffAccountNavigation from './StaffAccountNavigation.jsx';
 
 const api = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const inboxApi = "/api/admin-inbox/complaints";
@@ -105,6 +107,7 @@ function Frame({ model, children, live }) {
         </div>
       </header>
       <main className="uvi-main">
+        <StaffAccountNavigation role="admin" />
         {error && <p role="alert">{error}</p>}
         {children}
       </main>
@@ -391,6 +394,9 @@ function CaseBody({ data, params, update, message, readError, live }) {
       onConfirm={reason => save("reject", reason)} onCancel={() => { setSelected(null); setError(""); }} />}
 
     <section className="uvi-card" aria-label={copy.progress}>
+      {(data.escalated_at || data.escalation_available_at) && <p className="uvi-escalation-time">
+        {data.escalated_at ? <>Escalated on {date(data.escalated_at)}</> : <>Scheduled escalation: {date(data.escalation_available_at)}</>}
+      </p>}
       <ol className="uvi-progress">
         {data.progress.map((step) => <li key={step.label}><strong>{step.label}</strong><small>{date(step.at)}</small></li>)}
       </ol>
@@ -478,12 +484,20 @@ function LegacyInbox() {
   return <Navigate to={inboxUrl(params)} replace />;
 }
 
+function AdminAccount() {
+  const {data,error}=useAdminData('/api/auth/me');
+  const live=useAdminLive();
+  if(!data)return <Feedback error={error} />;
+  return <Frame model={{user:data.user,copy:{brand:'UniVoice'}}} live={live}><StaffAccountSettings role="admin" /></Frame>;
+}
+
 export default function AdminInbox() {
   return <RoleGate role="admin"><>
     <Routes>
       <Route index element={<Inbox />} />
       <Route path="complaints" element={<LegacyInbox />} />
       <Route path="complaints/:id" element={<KeyedCase />} />
+      <Route path="account" element={<AdminAccount />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
     <AskUniVoice />

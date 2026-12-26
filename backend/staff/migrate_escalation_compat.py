@@ -17,7 +17,8 @@ def migrate_connection(connection):
         WHEN priority_review_status NOT IN ('pending','not_classified') AND priority_level IN ('LOW','MEDIUM') THEN 'standard'
         ELSE 'urgent' END WHERE escalation_route IS NULL"""))
     connection.execute(text('ALTER TABLE complaint_priorities ALTER COLUMN escalation_route TYPE VARCHAR(8)'))
-    connection.execute(text("ALTER TABLE complaint_priorities ALTER COLUMN escalation_route SET DEFAULT 'urgent'"))
+    # A database default is not an affirmative urgency classification.
+    connection.execute(text("ALTER TABLE complaint_priorities ALTER COLUMN escalation_route SET DEFAULT 'standard'"))
     connection.execute(text('ALTER TABLE complaint_priorities ALTER COLUMN escalation_route SET NOT NULL'))
     checks = {check['name'] for check in inspect(connection).get_check_constraints('complaint_priorities')}
     if 'ck_complaint_priorities_escalation_route' not in checks:

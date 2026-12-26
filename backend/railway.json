@@ -1,0 +1,11 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {"builder": "RAILPACK"},
+  "deploy": {
+    "preDeployCommand": ["python -m staff.setup migrate"],
+    "startCommand": "python deploy.py web",
+    "healthcheckPath": "/health",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  }
+}

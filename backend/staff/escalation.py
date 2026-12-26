@@ -1,22 +1,18 @@
-import os
-import smtplib
-import ssl
 import argparse
 import traceback
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 from datetime import timedelta, timezone
-from email.message import EmailMessage
 
 from sqlalchemy import select, func, or_
 from fastapi import HTTPException
 
-from auth import FRONTEND_ORIGIN, SessionLocal, User
+from auth import SessionLocal
 from complaints import Complaint
 from priority import escalation_hours
 from guided import utc_now
-from staff.models import StaffAlert, StaffCase
-from staff.workflow import CLOSED, case_for, escalate
+from staff.models import StaffCase
+from staff.workflow import CLOSED, case_for, escalate, escalation_available_at
 
 
 def flag_overdue():
@@ -31,15 +27,17 @@ def flag_overdue():
                 StaffCase.escalated_at.is_(None),
                 StaffCase.screening == "eligible",
                 StaffCase.accepted_at.is_not(None),
-                or_(StaffCase.escalation_due_at <= now, StaffCase.escalation_due_at.is_(None)),
+                Complaint.status.in_(['submitted', 'accepted', 'escalated']),
+                or_(Complaint.admin_response.is_(None), func.trim(Complaint.admin_response) == ''),
+                StaffCase.reviewed_at.is_(None),
+                StaffCase.resolved_at.is_(None),
             )
             .with_for_update(of=Complaint, skip_locked=True)
         )
 
         for complaint in db.scalars(query):
             case = case_for(db, complaint)
-            if case.escalation_due_at is None:
-                case.escalation_due_at = case.accepted_at + timedelta(hours=escalation_hours(complaint))
+            case.escalation_due_at = escalation_available_at(case,complaint)
             if case.escalation_due_at > now:
                 continue
             try:
@@ -48,7 +46,7 @@ def flag_overdue():
                     complaint,
                     case,
                     None,
-                    "Automatically escalated after Admin acceptance at the scheduled deadline.",
+                    "Automatically escalated because this urgent complaint reached its acceptance deadline." if escalation_hours(complaint)==4 else "Automatically escalated 24 hours after Admin acceptance without a progress response.",
                 )
             except HTTPException as error:
                 # Routing failures are persisted/logged only when their state
@@ -58,83 +56,8 @@ def flag_overdue():
 
 
 def send_pending_escalation_emails():
-    host = os.getenv("UNIVOICE_SMTP_HOST")
-    sender = os.getenv("UNIVOICE_SMTP_FROM")
-
-    if not host or not sender:
-        print("SMTP settings absent. Escalation emails are queued.")
-        return
-
-    port = int(os.getenv("UNIVOICE_SMTP_PORT", "587"))
-    smtp_user = os.getenv("UNIVOICE_SMTP_USER")
-    smtp_password = os.getenv("UNIVOICE_SMTP_PASSWORD")
-
-    if smtp_user and not smtp_password:
-        raise SystemExit("Set UNIVOICE_SMTP_PASSWORD for the configured SMTP user.")
-
-    with SessionLocal() as db:
-        pending = (
-            select(StaffAlert.id)
-            .join(User, User.id == StaffAlert.recipient_id)
-            .where(
-                StaffAlert.kind == "escalation",
-                StaffAlert.email_sent_at.is_(None),
-                User.role == "hod",
-            )
-            .order_by(StaffAlert.id)
-            .limit(100)
-        )
-        alert_ids = list(db.scalars(pending))
-
-    failed = 0
-
-    for alert_id in alert_ids:
-        try:
-            with SessionLocal.begin() as db:
-                alert = db.scalar(
-                    select(StaffAlert)
-                    .where(
-                        StaffAlert.id == alert_id,
-                        StaffAlert.email_sent_at.is_(None),
-                    )
-                    .with_for_update(skip_locked=True)
-                )
-
-                if alert is None:
-                    continue
-
-                recipient = db.get(User, alert.recipient_id)
-                complaint = db.get(Complaint, alert.complaint_id)
-
-                if recipient is None or recipient.role != "hod" or not recipient.is_active or complaint is None or complaint.status in CLOSED:
-                    continue
-                from staff.workflow import staff_complaints
-                if db.scalar(staff_complaints(recipient).with_only_columns(Complaint.id).where(Complaint.id == complaint.id)) is None:
-                    continue
-
-                case_url = (
-                    f"{FRONTEND_ORIGIN.rstrip('/')}/hod/complaints/{complaint.id}"
-                )
-
-                message = EmailMessage()
-                message["From"] = sender
-                message["To"] = recipient.email
-                message["Subject"] = f"UniVoice escalation: {complaint.complaint_code}"
-                message.set_content(
-                    f"Complaint {complaint.complaint_code} was escalated.\n"
-                    f"Open the protected case at {case_url}"
-                )
-
-                from email_service import send_smtp
-                send_smtp(message)
-
-                alert.email_sent_at = utc_now()
-
-        except (OSError, smtplib.SMTPException):
-            failed += 1
-
-    if failed:
-        raise SystemExit(f"{failed} escalation email(s) could not be sent and will be retried.")
+    from staff.email_worker import send_pending
+    send_pending()
 
 
 def main():
@@ -158,7 +81,7 @@ def next_delay():
     return max(.01, min(1., (due - now).total_seconds())) if due else 1.
 
 
-async def deadline_worker():
+async def _deadline_loop():
     import asyncio
     import logging
     while True:
@@ -169,6 +92,13 @@ async def deadline_worker():
             logging.getLogger(__name__).exception("Escalation worker failed; retrying")
             delay = 1.
         await asyncio.sleep(delay)
+
+
+async def deadline_worker():
+    import asyncio
+    from staff.email_worker import run
+    from staff.reminders import run as reminders
+    await asyncio.gather(_deadline_loop(), run(), reminders())
 
 
 if __name__ == "__main__":

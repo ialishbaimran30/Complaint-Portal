@@ -4,7 +4,7 @@
 .ask-univoice button { cursor: pointer; min-height: 42px; }
 .ask-univoice button:disabled { opacity: .6; cursor: default; }
 .ask-univoice :focus-visible { outline: 3px solid var(--uet-focus); outline-offset: 3px; }
-.ask-univoice .ask-launcher { display: flex; align-items: center; gap: 10px; color: white; background: var(--uet-blue); border-color: var(--uet-blue); box-shadow: 0 4px 20px #123b6330; }
+.ask-univoice .ask-launcher { display: flex; align-items: center; gap: 10px; color: white; background: var(--uet-blue); border-color: var(--uet-blue); box-shadow: 0 4px 20px #123b6330; touch-action:none;user-select:none; }
 .ask-univoice .ask-launcher:hover { background: var(--uet-blue-hover); }
 .ask-panel { position: absolute; bottom: 54px; right: 0; width: min(430px, calc(100vw - 24px)); height: min(700px, calc(100dvh - 100px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--uet-line); border-radius: 14px; background: var(--uet-white); box-shadow: 0 12px 48px #123b6340; }
 .ask-panel header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--uet-yellow); flex-shrink: 0; }

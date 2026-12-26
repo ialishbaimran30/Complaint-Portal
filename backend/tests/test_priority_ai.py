@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select, func
 from student_sandbox import app, auth, guided, reset
 from priority_ai.classifier import LABELS, PriorityClassifier, pending, select_result
-from priority_ai.context import apply_context
+from priority_ai.context import apply_context, ROUTING_POLICY
 from priority_ai.models import ComplaintPriority, PriorityAudit, CriticalNotice
 from priority_ai.learning import import_rows, train, promote, active_model, score
 from priority import escalation_hours
@@ -57,7 +57,9 @@ class InternalPriorityTests(unittest.TestCase):
             identity = type_id or db.scalar(select(guided.GuidedType.id).where(guided.GuidedType.department == "Academic Affairs"))
         questions = self.client.get(f"/api/guided/types/{identity}/questions").json()["questions"]
         answers = {q["field_key"]: q["options"][0] if q["input_type"] == "select" else "The projector needs routine maintenance next month" for q in questions if q["required"]}
-        output = pending("Synthetic model outage") if output is None else output
+        # This helper's default is a positively classified urgent fixture, not
+        # an inference outage. Outage behavior is tested independently below.
+        output = select_result({k:.94 if k=='HIGH' else .02 for k in LABELS},'Synthetic urgent fixture','category') if output is None else output
         with patch("priority_ai.classifier.classifier.classify", new=AsyncMock(return_value=output)):
             response = self.client.post("/api/guided/submit", data={"type_id": identity, "answers": json.dumps(answers)})
         self.assertEqual(response.status_code, 201, response.text)
@@ -72,7 +74,10 @@ class InternalPriorityTests(unittest.TestCase):
         with auth.SessionLocal() as db:
             self.assertIsNone(db.get(StaffCase, identity).accepted_at)
             self.assertIsNone(db.get(StaffCase, identity).escalation_due_at)
-        self.assertEqual(self.client.post(path + "/actions", json={"action": "approve"}).status_code, 200)
+        # These tests exercise legacy recorded four-hour cases. New immediate
+        # acceptance is covered separately; no existing escalation is erased.
+        with patch('staff.workflow.acceptance_deadline',side_effect=lambda complaint,stamp:stamp+timedelta(hours=escalation_hours(complaint))):
+            self.assertEqual(self.client.post(path + "/actions", json={"action": "approve"}).status_code, 200)
 
     def test_four_levels_preserved_internally_without_immediate_alerts(self):
         for level in LABELS:
@@ -122,7 +127,7 @@ class InternalPriorityTests(unittest.TestCase):
         self.login("other@test.com")
         self.assertEqual(self.client.get(f"/api/hod-inbox/complaints/{urgent}").status_code, 404)
 
-    def test_bulk_acceptance_and_no_hod_before_deadline(self):
+    def test_bulk_urgent_acceptance_is_immediate(self):
         ids = [self.submit(), self.submit()]
         self.login("admin@test.com")
         for identity in ids:
@@ -132,9 +137,9 @@ class InternalPriorityTests(unittest.TestCase):
         with auth.SessionLocal() as db:
             for identity in ids:
                 case = db.get(StaffCase, identity)
-                self.assertEqual(case.escalation_due_at - case.accepted_at, timedelta(hours=4))
+                self.assertEqual(case.escalation_due_at,case.accepted_at)
         self.login("hod@test.com")
-        self.assertEqual(self.client.get("/api/hod-inbox/complaints").json()["total"], 0)
+        self.assertEqual(self.client.get("/api/hod-inbox/complaints").json()["total"], 2)
 
     def test_missing_hod_is_persistent_private_quiet_and_recovers(self):
         from staff.models import EscalationRoutingIssue, EscalationEmail
@@ -179,7 +184,7 @@ class InternalPriorityTests(unittest.TestCase):
             flag_overdue(); flag_overdue()
         with auth.SessionLocal() as db:
             self.assertIsNone(db.get(EscalationRoutingIssue, identity))
-            self.assertEqual(db.scalar(select(func.count()).select_from(StaffAlert)), 1)
+            self.assertEqual(db.scalar(select(func.count()).select_from(StaffAlert).where(StaffAlert.kind=='escalation')), 1)
             self.assertEqual(db.scalar(select(func.count()).select_from(EscalationEmail)), 1)
         self.login('new-hod@test.com')
         with self.client.websocket_connect('/api/hod-inbox/live', headers=ORIGIN) as ws:
@@ -335,9 +340,9 @@ class InternalPriorityTests(unittest.TestCase):
 
 class PolicyTests(unittest.TestCase):
     def test_projector_context_separately_by_language_and_ambiguous_fallback(self):
-        samples = {"English": [("Urgent need of projector", "urgent"), ("The projector needs routine maintenance next month", "standard"), ("This is not urgent; please check the projector next week", "standard")],
-          "Urdu": [("پروجیکٹر کی فوری ضرورت ہے", "urgent"), ("پروجیکٹر کی اگلے مہینے دیکھ بھال چاہیے", "standard"), ("فوری نہیں، پروجیکٹر اگلے ہفتے دیکھ لیں", "standard")],
-          "Roman Urdu": [("Projector abhi chahiye", "urgent"), ("Projector ki agle mahine maintenance kar dein", "standard"), ("Urgent nahi, projector agle hafte check kar dein", "standard")]}
+        samples = {"English": [("Urgent need of projector", "standard"), ("The projector needs routine maintenance next month", "standard"), ("This is not urgent; please check the projector next week", "standard")],
+          "Urdu": [("پروجیکٹر کی فوری ضرورت ہے", "standard"), ("پروجیکٹر کی اگلے مہینے دیکھ بھال چاہیے", "standard"), ("فوری نہیں، پروجیکٹر اگلے ہفتے دیکھ لیں", "standard")],
+          "Roman Urdu": [("Projector abhi chahiye", "standard"), ("Projector ki agle mahine maintenance kar dein", "standard"), ("Urgent nahi, projector agle hafte check kar dein", "standard")]}
         for language, examples in samples.items():
             for text, route in examples:
                 with self.subTest(language=language, text=text):
@@ -345,13 +350,16 @@ class PolicyTests(unittest.TestCase):
                     self.assertEqual(apply_context(result, text, text)["escalation_route"], route)
         uncertain = select_result(dict.fromkeys(LABELS, .25), "unknown spelling", "category")
         self.assertEqual(uncertain["priority_review_status"], "pending")
-        self.assertEqual(uncertain["escalation_route"], "urgent")
+        self.assertEqual(uncertain["escalation_route"], "standard")
 
     def test_model_offline_and_blank(self):
         classifier = PriorityClassifier()
         result = asyncio.run(classifier.classify("title", "description", "category"))
         self.assertIsNone(result["priority_level"])
-        self.assertEqual(result["escalation_route"], "urgent")
+        self.assertEqual(result["escalation_route"], "standard")
+        emergency=asyncio.run(classifier.classify('Gas leak','Dangerous gas leak in a laboratory','category'))
+        self.assertEqual(emergency['escalation_route'],'urgent')
+        self.assertIsNone(emergency['priority_level'])
         with self.assertRaises(ValueError): asyncio.run(classifier.classify(" ", "description", "category"))
 
     def test_timeout_and_bounded_concurrency(self):
@@ -387,7 +395,7 @@ class PolicyTests(unittest.TestCase):
             (candidate / "model.json").write_text(json.dumps({"version": "candidate", "dataset_sha256": "fixture"}), encoding="utf-8")
             report.write_text(json.dumps({"passes": False, "dataset_sha256": "fixture"}), encoding="utf-8")
             with self.assertRaises(ValueError): promote("candidate")
-            report.write_text(json.dumps({"passes": True, "dataset_sha256": "fixture"}), encoding="utf-8")
+            report.write_text(json.dumps({"passes": True, "dataset_sha256": "fixture", "decision_policy":ROUTING_POLICY}), encoding="utf-8")
             self.assertEqual(promote("candidate")["active"], "candidate")
             self.assertEqual(promote("base", rollback=True)["active"], "base")
             with self.assertRaises(ValueError): promote("../bad")

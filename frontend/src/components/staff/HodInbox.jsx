@@ -13,6 +13,8 @@ import { useHodLive } from "../../services/useHodLive.js";
 import { useDebouncedSearch } from "../../services/useDebouncedSearch.js";
 import "./adminInbox.css";
 import "./hodInbox.css";
+import StaffAccountSettings from '../../pages/accounts/StaffAccountSettings.jsx';
+import StaffAccountNavigation from './StaffAccountNavigation.jsx';
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const HOD_API = "/api/hod-inbox";
@@ -95,10 +97,12 @@ function Workspace() {
       </div>
     </header>
     <main className="uvi-main">
+      <StaffAccountNavigation role="hod" />
       {logoutError && <p role="alert">{logoutError}</p>}
       <Routes>
         <Route index element={<ComplaintInbox copy={data.copy} live={live} revision={revision} />} />
         <Route path="complaints/:id" element={<CasePage copy={data.copy} liveRevision={revision} onChanged={live.invalidateCounts} />} />
+        <Route path="account" element={<StaffAccountSettings role="hod" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
@@ -209,6 +213,9 @@ function CasePage({ copy, liveRevision, onChanged }) {
     </div>
     {message?.id === id && <p className="uvi-success" role="status">{message.text}</p>}
     <section className="uvi-card" aria-label={copy.progress}>
+      {(item.escalated_at || item.escalation_available_at) && <p className="uvi-escalation-time">
+        {item.escalated_at ? <>Escalated on {formatDate(item.escalated_at)}</> : <>Scheduled escalation: {formatDate(item.escalation_available_at)}</>}
+      </p>}
       <ol className="uvi-progress">{(item.progress || []).map(step => <li key={step.label}><strong>{step.label}</strong><small>{formatDate(step.at)}</small></li>)}</ol>
     </section>
     <div className="uvi-case-grid">

@@ -27,7 +27,7 @@ from auth import (
 )
 from PIL import Image, ImageOps, UnidentifiedImageError
 from student_models import StudentPhoto
-from recovery.service import backup_request, deliver, profile_fields
+from recovery.service import backup_request, deliver, profile_fields, track_verification_backoff
 
 
 router = APIRouter(
@@ -158,6 +158,7 @@ def update_profile(
     db.commit()
     db.refresh(user)
     delivery = deliver(*email_job, 'backup_verify') if email_job else None
+    track_verification_backoff(db, user.id, delivery)
 
     response.headers["Cache-Control"] = "no-store"
 
@@ -221,6 +222,7 @@ async def save_profile(full_name: str = Form(...), phone_number: str = Form(""),
         db.commit()
         from starlette.concurrency import run_in_threadpool
         delivery = await run_in_threadpool(deliver, *email_job, 'backup_verify') if email_job else None
+        track_verification_backoff(db, saved_user.id, delivery)
         return {"message": "Profile updated successfully.", "verification_delivery": delivery,
                 "profile": serialize_profile(saved_user, record, profile_fields(db, saved_user))}
     finally:

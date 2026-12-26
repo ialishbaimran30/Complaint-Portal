@@ -25,6 +25,7 @@ SCREENING_LABELS = {
 }
 
 ALERT_LABELS = {
+    "admin_escalation": "Complaint escalated to the assigned HOD",
     "assignment": "Department assignment",
     "escalation": "Escalated complaint",
 }

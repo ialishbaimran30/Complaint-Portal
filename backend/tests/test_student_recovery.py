@@ -37,6 +37,55 @@ class StudentRecoveryTests(unittest.TestCase):
     def reset_password(self, token, password='ChangedStudent123!'):
         return self.client.post('/api/student-recovery/reset-password', json={'token':token,'password':password,'confirm_password':password})
 
+    def test_actual_brevo_pipeline_save_resend_verify_and_reset_with_mock_http(self):
+        import httpx
+        settings={'BREVO_API_KEY':'synthetic-key','BREVO_SENDER_EMAIL':'sender@example.com','FRONTEND_URL':'https://frontend.example'}
+        with patch.dict('os.environ',settings),patch('httpx.post',return_value=httpx.Response(201,json={'messageId':'synthetic'})) as provider:
+            response=self.client.post('/api/account/profile/setup',data={'full_name':'Student','backup_email':'backup@example.com'})
+            self.assertEqual(response.json()['verification_delivery']['status'],'accepted')
+            body=provider.call_args.kwargs['json']['textContent']
+            self.assertIn('https://frontend.example/verify-backup-email#token=',body)
+            old=re.search(r'#token=([A-Za-z0-9_-]+)',body).group(1)
+            with patch('recovery.service.now',return_value=now()+timedelta(seconds=61)):
+                self.assertEqual(self.client.post('/api/student-recovery/resend-verification').status_code,200)
+            fresh=re.search(r'#token=([A-Za-z0-9_-]+)',provider.call_args.kwargs['json']['textContent']).group(1)
+            self.assertEqual(self.verify(old).status_code,400)
+            self.assertEqual(self.verify(fresh).status_code,200)
+            self.assertTrue(self.client.get('/api/account/profile').json()['profile']['profile_complete'])
+            self.assertEqual(self.forgot().json(),{'message':GENERIC})
+            self.assertEqual(provider.call_args.kwargs['json']['to'],[{'email':'backup@example.com'}])
+            reset_body=provider.call_args.kwargs['json']['textContent']
+            self.assertIn('https://frontend.example/reset-password#token=',reset_body)
+            reset_token=re.search(r'#token=([A-Za-z0-9_-]+)',reset_body).group(1)
+            self.assertEqual(self.reset_password(reset_token).status_code,200)
+            self.assertEqual(self.client.get('/api/auth/me').status_code,401)
+            self.assertEqual(provider.call_count,3)
+
+    def test_provider_retry_after_reaches_resend_without_verifying(self):
+        from email_service import EmailDeliveryError
+        self.save()
+        with patch('recovery.service.now',return_value=now()+timedelta(seconds=61)),patch('email_service.send_email',side_effect=EmailDeliveryError('brevo_rate_limited',retryable=True,retry_after=120)):
+            response=self.client.post('/api/student-recovery/resend-verification')
+        self.assertEqual(response.status_code,503)
+        self.assertEqual(response.headers['retry-after'],'120')
+        self.assertFalse(self.client.get('/api/account/profile').json()['profile']['backup_email_verified'])
+
+    def test_provider_cooldown_survives_new_request_and_blocks_network(self):
+        from email_service import EmailDeliveryError
+        stamp = now()
+        with patch('recovery.service.now', return_value=stamp), patch('email_service.send_email', side_effect=EmailDeliveryError('brevo_rate_limited', retryable=True, retry_after=120)):
+            saved = self.client.post('/api/account/profile/setup', data={'full_name':'Student','backup_email':'backup@example.com'})
+            self.assertEqual(saved.json()['profile']['verification_retry_after'], 120)
+        with patch('recovery.service.now', return_value=stamp + timedelta(seconds=61)), patch('email_service.send_email') as sender:
+            response = self.client.post('/api/student-recovery/resend-verification')
+            self.assertEqual(response.status_code, 429)
+            self.assertEqual(response.headers['retry-after'], '59')
+            self.assertEqual(self.client.get('/api/account/profile').json()['profile']['verification_retry_after'], 59)
+            sender.assert_not_called()
+        with patch('recovery.service.now', return_value=stamp + timedelta(seconds=120)), patch('email_service.send_email') as sender:
+            self.assertEqual(self.client.post('/api/student-recovery/resend-verification').status_code, 200)
+            sender.assert_called_once()
+
     def test_new_setup_requires_verified_email_and_only_hashes_are_stored(self):
         token = self.save()
         profile = self.client.get('/api/account/profile').json()['profile']
@@ -141,20 +190,15 @@ class StudentRecoveryTests(unittest.TestCase):
         own=self.client.get('/api/account/profile?user_id=1')
         self.assertNotIn('backup@example.com',own.text); self.assertNotIn('private-replacement@example.com',own.text)
 
-    def test_shared_smtp_and_single_resend_transport_with_no_real_mail(self):
+    def test_shared_brevo_transport_with_no_real_mail(self):
         from email_service import send_email
-        smtp_settings={'RESEND_API_KEY':'','RESEND_FROM':'','UNIVOICE_SMTP_HOST':'test-smtp.invalid','UNIVOICE_SMTP_PORT':'587',
-            'UNIVOICE_SMTP_FROM':'sender@example.com','UNIVOICE_SMTP_USER':'test','UNIVOICE_SMTP_PASSWORD':'test','UNIVOICE_SMTP_STARTTLS':'true'}
-        with patch.dict('os.environ',smtp_settings), patch('email_service.smtplib.SMTP') as smtp:
-            smtp.return_value.__enter__.return_value.send_message.return_value = {}
-            send_email('test-inbox@example.com','Test','Synthetic test body')
-            smtp.return_value.__enter__.return_value.starttls.assert_called_once()
-            smtp.return_value.__enter__.return_value.send_message.assert_called_once()
-        with patch.dict('os.environ',{'RESEND_API_KEY':'synthetic-test-key','RESEND_FROM':'sender@example.com'}), patch('httpx.post') as resend, patch('email_service.smtplib.SMTP') as smtp:
-            resend.return_value.is_success = True
-            resend.return_value.json.return_value = {'id': 'synthetic-provider-id'}
-            send_email('test-inbox@example.com','Test','Synthetic test body')
-            resend.assert_called_once(); smtp.assert_not_called()
+        import httpx
+        with patch.dict('os.environ', {'BREVO_API_KEY':'synthetic-key','BREVO_SENDER_EMAIL':'sender@example.com'}, clear=True), patch('httpx.post') as provider:
+            provider.return_value = httpx.Response(201,json={'messageId':'synthetic-provider-id'})
+            result=send_email('test-inbox@example.com','Test','Synthetic body')
+            self.assertEqual(result['transport'],'brevo')
+            provider.assert_called_once()
+            self.assertEqual(provider.call_args.kwargs['json']['to'],[{'email':'test-inbox@example.com'}])
 
     def test_sender_failure_keeps_pending_profile_and_does_not_log_secrets(self):
         with patch('email_service.send_email',side_effect=RuntimeError('Synthetic failure')), self.assertLogs('recovery.service',level='ERROR') as logged:
@@ -182,24 +226,16 @@ class StudentRecoveryTests(unittest.TestCase):
             sender.assert_called_once()
         self.assertEqual(self.verify(self.token(sender)).status_code,200)
 
-    def test_missing_config_refusal_and_provider_failure_are_not_success(self):
-        from email_service import send_email, EmailDeliveryError, configuration
-        with patch.dict('os.environ', {}, clear=True):
-            with self.assertRaisesRegex(EmailDeliveryError, 'sender_not_configured'):
+    def test_missing_config_and_provider_failure_are_not_success(self):
+        import httpx
+        from email_service import send_email,EmailDeliveryError,configuration
+        with patch.dict('os.environ',{},clear=True):
+            with self.assertRaisesRegex(EmailDeliveryError,'brevo_not_configured'):
                 send_email('test@example.com','Test','Test')
-        settings={'UNIVOICE_SMTP_HOST':'smtp.invalid','UNIVOICE_SMTP_FROM':'sender@example.com','UNIVOICE_SMTP_SSL':'true',
-            'UNIVOICE_SMTP_PORT':'465','UNIVOICE_SMTP_USER':'test','UNIVOICE_SMTP_PASSWORD':'synthetic-secret'}
-        with patch.dict('os.environ', settings, clear=True), patch('email_service.smtplib.SMTP_SSL') as smtp:
-            smtp.return_value.__enter__.return_value.send_message.return_value = {'test@example.com': (550, b'refused')}
-            with self.assertRaisesRegex(EmailDeliveryError, 'smtp_recipient_refused'):
+        with patch.dict('os.environ',{'BREVO_API_KEY':'synthetic-secret','BREVO_SENDER_EMAIL':'sender@example.com'},clear=True), patch('httpx.post',return_value=httpx.Response(403,json={'message':'private response'})):
+            with self.assertRaisesRegex(EmailDeliveryError,'brevo_http_403'):
                 send_email('test@example.com','Test','Test')
-            smtp.return_value.__enter__.return_value.starttls.assert_not_called()
             self.assertNotIn('synthetic-secret',str(configuration()))
-        with patch.dict('os.environ',{'RESEND_API_KEY':'synthetic-key','RESEND_FROM':'sender@example.com'}, clear=True), patch('httpx.post') as provider:
-            provider.return_value.is_success=False
-            provider.return_value.status_code=403
-            with self.assertRaisesRegex(EmailDeliveryError,'resend_http_403'):
-                send_email('test@example.com','Test','Test')
 
     def test_patch_save_failure_and_failed_replacement_preserve_verified_address(self):
         self.verify(self.save())
@@ -212,36 +248,62 @@ class StudentRecoveryTests(unittest.TestCase):
         self.assertEqual(sender.call_args.args[0],'backup@example.com')
 
     def test_real_service_missing_configuration_fails_save_and_resend_before_connecting(self):
-        with patch.dict('os.environ', {}, clear=True), patch('email_service.smtplib.SMTP') as smtp:
+        with patch.dict('os.environ', {}, clear=True), patch('email_service.httpx.post') as smtp:
             with self.assertLogs('recovery.service', level='ERROR') as logs:
                 saved=self.client.post('/api/account/profile/setup',data={'full_name':'Student','backup_email':'backup@example.com'})
                 with patch('recovery.service.now',return_value=now()+timedelta(seconds=61)):
                     resent=self.client.post('/api/student-recovery/resend-verification')
             self.assertEqual(saved.status_code,200)
-            self.assertEqual(saved.json()['verification_delivery']['error_code'],'sender_not_configured')
+            self.assertEqual(saved.json()['verification_delivery']['error_code'],'brevo_not_configured')
             self.assertEqual(resent.status_code,503)
-            self.assertTrue(all('sender_not_configured' in entry for entry in logs.output))
+            self.assertTrue(all('brevo_not_configured' in entry for entry in logs.output))
             smtp.assert_not_called()
+            self.assertEqual(saved.json()['verification_delivery']['retry_after'], 0)
+            self.assertEqual(resent.headers['retry-after'], '0')
+        with auth.SessionLocal() as db:
+            self.assertEqual(db.query(AccountToken).filter_by(purpose='backup_verify').count(), 0)
         profile=self.client.get('/api/account/profile').json()['profile']
         self.assertEqual(profile['pending_backup_email'],'backup@example.com')
         self.assertFalse(profile['backup_email_verified'])
 
-    def test_diagnostics_distinguish_auth_tls_and_connection_failures_safely(self):
-        import smtplib
-        import ssl
-        from email_service import failure_code, configuration_errors
-        for error,expected in [
-            (smtplib.SMTPAuthenticationError(535,b'private credential details'),'smtp_authentication_535'),
-            (smtplib.SMTPSenderRefused(550,b'private response','private@example.com'),'smtp_sender_refused_550'),
-            (smtplib.SMTPDataError(554,b'private message'),'smtp_message_rejected_554'),
-            (ssl.SSLError('private details'),'smtp_tls_failed'),
-            (ConnectionRefusedError('private details'),'sender_connection_failed'),
-            (TimeoutError('private details'),'sender_connection_timeout'),
-        ]:
-            self.assertEqual(failure_code(error),expected)
-            self.assertNotIn('private',failure_code(error))
-        with patch.dict('os.environ',{'UNIVOICE_SMTP_HOST':'smtp.invalid','UNIVOICE_SMTP_FROM':'sender@example.com',
-                                    'UNIVOICE_SMTP_PORT':'465','UNIVOICE_SMTP_USER':'test'},clear=True):
-            errors=configuration_errors()
-            self.assertTrue(any('UNIVOICE_SMTP_SSL' in error for error in errors))
-            self.assertTrue(any('UNIVOICE_SMTP_PASSWORD' in error for error in errors))
+    def test_configuration_failure_does_not_block_immediate_retry_after_repair(self):
+        with patch.dict('os.environ', {}, clear=True):
+            for _ in range(2):
+                saved = self.client.post('/api/account/profile/setup', data={'full_name':'Student','backup_email':'backup@example.com'})
+                self.assertEqual(saved.status_code, 200)
+                self.assertEqual(self.client.post('/api/student-recovery/resend-verification').status_code, 503)
+        with patch('email_service.send_email') as sender:
+            response = self.client.post('/api/student-recovery/resend-verification')
+            self.assertEqual(response.status_code, 200)
+            sender.assert_called_once()
+            token = self.token(sender)
+        profile = self.client.get('/api/account/profile').json()['profile']
+        self.assertGreater(profile['verification_retry_after'], 0)
+        self.assertLessEqual(profile['verification_retry_after'], 60)
+        self.assertEqual(self.verify(token).status_code, 200)
+        self.assertEqual(self.client.get('/api/account/profile').json()['profile']['verification_retry_after'], 0)
+
+    def test_resend_countdown_boundary_and_hourly_limit_do_not_connect(self):
+        from recovery.models import RecoveryThrottle
+        start = now().replace(minute=10, second=0, microsecond=0)
+        with patch('recovery.service.now',return_value=start):
+            self.save()
+        with patch('recovery.service.now',return_value=start+timedelta(seconds=59, milliseconds=200)), patch('email_service.send_email') as sender:
+            for _ in range(3):
+                response=self.client.post('/api/student-recovery/resend-verification')
+                self.assertEqual(response.status_code,429)
+                self.assertEqual(response.headers['retry-after'],'1')
+                self.assertIn('1 second',response.json()['detail'])
+            sender.assert_not_called()
+        with auth.SessionLocal() as db:
+            row=db.get(RecoveryThrottle,digest('verify:1'))
+            self.assertEqual(row.count,1)
+        for minute in range(1,5):
+            with patch('recovery.service.now',return_value=start+timedelta(minutes=minute)), patch('email_service.send_email') as sender:
+                self.assertEqual(self.client.post('/api/student-recovery/resend-verification').status_code,200)
+                sender.assert_called_once()
+        with patch('recovery.service.now',return_value=start+timedelta(minutes=5)), patch('email_service.send_email') as sender:
+            response=self.client.post('/api/student-recovery/resend-verification')
+            self.assertEqual(response.status_code,429)
+            self.assertEqual(response.headers['retry-after'],'2700')
+            sender.assert_not_called()

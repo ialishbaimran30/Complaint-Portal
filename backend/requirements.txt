@@ -10,13 +10,10 @@ email-validator
 python-multipart
 # Provides PIL for profile-photo decoding and validation.
 Pillow
-# Resend REST transport and official Svix webhook signature verification.
+# Brevo transactional HTTPS transport; legacy signature verification dependency.
 httpx
 svix
 # Direct local RAG integration; Python 3.10 resolves a compatible release.
 chromadb
-torch==2.14.1
-transformers==4.46.3
-sentencepiece==0.2.3
-safetensors==0.8.0
+# Optional transformer backend: pip install -r requirements-nli.txt
 scikit-learn==1.7.2

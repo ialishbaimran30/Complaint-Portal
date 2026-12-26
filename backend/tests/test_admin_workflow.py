@@ -100,7 +100,7 @@ class AdminWorkflowTests(unittest.TestCase):
         # Even legacy bad data with an old acceptance time must not escalate.
         with auth.SessionLocal.begin() as db:
             case = db.get(models.StaffCase, complaint_id)
-            case.accepted_at = datetime.now(timezone.utc) - timedelta(days=3)
+            case.accepted_at = datetime.now(timezone.utc) - timedelta(days=8)
             case.escalation_due_at = None  # Fixture timeline deliberately changed.
             case.screening = "eligible"
         flag_overdue()
@@ -151,7 +151,7 @@ class AdminWorkflowTests(unittest.TestCase):
                 self.accept(complaint_id)
                 with auth.SessionLocal.begin() as db:
                     db.get(guided.Complaint, complaint_id).status = status
-                    db.get(models.StaffCase, complaint_id).accepted_at = datetime.now(timezone.utc) - timedelta(days=3)
+                    db.get(models.StaffCase, complaint_id).accepted_at = datetime.now(timezone.utc) - timedelta(days=8)
                     db.get(models.StaffCase, complaint_id).escalation_due_at = None  # Fixture timeline deliberately changed.
         flag_overdue()
         with auth.SessionLocal() as db:
@@ -184,7 +184,7 @@ class AdminWorkflowTests(unittest.TestCase):
 
     def test_migration_backfills_acceptance_from_events_without_changing_history(self):
         complaint_id = self.complaint()
-        stamp = datetime.now(timezone.utc) - timedelta(days=2)
+        stamp = datetime.now(timezone.utc) - timedelta(days=8)
         with auth.SessionLocal.begin() as db:
             db.add(models.StaffCase(complaint_id=complaint_id, screening="eligible"))
             db.add(models.StaffEvent(complaint_id=complaint_id, kind="approve", note="Legacy acceptance", created_at=stamp))
@@ -231,7 +231,7 @@ class AdminWorkflowTests(unittest.TestCase):
         third = self.complaint()
         self.accept(third)
         with auth.SessionLocal.begin() as db:
-            db.get(models.StaffCase, third).accepted_at = datetime.now(timezone.utc) - timedelta(days=2)
+            db.get(models.StaffCase, third).accepted_at = datetime.now(timezone.utc) - timedelta(days=8)
             db.get(models.StaffCase, third).escalation_due_at = None  # Fixture timeline deliberately changed.
         flag_overdue()
         self.login("hod@example.com")
@@ -298,7 +298,7 @@ class AdminWorkflowTests(unittest.TestCase):
         with auth.SessionLocal.begin() as db:
             self.assertEqual(db.query(models.AdminDashboardRemoval).count(), 1)
             self.assertEqual(db.query(models.StaffEvent).filter_by(kind="dashboard_remove").count(), 1)
-            db.get(models.StaffCase, complaint_id).accepted_at = datetime.now(timezone.utc) - timedelta(days=2)
+            db.get(models.StaffCase, complaint_id).accepted_at = datetime.now(timezone.utc) - timedelta(days=8)
             db.get(models.StaffCase, complaint_id).escalation_due_at = None  # Fixture timeline deliberately changed.
         flag_overdue()
         self.login("hod@example.com")
@@ -306,13 +306,15 @@ class AdminWorkflowTests(unittest.TestCase):
         self.login("student@example.com")
         self.assertEqual(self.client.get(f"/api/guided/complaints/{complaint_id}").status_code, 200)
 
-    def test_urgent_four_hour_boundary_matches_manual_and_automatic_rules(self):
+    def test_legacy_urgent_four_hour_boundary_matches_manual_and_automatic_rules(self):
         from staff.workflow import escalation_available_at
         urgent, standard, unknown = self.complaint(), self.complaint(), self.complaint()
         with auth.SessionLocal.begin() as db:
             db.get(guided.Complaint, urgent).title = "Urgent: broken equipment"
             db.get(ComplaintPriority, urgent).escalation_route = "urgent"
-        self.accept(urgent)
+            db.get(ComplaintPriority, urgent).priority_level = "HIGH"
+        with patch('staff.workflow.acceptance_deadline', side_effect=lambda c,t:t+timedelta(hours=4)):
+            self.accept(urgent)
         self.accept(standard)
         start = datetime(2026, 12, 20, tzinfo=timezone.utc)
         with auth.SessionLocal.begin() as db:

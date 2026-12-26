@@ -187,19 +187,27 @@
       "hod",
       "accept",
       "reject",
-      "department"
+      "department",
+      "reminder",
+      "unresolved",
+      "seven days",
+      "7 days",
+      "24 hours",
+      "saat din"
     ],
     "en": [
-      "Admin opens and acknowledges a complaint, then accepts it or rejects it with a reason.",
-      "Acceptance schedules the next escalation step; opening and acknowledgement alone do not schedule it.",
-      "The automatic worker routes eligible accepted open complaints to the designated HOD. You can follow the visible status and updates.",
-      "Rejected, resolved and already escalated cases are skipped. Missing routing or acceptance records require staff attention."
+      "Admin must open, acknowledge and accept an eligible complaint. Acceptance starts its timer; opening alone does not.",
+      "New urgent acceptances escalate immediately. Any still-pending urgent case has a maximum four-hour acceptance-based safeguard. Normal/medium complaints escalate 24 hours after acceptance.",
+      "A backend worker routes to the configured authorized HOD and queues Brevo email. It skips answered, in-progress, rejected, resolved or already-escalated cases and retries blocked routing.",
+      "Email acceptance, inbox delivery, email-open detection and an authenticated HOD portal view are different events; only recorded milestones are shown.",
+      "Email reminders are separate: the assigned HOD receives one reminder after seven days without a meaningful status or progress update, for either urgency. A meaningful update resets that deadline; resolved complaints are excluded. Escalation notification email is separate from this inactivity reminder."
     ],
     "ur": [
-      "Admin complaint khol kar acknowledge karta hai, phir accept karta hai ya wajah ke saath reject karta hai.",
-      "Acceptance ke baad escalation schedule hoti hai; sirf kholne ya acknowledge karne se schedule nahin hoti.",
-      "Automatic worker eligible accepted open case ko designated HOD tak bhejta hai. Portal mein status aur visible updates dekhen.",
-      "Rejected, resolved aur already escalated cases skip hote hain. Routing ya acceptance record na ho to staff ko dekhna hoga."
+      "Admin complaint khol kar acknowledge aur accept karta hai; timer acceptance se shuru hota hai.",
+      "Nayi urgent acceptance par foran escalation hoti hai. Purane urgent cases ka recorded chaar ghantay ka waqt rehta hai. Normal/medium case 24 ghantay baad due hota hai.",
+      "Backend worker authorized HOD ko route aur Brevo email queue karta hai. Answered, in-progress, rejected, resolved ya pehle escalated case skip hota hai.",
+      "Email accept hona, delivery, open detection aur HOD portal view alag events hain. Sirf saved updates dikhte hain.",
+      "Email reminder portal escalation se alag hai: dono urgency mein meaningful status ya progress update ke baghair saat din baad assigned HOD ko reminder milta hai. Naye meaningful update se waqt dobara shuru hota hai; resolved case ko reminder nahin milta."
     ],
     "links": [
       {
@@ -285,19 +293,27 @@
       "hod",
       "accept",
       "reject",
-      "department"
+      "department",
+      "reminder",
+      "unresolved",
+      "seven days",
+      "7 days",
+      "24 hours",
+      "saat din"
     ],
     "en": [
-      "Admin opens and acknowledges a complaint, then accepts it or rejects it with a reason.",
-      "Acceptance schedules the next escalation step; opening and acknowledgement alone do not schedule it.",
-      "The automatic worker routes eligible accepted open complaints to the designated HOD. You can follow the visible status and updates.",
-      "Rejected, resolved and already escalated cases are skipped. Missing routing or acceptance records require staff attention."
+      "Admin must open, acknowledge and accept an eligible complaint. Acceptance starts its timer; opening alone does not.",
+      "New urgent acceptances escalate immediately. Any still-pending urgent case has a maximum four-hour acceptance-based safeguard. Normal/medium complaints escalate 24 hours after acceptance.",
+      "A backend worker routes to the configured authorized HOD and queues Brevo email. It skips answered, in-progress, rejected, resolved or already-escalated cases and retries blocked routing.",
+      "Email acceptance, inbox delivery, email-open detection and an authenticated HOD portal view are different events; only recorded milestones are shown.",
+      "Email reminders are separate: the assigned HOD receives one reminder after seven days without a meaningful status or progress update, for either urgency. A meaningful update resets that deadline; resolved complaints are excluded. Escalation notification email is separate from this inactivity reminder."
     ],
     "ur": [
-      "Admin complaint khol kar acknowledge karta hai, phir accept karta hai ya wajah ke saath reject karta hai.",
-      "Acceptance ke baad escalation schedule hoti hai; sirf kholne ya acknowledge karne se schedule nahin hoti.",
-      "Automatic worker eligible accepted open case ko designated HOD tak bhejta hai. Portal mein status aur visible updates dekhen.",
-      "Rejected, resolved aur already escalated cases skip hote hain. Routing ya acceptance record na ho to staff ko dekhna hoga."
+      "Admin complaint khol kar acknowledge aur accept karta hai; timer acceptance se shuru hota hai.",
+      "Nayi urgent acceptance par foran escalation hoti hai. Purane urgent cases ka recorded chaar ghantay ka waqt rehta hai. Normal/medium case 24 ghantay baad due hota hai.",
+      "Backend worker authorized HOD ko route aur Brevo email queue karta hai. Answered, in-progress, rejected, resolved ya pehle escalated case skip hota hai.",
+      "Email accept hona, delivery, open detection aur HOD portal view alag events hain. Sirf saved updates dikhte hain.",
+      "Email reminder portal escalation se alag hai: dono urgency mein meaningful status ya progress update ke baghair saat din baad assigned HOD ko reminder milta hai. Naye meaningful update se waqt dobara shuru hota hai; resolved case ko reminder nahin milta."
     ],
     "links": [
       {
@@ -455,26 +471,34 @@
     "role": "hod",
     "topic": "escalation",
     "title": "Acceptance and HOD escalation",
-    "question_en": "How are complaints escalated to my department?",
-    "question_ur": "Complaints mere HOD department tak kaise escalate hoti hain?",
+    "question_en": "How are complaints escalated to the authorized HOD?",
+    "question_ur": "Complaints authorized HOD tak kaise escalate hoti hain?",
     "terms": [
       "escalat",
       "hod",
       "accept",
       "reject",
-      "department"
+      "department",
+      "reminder",
+      "unresolved",
+      "seven days",
+      "7 days",
+      "24 hours",
+      "saat din"
     ],
     "en": [
-      "Admin opens and acknowledges a complaint, then accepts it or rejects it with a reason.",
-      "Acceptance schedules the next escalation step; opening and acknowledgement alone do not schedule it.",
-      "The automatic worker routes eligible accepted open complaints to the designated HOD. You can follow the visible status and updates.",
-      "Rejected, resolved and already escalated cases are skipped. Missing routing or acceptance records require staff attention."
+      "Admin must open, acknowledge and accept an eligible complaint. Acceptance starts its timer; opening alone does not.",
+      "New urgent acceptances escalate immediately. Any still-pending urgent case has a maximum four-hour acceptance-based safeguard. Normal/medium complaints escalate 24 hours after acceptance.",
+      "A backend worker routes to the configured authorized HOD and queues Brevo email. It skips answered, in-progress, rejected, resolved or already-escalated cases and retries blocked routing.",
+      "Email acceptance, inbox delivery, email-open detection and an authenticated HOD portal view are different events; only recorded milestones are shown.",
+      "Email reminders are separate: the assigned HOD receives one reminder after seven days without a meaningful status or progress update, for either urgency. A meaningful update resets that deadline; resolved complaints are excluded. Escalation notification email is separate from this inactivity reminder."
     ],
     "ur": [
-      "Admin complaint khol kar acknowledge karta hai, phir accept karta hai ya wajah ke saath reject karta hai.",
-      "Acceptance ke baad escalation schedule hoti hai; sirf kholne ya acknowledge karne se schedule nahin hoti.",
-      "Automatic worker eligible accepted open case ko designated HOD tak bhejta hai. Portal mein status aur visible updates dekhen.",
-      "Rejected, resolved aur already escalated cases skip hote hain. Routing ya acceptance record na ho to staff ko dekhna hoga."
+      "Admin complaint khol kar acknowledge aur accept karta hai; timer acceptance se shuru hota hai.",
+      "Nayi urgent acceptance par foran escalation hoti hai. Purane urgent cases ka recorded chaar ghantay ka waqt rehta hai. Normal/medium case 24 ghantay baad due hota hai.",
+      "Backend worker authorized HOD ko route aur Brevo email queue karta hai. Answered, in-progress, rejected, resolved ya pehle escalated case skip hota hai.",
+      "Email accept hona, delivery, open detection aur HOD portal view alag events hain. Sirf saved updates dikhte hain.",
+      "Email reminder portal escalation se alag hai: dono urgency mein meaningful status ya progress update ke baghair saat din baad assigned HOD ko reminder milta hai. Naye meaningful update se waqt dobara shuru hota hai; resolved case ko reminder nahin milta."
     ],
     "links": [
       {
@@ -500,18 +524,16 @@
       "bhool"
     ],
     "en": [
-      "On Student sign-in select Forgot password? beside Show password.",
-      "Enter your university email. The confirmation is generic; a reset link is sent only if that Student account has a verified backup email.",
-      "Open the email link and enter matching new passwords of 8 to 128 characters. Links expire and work only once.",
-      "After reset sign in with your university email and new password. Old sessions are revoked.",
-      "To add, replace or resend verification for your backup, use My Account, Edit Profile. An unverified address cannot receive reset links."
+      "Choose Forgot password? on Student sign-in and enter your university email.",
+      "A reset link is attempted only to your verified backup address, never an unverified replacement. The response is generic.",
+      "Open the link and enter/confirm an 8 to 128 character password. Show/Hide controls are available; the link expires after 20 minutes and works once.",
+      "After reset, use your university email and new password to sign in. Old sessions are invalidated."
     ],
     "ur": [
-      "Student sign-in par Show password ke paas Forgot password? kholen.",
-      "University email likhen. Jawab generic hota hai; reset link sirf verified backup email par bheja jata hai.",
-      "Email link khol kar 8 se 128 characters ke matching naye passwords likhen. Link expire hota hai aur aik dafa chalta hai.",
-      "Reset ke baad university email aur naye password se login karen. Purane sessions band ho jate hain.",
-      "Backup add ya replace karne aur verification dobara mangwane ke liye My Account, Edit Profile kholen. Unverified address par reset link nahin jata."
+      "Student login par Forgot password? se university email dein.",
+      "Link sirf verified backup ko jata hai, pending naye address ko nahin. Response sab ke liye generic hai.",
+      "Link par naya password aur confirm password dein. Show/Hide available hai; link 20 minutes aur aik baar chalta hai.",
+      "Phir university email aur naye password se login karein; purani sessions band hoti hain."
     ],
     "links": [
       {
@@ -521,6 +543,306 @@
       {
         "label": "Forgot password",
         "path": "/forgot-password"
+      }
+    ]
+  },
+  {
+    "id": "admin-account-settings",
+    "role": "admin",
+    "topic": "account-settings",
+    "title": "Staff Account Settings",
+    "question_en": "Staff Account Settings",
+    "question_ur": "Staff Account Settings kaise karun?",
+    "terms": [
+      "account settings",
+      "username",
+      "change email",
+      "registered email",
+      "verify current email",
+      "resend verification",
+      "email change",
+      "user name"
+    ],
+    "en": [
+      "Open Account Settings from your dashboard. Your username and registered email appear in read-only fields.",
+      "To change username, enter a new unique username and current password, then Save Changes. Sign-in continues using registered email.",
+      "For Change Email, enter a new address and current password, then Send Verification. Your old email remains active until you confirm the link.",
+      "Verify Current Email once if needed to enable recovery. Resend Verification requires the current password and cooldown. Changing to a verified replacement signs out old sessions."
+    ],
+    "ur": [
+      "Dashboard se Account Settings kholen; current username aur registered email dekhen.",
+      "Naya unique username aur current password dein, phir Save Changes. Login email se hi hota hai.",
+      "Naya email aur current password de kar Send Verification karein. Link confirm honay tak purana email active rehta hai.",
+      "Recovery ke liye pehle Verify Current Email karein. Resend ke liye password aur cooldown zaroori hain. Email tabdeel honay par purani sessions band hoti hain."
+    ],
+    "links": [
+      {
+        "label": "Account Settings",
+        "path": "/admin/account"
+      }
+    ]
+  },
+  {
+    "id": "admin-password-recovery",
+    "role": "admin",
+    "topic": "password-recovery",
+    "title": "Staff password recovery",
+    "question_en": "Staff password recovery",
+    "question_ur": "Staff password recovery kaise karun?",
+    "terms": [
+      "forgot password",
+      "reset password",
+      "password recovery",
+      "bhool",
+      "password reset"
+    ],
+    "en": [
+      "On your role-specific sign-in page choose Forgot password?, enter your registered email, and Send Reset Link.",
+      "Only the active account in this role with that registered email already verified receives the reset message; the confirmation is generic for everyone.",
+      "Open the link, enter and confirm an 8 to 128 character password, and use Show/Hide if needed. Reset links expire after 20 minutes and work once.",
+      "After success, sign in through the same role page. Old sessions end. If your registered address was never verified, contact your authorized administrator; the assistant cannot reset or verify accounts."
+    ],
+    "ur": [
+      "Apne role ke login par Forgot password? chun kar registered email dein.",
+      "Sirf is role ke active account ke verified registered email ko link jata hai. Sab ko generic message milta hai.",
+      "Link par 8 to 128 characters ka naya password do martaba dein. Show/Hide use kar sakte hain. Link 20 minutes aur aik martaba ke liye hai.",
+      "Reset ke baad isi role se login karein; purani sessions band hoti hain. Unverified address ke liye authorized administrator se rabta karein."
+    ],
+    "links": [
+      {
+        "label": "Forgot password",
+        "path": "/staff/forgot-password?as=admin"
+      }
+    ]
+  },
+  {
+    "id": "hod-account-settings",
+    "role": "hod",
+    "topic": "account-settings",
+    "title": "Staff Account Settings",
+    "question_en": "Staff Account Settings",
+    "question_ur": "Staff Account Settings kaise karun?",
+    "terms": [
+      "account settings",
+      "username",
+      "change email",
+      "registered email",
+      "verify current email",
+      "resend verification",
+      "email change",
+      "user name"
+    ],
+    "en": [
+      "Open Account Settings from your dashboard. Your username and registered email appear in read-only fields.",
+      "To change username, enter a new unique username and current password, then Save Changes. Sign-in continues using registered email.",
+      "For Change Email, enter a new address and current password, then Send Verification. Your old email remains active until you confirm the link.",
+      "Verify Current Email once if needed to enable recovery. Resend Verification requires the current password and cooldown. Changing to a verified replacement signs out old sessions."
+    ],
+    "ur": [
+      "Dashboard se Account Settings kholen; current username aur registered email dekhen.",
+      "Naya unique username aur current password dein, phir Save Changes. Login email se hi hota hai.",
+      "Naya email aur current password de kar Send Verification karein. Link confirm honay tak purana email active rehta hai.",
+      "Recovery ke liye pehle Verify Current Email karein. Resend ke liye password aur cooldown zaroori hain. Email tabdeel honay par purani sessions band hoti hain."
+    ],
+    "links": [
+      {
+        "label": "Account Settings",
+        "path": "/hod/account"
+      }
+    ]
+  },
+  {
+    "id": "hod-password-recovery",
+    "role": "hod",
+    "topic": "password-recovery",
+    "title": "Staff password recovery",
+    "question_en": "Staff password recovery",
+    "question_ur": "Staff password recovery kaise karun?",
+    "terms": [
+      "forgot password",
+      "reset password",
+      "password recovery",
+      "bhool",
+      "password reset"
+    ],
+    "en": [
+      "On your role-specific sign-in page choose Forgot password?, enter your registered email, and Send Reset Link.",
+      "Only the active account in this role with that registered email already verified receives the reset message; the confirmation is generic for everyone.",
+      "Open the link, enter and confirm an 8 to 128 character password, and use Show/Hide if needed. Reset links expire after 20 minutes and work once.",
+      "After success, sign in through the same role page. Old sessions end. If your registered address was never verified, contact your authorized administrator; the assistant cannot reset or verify accounts."
+    ],
+    "ur": [
+      "Apne role ke login par Forgot password? chun kar registered email dein.",
+      "Sirf is role ke active account ke verified registered email ko link jata hai. Sab ko generic message milta hai.",
+      "Link par 8 to 128 characters ka naya password do martaba dein. Show/Hide use kar sakte hain. Link 20 minutes aur aik martaba ke liye hai.",
+      "Reset ke baad isi role se login karein; purani sessions band hoti hain. Unverified address ke liye authorized administrator se rabta karein."
+    ],
+    "links": [
+      {
+        "label": "Forgot password",
+        "path": "/staff/forgot-password?as=hod"
+      }
+    ]
+  },
+  {
+    "id": "student-backup-email",
+    "role": "student",
+    "topic": "backup-email",
+    "title": "Backup email verification and replacement",
+    "question_en": "Backup email verification and replacement",
+    "question_ur": "Backup email verification and replacement kaise karun?",
+    "terms": [
+      "backup email",
+      "verify email",
+      "resend",
+      "email verification",
+      "recovery address"
+    ],
+    "en": [
+      "Open My Account, then Edit Profile and enter an accessible backup address, then Save Changes.",
+      "Your university email stays your login identifier. Confirm the single-use verification link; it expires after 60 minutes.",
+      "New students keep the profile popup and red dot until required fields and backup verification are complete. Resend follows the displayed cooldown.",
+      "When replacing an address, your old verified backup stays active for recovery until the replacement is verified. A saved or sent message does not mean the address is verified."
+    ],
+    "ur": [
+      "My Account se Edit Profile kholen aur accessible backup email save karein.",
+      "University email hi login rehta hai. Verification link 60 minutes aur aik martaba ka hai.",
+      "Required profile aur verification mukammal honay tak popup/red dot rehta hai. Resend countdown ka intezar karein.",
+      "Naya backup verify honay tak purana verified address recovery ke liye active rehta hai."
+    ],
+    "links": [
+      {
+        "label": "Edit Profile",
+        "path": "/account/edit"
+      }
+    ]
+  },
+  {
+    "id": "student-classification-help",
+    "role": "student",
+    "topic": "classification-help",
+    "title": "Automatic complaint classification",
+    "question_en": "Automatic complaint classification",
+    "question_ur": "Automatic complaint classification kaise karun?",
+    "terms": [
+      "classification",
+      "classify",
+      "classifier",
+      "urgent",
+      "urgency",
+      "priority",
+      "ai model",
+      "reminder",
+      "unresolved",
+      "seven days",
+      "7 days",
+      "24 hours",
+      "saat din"
+    ],
+    "en": [
+      "The backend analyzes complaint title and description with a local text model. It considers patterns of disruption, safety and timing; it does not reject or resolve complaints.",
+      "Uncertainty triggers internal review and does not by itself make a complaint urgent. Routine issues use the normal route; affirmative emergency context keeps the urgent route. Priority review remains backend-only.",
+      "Admin acceptance starts escalation: new urgent cases escalate immediately, normal/medium after 24 hours; urgent pending cases have a maximum four-hour acceptance-based safeguard.",
+      "Ask UniVoice provides guidance and permitted complaint updates only. It cannot reveal internal scores, reasons, staff notes or complaints belonging to other users, or change a priority.",
+      "Email reminders are separate: the assigned HOD receives one reminder after seven days without a meaningful status or progress update, for either urgency. A meaningful update resets that deadline; resolved complaints are excluded. Escalation notification email is separate from this inactivity reminder."
+    ],
+    "ur": [
+      "Backend title aur description ko local text model se dekhta hai; AI complaint reject ya resolve nahin karta.",
+      "Uncertain score par internal review hota hai, foran urgent routing nahin. Routine masla normal rehta hai; wazeh emergency urgent route par jati hai. Portal mein naya priority control nahin.",
+      "Admin acceptance ke baad naye urgent case foran aur normal case 24 ghantay baad escalate hotay hain; purane urgent case ka chaar ghantay ka deadline rehta hai.",
+      "Ask UniVoice sirf guidance aur allowed updates deta hai, private scores/notes nahin dikhata aur priority tabdeel nahin karta.",
+      "Email reminder portal escalation se alag hai: dono urgency mein meaningful status ya progress update ke baghair saat din baad assigned HOD ko reminder milta hai. Naye meaningful update se waqt dobara shuru hota hai; resolved case ko reminder nahin milta."
+    ],
+    "links": [
+      {
+        "label": "Dashboard",
+        "path": "/dashboard"
+      }
+    ]
+  },
+  {
+    "id": "admin-classification-help",
+    "role": "admin",
+    "topic": "classification-help",
+    "title": "Automatic complaint classification",
+    "question_en": "Automatic complaint classification",
+    "question_ur": "Automatic complaint classification kaise karun?",
+    "terms": [
+      "classification",
+      "classify",
+      "classifier",
+      "urgent",
+      "urgency",
+      "priority",
+      "ai model",
+      "reminder",
+      "unresolved",
+      "seven days",
+      "7 days",
+      "24 hours",
+      "saat din"
+    ],
+    "en": [
+      "The backend analyzes complaint title and description with a local text model. It considers patterns of disruption, safety and timing; it does not reject or resolve complaints.",
+      "Uncertainty triggers internal review and does not by itself make a complaint urgent. Routine issues use the normal route; affirmative emergency context keeps the urgent route. Priority review remains backend-only.",
+      "Admin acceptance starts escalation: new urgent cases escalate immediately, normal/medium after 24 hours; urgent pending cases have a maximum four-hour acceptance-based safeguard.",
+      "Ask UniVoice provides guidance and permitted complaint updates only. It cannot reveal internal scores, reasons, staff notes or complaints belonging to other users, or change a priority.",
+      "Email reminders are separate: the assigned HOD receives one reminder after seven days without a meaningful status or progress update, for either urgency. A meaningful update resets that deadline; resolved complaints are excluded. Escalation notification email is separate from this inactivity reminder."
+    ],
+    "ur": [
+      "Backend title aur description ko local text model se dekhta hai; AI complaint reject ya resolve nahin karta.",
+      "Uncertain score par internal review hota hai, foran urgent routing nahin. Routine masla normal rehta hai; wazeh emergency urgent route par jati hai. Portal mein naya priority control nahin.",
+      "Admin acceptance ke baad naye urgent case foran aur normal case 24 ghantay baad escalate hotay hain; purane urgent case ka chaar ghantay ka deadline rehta hai.",
+      "Ask UniVoice sirf guidance aur allowed updates deta hai, private scores/notes nahin dikhata aur priority tabdeel nahin karta.",
+      "Email reminder portal escalation se alag hai: dono urgency mein meaningful status ya progress update ke baghair saat din baad assigned HOD ko reminder milta hai. Naye meaningful update se waqt dobara shuru hota hai; resolved case ko reminder nahin milta."
+    ],
+    "links": [
+      {
+        "label": "Dashboard",
+        "path": "/admin"
+      }
+    ]
+  },
+  {
+    "id": "hod-classification-help",
+    "role": "hod",
+    "topic": "classification-help",
+    "title": "Automatic complaint classification",
+    "question_en": "Automatic complaint classification",
+    "question_ur": "Automatic complaint classification kaise karun?",
+    "terms": [
+      "classification",
+      "classify",
+      "classifier",
+      "urgent",
+      "urgency",
+      "priority",
+      "ai model",
+      "reminder",
+      "unresolved",
+      "seven days",
+      "7 days",
+      "24 hours",
+      "saat din"
+    ],
+    "en": [
+      "The backend analyzes complaint title and description with a local text model. It considers patterns of disruption, safety and timing; it does not reject or resolve complaints.",
+      "Uncertainty triggers internal review and does not by itself make a complaint urgent. Routine issues use the normal route; affirmative emergency context keeps the urgent route. Priority review remains backend-only.",
+      "Admin acceptance starts escalation: new urgent cases escalate immediately, normal/medium after 24 hours; urgent pending cases have a maximum four-hour acceptance-based safeguard.",
+      "Ask UniVoice provides guidance and permitted complaint updates only. It cannot reveal internal scores, reasons, staff notes or complaints belonging to other users, or change a priority.",
+      "Email reminders are separate: the assigned HOD receives one reminder after seven days without a meaningful status or progress update, for either urgency. A meaningful update resets that deadline; resolved complaints are excluded. Escalation notification email is separate from this inactivity reminder."
+    ],
+    "ur": [
+      "Backend title aur description ko local text model se dekhta hai; AI complaint reject ya resolve nahin karta.",
+      "Uncertain score par internal review hota hai, foran urgent routing nahin. Routine masla normal rehta hai; wazeh emergency urgent route par jati hai. Portal mein naya priority control nahin.",
+      "Admin acceptance ke baad naye urgent case foran aur normal case 24 ghantay baad escalate hotay hain; purane urgent case ka chaar ghantay ka deadline rehta hai.",
+      "Ask UniVoice sirf guidance aur allowed updates deta hai, private scores/notes nahin dikhata aur priority tabdeel nahin karta.",
+      "Email reminder portal escalation se alag hai: dono urgency mein meaningful status ya progress update ke baghair saat din baad assigned HOD ko reminder milta hai. Naye meaningful update se waqt dobara shuru hota hai; resolved case ko reminder nahin milta."
+    ],
+    "links": [
+      {
+        "label": "Dashboard",
+        "path": "/hod"
       }
     ]
   }

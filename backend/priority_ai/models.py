@@ -21,7 +21,7 @@ class ComplaintPriority(Base):
     reviewed_at = Column(DateTime(timezone=True), nullable=True)
     override_reason = Column(Text, nullable=True)
     model_version = Column(String(180), nullable=True)
-    escalation_route = Column(String(8), nullable=False, default="urgent", server_default="urgent")
+    escalation_route = Column(String(8), nullable=False, default="standard", server_default="standard")
 
 
 class PriorityAudit(Base):

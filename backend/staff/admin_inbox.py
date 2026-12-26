@@ -10,7 +10,7 @@ from auth import User, get_current_user, get_db, require_frontend_origin
 from complaints import Complaint
 from text_limits import validate_words
 from guided import ComplaintUpdate, serialize_complaint
-from staff.models import AdminComplaintRead, AdminDashboardRemoval, AdminRoutingRead, EscalationRoutingIssue, StaffCase, StaffEvent
+from staff.models import AdminComplaintRead, AdminDashboardRemoval, AdminRoutingRead, EscalationRoutingIssue, StaffAlert, StaffAlertRead, StaffCase, StaffEvent
 from staff.routes import CaseAction, apply_action, case_fields, departments, details
 from staff.workflow import (CLOSED, acknowledged, case_for, find_complaint, record_event,
                             require_opened, require_review_sequence, screen_complaint, staff_complaints)
@@ -132,6 +132,13 @@ def live_snapshot(db, user):
     notifications += [{'id': item['complaint_id'], 'complaint_code': item['complaint_code'],
         'notification_id': f"routing:{item['complaint_id']}", 'kind': 'routing', 'title': item['message'],
         'created_at': item['changed_at'], 'is_read': item['is_read']} for item in routing]
+    visible={item['id']:item for item in items}
+    for alert in db.scalars(select(StaffAlert).where(StaffAlert.recipient_id==user.id,
+            StaffAlert.kind=='admin_escalation')):
+        if alert.complaint_id in visible:
+            notifications.append({**visible[alert.complaint_id],
+                'notification_id':f'alert:{alert.id}','kind':'escalation',
+                'created_at':alert.created_at.isoformat(),'is_read':db.get(StaffAlertRead,(alert.id,user.id)) is not None})
     notifications.sort(key=lambda item: item['created_at'] or '', reverse=True)
     return {"items": items, "routing_issues": routing, 'notifications': notifications,
             'unread_count': sum(not item['is_read'] for item in notifications), "counts": {"all": len(items),
@@ -241,7 +248,7 @@ def case_detail(
     progress = [{"label": "Submitted", "at": payload["created_at"]}]
     for kind, label in (
         ("acknowledge", "Acknowledged"), ("approve", "Accepted"),
-        ("assign", "Assigned"), ("resolve", "Resolved"), ("reject", "Rejected"),
+        ("assign", "Assigned"), ("escalation", "Escalated"), ("resolve", "Resolved"), ("reject", "Rejected"),
     ):
         if kind in events:
             progress.append({"label": label, "at": events[kind]["created_at"]})
@@ -265,6 +272,9 @@ def mark_read(complaint_id: int, user: User = Depends(admin_user), db: Session =
     db.execute(insert(AdminComplaintRead).values(
         admin_id=user.id, complaint_id=complaint_id,
     ).on_conflict_do_nothing())
+    for identity in db.scalars(select(StaffAlert.id).where(StaffAlert.recipient_id==user.id,
+            StaffAlert.complaint_id==complaint_id,StaffAlert.kind=='admin_escalation')):
+        db.execute(insert(StaffAlertRead).values(alert_id=identity,user_id=user.id).on_conflict_do_nothing())
     issue = db.get(EscalationRoutingIssue, complaint_id)
     if issue:
         statement = insert(AdminRoutingRead).values(admin_id=user.id, complaint_id=complaint_id, seen_change_at=issue.changed_at)

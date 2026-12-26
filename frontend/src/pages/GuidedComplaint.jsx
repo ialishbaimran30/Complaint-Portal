@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { NOTICE_DURATION_MS } from "../services/studentPresentation.js";
-import WordLimitedTextarea from "../components/WordLimitedTextarea.jsx";
-import { wordLimitError } from "../services/textLimits.js";
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const MAX_FILES = 3;
@@ -93,6 +90,22 @@ export default function GuidedComplaint() {
     }
   }
 
+  async function handleLogout() {
+  try {
+    const response = await fetch(`${API_URL}/api/auth/logout`, {
+      method: "POST",
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      throw new Error("Logout failed. Please try again.");
+    }
+
+    navigate("/login", { replace: true });
+  } catch (err) {
+    setError(err.message);
+  }}
+
   function backToTypes() {
     if (submitting) return;
     setStep(1);
@@ -153,13 +166,37 @@ export default function GuidedComplaint() {
     setAttachmentError("");
   }
 
+  async function handleDeleteComplaint(complaintId) {
+  const confirmed = window.confirm(
+    "Are you sure? This complaint will be permanently deleted and cannot be recovered."
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(
+      `${API_URL}/api/guided/complaints/${complaintId}`,
+      {
+        method: "DELETE",
+        credentials: "include",
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Could not delete complaint.");
+    }
+
+    // Refresh complaint list from backend.
+    await loadComplaints();
+  } catch (err) {
+    setError(err.message);
+  }}
+
   async function submitComplaint(event) {
     event.preventDefault();
     if (!selectedType || submitting || attachmentError) return;
-    for (const question of questions) {
-      const invalid = wordLimitError(answers[question.field_key] || "", question.label);
-      if (invalid) { setError(invalid); return; }
-    }
     setSubmitting(true);
     setError("");
     try {
@@ -180,10 +217,6 @@ export default function GuidedComplaint() {
       }
       const data = await response.json();
       if (!response.ok) throw new Error(errorMessage(data, "Could not submit complaint."));
-      sessionStorage.setItem("univoice-submission", JSON.stringify({
-        id: data.complaint.complaint_code || data.complaint.id,
-        expiresAt: Date.now() + NOTICE_DURATION_MS,
-      }));
       navigate("/dashboard", {
         replace: true,
         state: { complaintCreated: true, complaintCode: data.complaint?.complaint_code },
@@ -196,11 +229,19 @@ export default function GuidedComplaint() {
   }
 
   return (
-    <main className={`guided-page ${step === 1 ? "guided-choose-concern" : "guided-share-details"}`}>
+    <main className="guided-page">
       <div className="guided-container">
         <header className="guided-topbar">
           <button type="button" className="guided-back-link" onClick={() => step === 2 ? backToTypes() : navigate("/dashboard") }>
             ← {step === 2 ? "Change concern" : "Dashboard"}
+          </button>
+          <span>STUDENT WORKSPACE</span>
+          <button
+            type="button"
+            className="guided-logout-button"
+            onClick={handleLogout}
+          >
+            Log out
           </button>
         </header>
 
@@ -219,9 +260,9 @@ export default function GuidedComplaint() {
           <section className="guided-form-card" ref={formCardRef}>
             {step === 1 ? (
               <>
-                <h2 id="concern-list-heading">What would you like to report?</h2>
+                <h2>What would you like to report?</h2>
                 {loading ? <p role="status">Loading concern types...</p> : (
-                  <div className="guided-type-list" role="region" aria-labelledby="concern-list-heading" tabIndex={0}>
+                  <div className="guided-type-list">
                     {types.map((type) => (
                       <button key={type.id} type="button" className="guided-type-button" disabled={loadingQuestions} onClick={() => selectType(type)}>
                         <div><strong>{type.name}</strong><small>{type.description}</small></div>
@@ -239,7 +280,7 @@ export default function GuidedComplaint() {
                   <div className="guided-field" key={question.id}>
                     <label htmlFor={`guided-${question.id}`}>{question.label}{question.required && " *"}</label>
                     {question.input_type === "textarea" ? (
-                      <WordLimitedTextarea id={`guided-${question.id}`} label={question.label} value={answers[question.field_key] || ""} onChange={(e) => changeAnswer(question.field_key, e.target.value)} placeholder={question.placeholder || ""} rows={5} maxLength={5000} required={Boolean(question.required)} disabled={submitting} />
+                      <textarea id={`guided-${question.id}`} value={answers[question.field_key] || ""} onChange={(e) => changeAnswer(question.field_key, e.target.value)} placeholder={question.placeholder || ""} rows={5} maxLength={5000} required={Boolean(question.required)} disabled={submitting} />
                     ) : question.input_type === "select" ? (
                       <select id={`guided-${question.id}`} value={answers[question.field_key] || ""} onChange={(e) => changeAnswer(question.field_key, e.target.value)} required={Boolean(question.required)} disabled={submitting}>
                         <option value="">Select an option</option>
@@ -270,7 +311,7 @@ export default function GuidedComplaint() {
                     </span>
                   </label>
                 </div>
-
+    
                 <div className="guided-attachment-section">
                   <div className="guided-attachment-heading"><h3>Supporting evidence</h3><span>Optional</span></div>
                   <p className="guided-attachment-description">Attach screenshots or documents that may help explain your concern.</p>

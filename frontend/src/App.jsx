@@ -30,6 +30,9 @@ export default function App() {
         <Route path="/forgot-password" element={<StudentRecovery mode="forgot" />} />
         <Route path="/reset-password" element={<StudentRecovery mode="reset" />} />
         <Route path="/verify-backup-email" element={<StudentRecovery mode="verify" />} />
+        <Route path="/staff/forgot-password" element={<StudentRecovery mode="forgot" staff />} />
+        <Route path="/staff/reset-password" element={<StudentRecovery mode="reset" staff />} />
+        <Route path="/staff/verify-email" element={<StudentRecovery mode="verify" staff />} />
 
         <Route element={<RoleGate role="student" />}>
           <Route element={<StudentLayout />}>

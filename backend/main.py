@@ -18,7 +18,8 @@ from staff.hod_inbox import router as hod_inbox_router
 from student_notifications import router as student_notifications_router
 from assistant.routes import router as assistant_router
 from recovery.routes import router as recovery_router
-Base.metadata.create_all(bind=engine)
+from staff.account_routes import router as staff_account_router
+init_auth_db()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -38,23 +39,33 @@ async def lifespan(app: FastAPI):
     init_auth_db()
     import asyncio
     from contextlib import suppress
-    from priority_ai.classifier import classifier
+    from priority_ai.classifier import classifier, VERSION
     from staff.escalation import deadline_worker
-    retry = asyncio.create_task(deadline_worker())
+    retry = asyncio.create_task(deadline_worker()) if os.getenv('UNIVOICE_RUN_ESCALATION_WORKER', 'true').lower() == 'true' else None
     try:
         # Escalation catch-up does not wait for ML model initialization.
         await asyncio.to_thread(classifier.load)
+        logging.getLogger('uvicorn.error').info('UniVoice classifier runtime pid=%s ready=%s model=%s error=%s',
+            os.getpid(),classifier.model is not None,
+            classifier.lightweight['version'] if classifier.lightweight else VERSION if classifier.model is not None else None,
+            classifier.error)
         yield
     finally:
-        retry.cancel()
-        with suppress(asyncio.CancelledError):
-            await retry
+        if retry:
+            retry.cancel()
+            with suppress(asyncio.CancelledError):
+                await retry
 
 
 app = FastAPI(
     title="UniVoice API",
     lifespan=lifespan,
 )
+
+@app.get('/health')
+def health():
+    from email_service import configuration_errors
+    return {'status': 'ok', 'email_configured': not configuration_errors()}
 
 
 app.add_middleware(
@@ -63,6 +74,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=['Retry-After'],
 
 )
 
@@ -77,6 +89,7 @@ app.include_router(hod_inbox_router)
 app.include_router(student_notifications_router)
 app.include_router(assistant_router)
 app.include_router(recovery_router)
+app.include_router(staff_account_router)
 
 @app.get("/api/welcome")
 def get_welcome_page():

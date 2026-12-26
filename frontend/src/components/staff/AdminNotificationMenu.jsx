@@ -31,7 +31,7 @@ export default function AdminNotificationMenu({ live, portal = "admin" }) {
       {unread.length ? <ul>{unread.map(item => <li key={item.notification_id || item.id}>
         <strong><Link to={`/${portal}/complaints/${item.id}`} onClick={() => setOpen(false)}>{item.complaint_code || `Complaint ${item.id}`}</Link></strong>
         {item.kind === 'routing' && <span>Routing needs attention</span>}
-        {item.kind === 'escalation' && <span>Complaint escalated to your inbox</span>}
+        {item.kind === 'escalation' && <span>{portal === 'admin' ? 'Complaint escalated to the assigned HOD' : 'Complaint escalated to your inbox'}</span>}
         <CompactText text={item.title || "New complaint received"} to={`/${portal}/complaints/${item.id}`} onClick={() => setOpen(false)} maxChars={120} lines={2} />
         {item.created_at && <time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString()}</time>}
       </li>)}</ul> : <p>No unread notifications.</p>}

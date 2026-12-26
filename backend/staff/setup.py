@@ -14,10 +14,15 @@ from staff.migrate_deadlines import migrate_connection as migrate_deadlines
 from staff.migrate_escalation_compat import migrate_connection as migrate_compat
 from staff.migrate_designation import ensure_active_column, migrate_connection as migrate_designation
 from recovery.migrate import migrate_connection as migrate_recovery
+from staff.migrate_accounts import migrate_connection as migrate_accounts
+from staff.migrate_reminders import migrate_connection as migrate_reminders
 
 
 def migrate(bind=engine):
     with bind.begin() as connection:
+        if connection.dialect.name=='postgresql':
+            # Web and worker pre-deploy steps can run concurrently.
+            connection.execute(text('SELECT pg_advisory_xact_lock(846992340)'))
         connection.execute(text("""
             ALTER TABLE users
             ADD COLUMN IF NOT EXISTS role VARCHAR(12)
@@ -34,6 +39,8 @@ def migrate(bind=engine):
         report.update(migrate_deadlines(connection))
         migrate_designation(connection)
         migrate_recovery(connection)
+        migrate_accounts(connection)
+        report.update(migrate_reminders(connection))
         return report
 
 

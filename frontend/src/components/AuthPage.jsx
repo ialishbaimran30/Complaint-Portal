@@ -786,9 +786,9 @@ export default function AuthPage({ mode }) {
 
                           {page.show_password_label}
                         </label>
-                        {mode === 'login' && !staffRole && <Link className="auth-forgot-password" to="/forgot-password">Forgot password?</Link>}
+                        {mode === 'login' && <Link className="auth-forgot-password" to={staffRole ? `/staff/forgot-password?as=${staffRole}` : '/forgot-password'}>Forgot password?</Link>}
                         </div>
-                        {mode === 'login' && !staffRole && searchParams.get('reset') === 'success' && <p role="status">Password reset successfully. Sign in with your university email and new password.</p>}
+                        {mode === 'login' && searchParams.get('reset') === 'success' && <p role="status">Password reset successfully. Sign in with your {staffRole?'registered':'university'} email and new password.</p>}
 
                         <button
                           type="submit"

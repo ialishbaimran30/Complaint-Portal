@@ -4,6 +4,7 @@ import UetLogo from "./UetLogo.jsx";
 import WordLimitedTextarea from "./WordLimitedTextarea.jsx";
 import { wordLimitError } from "../services/textLimits.js";
 import "./askUniVoice.css";
+import useDraggableLauncher from '../services/useDraggableLauncher.js';
 
 const api = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
@@ -17,6 +18,7 @@ export default function AskUniVoice() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const launcher = useRef(null);
+  const floating=useDraggableLauncher(launcher);
   const panel = useRef(null);
   const log = useRef(null);
   const active = useRef(null);
@@ -61,15 +63,15 @@ export default function AskUniVoice() {
     }
   }
   if (config?.enabled === false) return null;
-  return <div className="ask-univoice" onKeyDown={event => {
+  return <div className="ask-univoice" style={floating.style} onKeyDown={event => {
     if (event.key === "Escape" && open) { event.stopPropagation(); close(); }
   }}>
     <button ref={launcher} type="button" className="ask-launcher" aria-expanded={open} aria-controls="ask-univoice-panel"
-      aria-label="Ask UniVoice" title="Ask UniVoice" onClick={() => open ? close() : setOpen(true)}>
+      aria-label="Ask UniVoice" title="Ask UniVoice — drag to move" {...floating.handlers} onClick={() => {if(floating.allowClick()) {if(open)close();else setOpen(true);}}}>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z" /><path d="M8 8h8M8 12h5" /></svg>
       Ask UniVoice
     </button>
-    {open && <section ref={panel} id="ask-univoice-panel" className="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title">
+    {open && <section ref={panel} style={floating.panel} id="ask-univoice-panel" className="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title">
       <header><div><UetLogo className="ask-logo" /><h2 id="ask-title">Ask UniVoice</h2><small>Read-only help and tracking</small></div>
         <button type="button" aria-label="Close Ask UniVoice" onClick={close}>×</button>
       </header>

@@ -1,0 +1,24 @@
+.staff-account {width:100%;max-width:1100px;margin:auto;color:var(--uet-ink);overflow-wrap:anywhere;}
+.staff-account-heading {display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;}
+.staff-account-heading img {width:clamp(76px,10vw,110px);height:auto;object-fit:contain;}
+.staff-account-heading h1 {color:var(--uet-blue);margin:0 0 .5rem;}
+.staff-account-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;}
+.staff-account-card {min-width:0;padding:clamp(1rem,3vw,1.75rem);border:1px solid var(--uet-line);border-top:5px solid var(--uet-blue);border-radius:1rem;background:white;margin-bottom:1.5rem;}
+.staff-account-card h2 {color:var(--uet-blue);display:flex;align-items:center;gap:.7rem;margin-top:0;}
+.staff-account-card form,.staff-account-card label {display:grid;gap:.6rem;}
+.staff-account-card form {gap:1rem;}
+.staff-account-card input,.staff-account-card button {min-width:0;width:100%;box-sizing:border-box;font:inherit;padding:.8rem;border:1px solid #64748b;border-radius:.55rem;}
+.staff-account-card input[readonly] {background:#f1f5f9;color:#334155;}
+.staff-account-card button {background:var(--uet-blue);color:white;cursor:pointer;font-weight:600;}
+.staff-account-card button:disabled {opacity:.6;cursor:default;}
+.staff-account-card .staff-account-secondary {background:var(--uet-yellow);color:var(--uet-blue);}
+.staff-account-card :is(input,button):focus-visible,.staff-account-tabs a:focus-visible {outline:3px solid #ad8100;outline-offset:3px;}
+.staff-account-card dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.25rem;}
+.staff-account-card dt {font-weight:600;}.staff-account-card dd {margin:.4rem 0 0;}
+.staff-account-help {color:#475569;margin:0;}
+.staff-account-error {background:#ffe8eb;color:#8f1723;padding:1rem;border-radius:.5rem;}
+.staff-account-success {background:#eaf7ef;color:#17533a;padding:1rem;border-radius:.5rem;}
+.staff-account-tabs {display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;}
+.staff-account-tabs a {padding:.7rem 1rem;border:1px solid var(--uet-line);border-radius:.6rem;text-decoration:none;color:var(--uet-blue);background:white;font-weight:600;}
+.staff-account-tabs a[aria-current=page] {background:var(--uet-blue);color:white;}
+@media(max-width:720px){.staff-account-grid{grid-template-columns:1fr;gap:0;}}

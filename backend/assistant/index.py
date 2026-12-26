@@ -41,7 +41,9 @@ def retrieve(role, guide):
     collection = client().get_collection(COLLECTION, embedding_function=None)
     if collection.metadata.get("embed_model") != config.embed_model():
         return False
-    vectors = ollama.embed([guide["question_en"]], query=True)
+    # Include one canonical public step so adjacent account/escalation guides
+    # remain distinguishable as the manifest grows. Never embed user input.
+    vectors = ollama.embed([guide["question_en"] + "\n" + guide["en"][0]], query=True)
     result = collection.query(query_embeddings=vectors, n_results=3, where={"role": role}, include=["metadatas"])
     # Trust only a current manifest ID/hash; never feed arbitrary index documents
     # to the model, even if a local collection was accidentally contaminated.

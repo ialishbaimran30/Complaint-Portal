@@ -1,11 +1,17 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Account.css";
 
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:8000"
 ).replace(/\/$/, "");
+
+function retryKey(id) { return `univoice-verification-retry:${id}`; }
+
+function savedRetry(id) {
+  try { return Number(sessionStorage.getItem(retryKey(id))) || 0; } catch { return 0; }
+}
 
 export default function EditProfile() {
 
@@ -17,12 +23,34 @@ export default function EditProfile() {
   const [backupEmail, setBackupEmail] = useState('');
   const [verificationMessage, setVerificationMessage] = useState('');
   const [resending, setResending] = useState(false);
+  const [retryAt, setRetryAt] = useState(0);
+  const [retrySeconds, setRetrySeconds] = useState(0);
   const [photo, setPhoto] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   const [error, setError] = useState("");
+
+  const setCooldown = useCallback((seconds, id, restore = false) => {
+    const next = seconds > 0 ? Date.now() + seconds * 1000 : 0;
+    const deadline = restore ? Math.max(next, savedRetry(id)) : next;
+    setRetryAt(deadline);
+    setRetrySeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    try {
+      if (deadline > Date.now()) sessionStorage.setItem(retryKey(id), String(deadline));
+      else sessionStorage.removeItem(retryKey(id));
+    } catch { /* Server cooldown remains authoritative when storage is unavailable. */ }
+  }, []);
+
+  useEffect(() => {
+    if (!retryAt) return;
+    function tick() { setRetrySeconds(Math.max(0, Math.ceil((retryAt - Date.now()) / 1000))); }
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    window.addEventListener('focus', tick);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', tick); };
+  }, [retryAt]);
 
   useEffect(() => {
 
@@ -57,6 +85,8 @@ export default function EditProfile() {
         if (!controller.signal.aborted) {
 
           setProfile(data.profile);
+          if (data.profile.pending_backup_email) setCooldown(data.profile.verification_retry_after || 0, data.profile.id, true);
+          else setCooldown(0, data.profile.id);
 
           setFullName(data.profile.full_name || "");
 
@@ -82,7 +112,7 @@ export default function EditProfile() {
 
     return () => controller.abort();
 
-  }, [navigate]);
+  }, [navigate, setCooldown]);
 
   async function handleSubmit(event) {
 
@@ -123,6 +153,8 @@ export default function EditProfile() {
       }
 
       const data = await response.json();
+      const retry = Number(response.headers.get('Retry-After'));
+      if (!response.ok && retry > 0) setCooldown(retry, profile?.id);
 
       if (!response.ok) {
         throw new Error(
@@ -131,6 +163,7 @@ export default function EditProfile() {
       }
 
       setProfile(data.profile);
+      if (data.verification_delivery) setCooldown(data.verification_delivery.retry_after || 0, data.profile.id);
       if (data.verification_delivery?.status === 'failed') setError(data.verification_delivery.message);
       if (data.verification_delivery?.status === 'accepted') setVerificationMessage(data.verification_delivery.message);
       setFullName(data.profile.full_name || "");
@@ -154,10 +187,14 @@ export default function EditProfile() {
   }
 
   async function resendVerification() {
+    if (resending || saving || retrySeconds > 0) return;
     setResending(true); setError(''); setVerificationMessage('');
     try {
       const response = await fetch(`${API_URL}/api/student-recovery/resend-verification`, { method: 'POST', credentials: 'include' });
       const data = await response.json();
+      const retry = response.headers.get('Retry-After');
+      const seconds = retry !== null ? Number(retry) : data.verification_delivery?.retry_after ?? data.retry_after;
+      if (Number.isFinite(Number(seconds))) setCooldown(Number(seconds), profile?.id);
       if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Unable to request verification.');
       setVerificationMessage(data.message);
     } catch (failure) { setError(failure.message); }
@@ -223,9 +260,10 @@ export default function EditProfile() {
             {profile?.pending_backup_email && <>
               <p>Verification pending for {profile.pending_backup_email}. Your address stays pending until you use the verification link. If no email arrives, use Resend verification email.</p>
               {profile.verified_backup_email && <p>Your previous verified address remains active for recovery until the new one is verified.</p>}
-              <button className="account-secondary-button" type="button" disabled={saving || resending} onClick={resendVerification}>
+              <button className="account-secondary-button" type="button" disabled={saving || resending || retrySeconds > 0} onClick={resendVerification}>
                 {resending ? 'Requesting…' : 'Resend verification email'}
               </button>
+              {retrySeconds > 0 && <p role="status">You can resend verification in {retrySeconds} seconds.</p>}
             </>}
             {verificationMessage && <p role="status">{verificationMessage}</p>}
           </div>

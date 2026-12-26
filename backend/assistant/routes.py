@@ -75,7 +75,7 @@ def ask(data: AskRequest, user=Depends(assistant_user), db: Session = Depends(ge
         raise HTTPException(422, "Enter a question.")
     validate_words(message, "Question")
     language = language_for(message, data.language)
-    if re.search(r"\b(priority|priorities|urgency|urgent|classifier|classification|model score|override)\b|ترجیح", message, re.I):
+    if re.search(r"\b(model score|override|internal score|classification reason)\b|ترجیح", message, re.I):
         return {"kind": "help", "source": "builtin", "language": language, "links": [],
                 "answer": "Internal routing details are not available in the portal. You can check your complaint status and visible updates." if language == "en" else
                 "Internal routing ki tafseel portal mein available nahin. Aap complaint ka status aur visible updates dekh sakte hain."}

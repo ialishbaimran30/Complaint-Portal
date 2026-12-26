@@ -15,18 +15,26 @@ def classify_priority(title, description):
 
 
 def escalation_hours(complaint):
-    """Internal routing. Missing/uncertain inference is conservatively urgent.
+    """Urgency and review are independent. No urgent-by-default escalation.
 
-    Verified legacy overrides win; otherwise use a confident/context-confirmed
-    result. Historical HIGH/CRITICAL and explicit legacy urgent map to four hours.
-    Legacy standard alone is not evidence of a completed AI classification.
+    Explicit staff corrections win. New server decisions carry a policy
+    version. Older pending/default rows need positive urgency evidence; their
+    old urgent default or a review flag is insufficient to escalate immediately.
     """
+    from priority_ai.context import ROUTING_POLICY, MIN_URGENT_SCORE, serious_context
     row = getattr(complaint, "ai_priority", None)
     if row and row.priority_override:
         return 4 if row.priority_override.upper() in {"URGENT", "HIGH", "CRITICAL"} else 24
-    if row and row.priority_review_status not in {"pending", "not_classified"}:
-        if row.escalation_route:
-            return 4 if row.escalation_route == "urgent" else 24
-        if row.priority_level:
-            return 4 if row.priority_level.upper() in {"URGENT", "HIGH", "CRITICAL"} else 24
-    return 4
+    if row and ROUTING_POLICY in (row.model_version or '').split(';'):
+        return 4 if row.escalation_route=='urgent' else 24
+    # Legacy descriptions contain generated question prompts. Only the title
+    # (derived from student narrative) is safe for this limited fallback.
+    title=getattr(complaint,'title','') or ''
+    positive=serious_context(title)
+    if row and (row.priority_level or '').upper() in {'URGENT','HIGH','CRITICAL'}:
+        state=row.priority_review_status
+        if state not in {'pending','not_classified'}:
+            return 4
+        if state=='pending' and (row.ai_priority_score or 0)>=MIN_URGENT_SCORE:
+            return 4
+    return 4 if positive else 24

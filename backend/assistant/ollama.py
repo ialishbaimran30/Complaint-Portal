@@ -27,6 +27,6 @@ def answer(guide, language):
             {"role": "user", "content": question + "\nGUIDE:\n" + "\n".join(steps) + "\n/no_think"}]}, timeout=60, trust_env=False)
     response.raise_for_status()
     content = json.loads(response.json()["message"]["content"])["answer"].strip()
-    if not content or len(content) > 3500 or any(marker in content.lower() for marker in ("<think", "http://", "https://", "the user", "i need to", "let me think", "priority", "priorities", "urgent", "urgency", "model score", "classifier", "classification", "override", "ترجیح")):
+    if not content or len(content) > 3500 or any(marker in content.lower() for marker in ("<think", "http://", "https://", "the user", "i need to", "let me think", "model score", "override", "ai_priority_score", "ai_priority_reason")):
         raise ValueError("Model did not return a usable guide answer")
     return content
