@@ -5,28 +5,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 from pathlib import Path
-from fastapi import (
-    APIRouter,
-    Depends,
-    File,
-    Form,
-    HTTPException,
-    Query,
-    UploadFile,
-)
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
-from sqlalchemy import (
-    Boolean,
-    Column,
-    DateTime,
-    ForeignKey,
-    Integer,
-    String,
-    Text,
-    func,
-)
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey
+from sqlalchemy import Integer, String, Text, func
 from sqlalchemy.orm import Session
-
 from auth import Base, User, engine, get_db, get_current_user, get_current_student, require_frontend_origin
 from complaints import Complaint
 
@@ -298,7 +281,7 @@ class ComplaintAttachment(Base):
 
 # ==========================================
 # HELPER FUNCTIONS
-# ==========================================
+
 
 
 def portal_description(description):
@@ -525,9 +508,9 @@ def delete_complaint(
     return {
         "message": "Complaint permanently deleted."
     }
-# ==========================================
+
 # SUBMIT COMPLAINT WITH OPTIONAL ATTACHMENTS
-# ==========================================
+
 
 @router.post(
     "/submit",
@@ -558,7 +541,7 @@ async def submit_guided_complaint(
             detail="Maximum 3 attachments allowed."
         )
 
-    # Get the selected type from database.
+    #from database
 
     complaint_type = (
         db.query(GuidedType)
@@ -576,7 +559,6 @@ async def submit_guided_complaint(
             detail="Invalid complaint type."
         )
 
-    # Decode submitted answers.
 
     try:
 
