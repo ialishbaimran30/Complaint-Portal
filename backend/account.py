@@ -1,22 +1,13 @@
 
-from datetime import datetime, timezone
+from datetime import datetime
+from datetime import timezone
 from io import BytesIO
 import warnings
 
-from fastapi import (
-    APIRouter,
-    Depends,
-    HTTPException,
-    Response,
-    File,
-    Form,
-    UploadFile,
-)
-
+from fastapi import ( APIRouter, Depends,HTTPException,Response,File,Form,UploadFile,)
 from pydantic import BaseModel, Field
 
 from sqlalchemy.orm import Session
-
 from auth import (
     get_db,
     get_current_user,
@@ -25,7 +16,9 @@ from auth import (
     LoginActivity,
     get_current_student,
 )
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image
+from PIL import ImageOps
+from PIL import UnidentifiedImageError
 from student_models import StudentPhoto
 from recovery.service import backup_request, deliver, profile_fields, track_verification_backoff
 
@@ -35,10 +28,8 @@ router = APIRouter(
     tags=["Student Account"]
 )
 
-
-# =====================================
 # PROFILE UPDATE SCHEMA
-# =====================================
+
 
 class ProfileUpdate(BaseModel):
     backup_email: str | None = Field(default=None, max_length=320)
@@ -53,10 +44,8 @@ class ProfileUpdate(BaseModel):
         max_length=30
     )
 
-
-# =====================================
 # PROFILE SERIALIZER
-# =====================================
+
 
 def serialize_profile(user, photo=None, recovery_fields=None):
 

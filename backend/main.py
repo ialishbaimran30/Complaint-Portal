@@ -3,11 +3,7 @@ from complaints import router as complaints_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from guided import router as guided_router
-from auth import (
-    FRONTEND_ORIGIN,
-    init_auth_db,
-    router as auth_router,
-)
+from auth import FRONTEND_ORIGIN, init_auth_db, router as auth_router
 from auth import Base, engine
 from account import router as account_router
 from fastapi import Depends

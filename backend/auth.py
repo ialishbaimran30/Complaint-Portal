@@ -27,17 +27,12 @@ from sqlalchemy import (
     select,
 )
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import (
-    DeclarativeBase,
-    Mapped,
-    Session,
-    mapped_column,
-    sessionmaker,
-)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import Session, sessionmaker
 from typing import Literal
 
 logger = logging.getLogger("uvicorn.error")
-# ---------- Environment and database ----------
+# Environment and database 
 
 # Retain names only, never credential values, to diagnose inherited overrides.
 from runtime_config import ENV_FILE, INHERITED_ENV_NAMES
