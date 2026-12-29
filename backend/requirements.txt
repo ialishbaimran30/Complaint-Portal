@@ -1,19 +1,27 @@
+# Core framework and ASGI server
 fastapi
-# Standard extras include the WebSocket implementation used by student notifications.
 uvicorn[standard]
+
+# Database and ORM
 sqlalchemy
 psycopg[binary]
+
+# Authentication and environment configuration
 pwdlib[argon2]
 python-dotenv
 email-validator
-# Required by FastAPI Form/File/UploadFile routes.
+
+# Form handling and image processing
 python-multipart
-# Provides PIL for profile-photo decoding and validation.
 Pillow
-# Brevo transactional HTTPS transport; legacy signature verification dependency.
+
+# Email transport and signature verification
 httpx
 svix
-# Direct local RAG integration; Python 3.10 resolves a compatible release.
+
+# Local RAG and machine learning
 chromadb
-# Optional transformer backend: pip install -r requirements-nli.txt
 scikit-learn==1.7.2
+
+# Optional transformer backend:
+# pip install -r requirements-nli.txt
